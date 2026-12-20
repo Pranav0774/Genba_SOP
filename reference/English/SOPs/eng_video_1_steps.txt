@@ -1,0 +1,6 @@
+1. [2.6s] Unplug power
+2. [4.8s] Press power button to drain
+3. [8.5s] Unclip slot
+4. [8.5s] Align notch
+5. [8.5s] Push down until clips click
+6. [10.1s] Turn on PC

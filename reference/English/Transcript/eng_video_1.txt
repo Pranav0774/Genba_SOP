@@ -1,0 +1,4 @@
+[0.0s -> 2.6s]  This video shows how to reseed a memory module.
+[2.6s -> 4.8s]  Unplug power, press power button to drain,
+[4.8s -> 8.5s]  unclip slot, align notch, push down until clips click.
+[8.5s -> 10.1s]  Close case, turn on PC.

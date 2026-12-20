@@ -1,0 +1,450 @@
+{
+  "steps": [
+    {
+      "id": 0,
+      "keep": true,
+      "ts": 48.1,
+      "text": "右側で持ち上げて",
+      "details": "",
+      "unclear": false,
+      "photo": 50.1
+    },
+    {
+      "id": 1,
+      "keep": true,
+      "ts": 69.5,
+      "text": "1目を足します",
+      "details": "",
+      "unclear": false,
+      "photo": 71.5
+    },
+    {
+      "id": 2,
+      "keep": true,
+      "ts": 71.5,
+      "text": "マストが台に当たらないくらいまで",
+      "details": "",
+      "unclear": false,
+      "photo": 73.5
+    },
+    {
+      "id": 3,
+      "keep": true,
+      "ts": 81.0,
+      "text": "白い点まで差します",
+      "details": "",
+      "unclear": false,
+      "photo": 83.0
+    },
+    {
+      "id": 4,
+      "keep": true,
+      "ts": 91.6,
+      "text": "まずリフトレバーで上げます",
+      "details": "",
+      "unclear": false,
+      "photo": 93.6
+    },
+    {
+      "id": 5,
+      "keep": true,
+      "ts": 102.1,
+      "text": "木の水平を確認します",
+      "details": "",
+      "unclear": false,
+      "photo": 104.1
+    },
+    {
+      "id": 6,
+      "keep": true,
+      "ts": 107.8,
+      "text": "水平になりましたらよし",
+      "details": "",
+      "unclear": false,
+      "photo": 109.8
+    },
+    {
+      "id": 7,
+      "keep": true,
+      "ts": 113.3,
+      "text": "10センチの高さまで上げます",
+      "details": "",
+      "unclear": false,
+      "photo": 115.3
+    },
+    {
+      "id": 8,
+      "keep": true,
+      "ts": 145.2,
+      "text": "約5センチくらいまで下げましたら",
+      "details": "",
+      "unclear": false,
+      "photo": 147.2
+    },
+    {
+      "id": 9,
+      "keep": true,
+      "ts": 148.2,
+      "text": "後ろシリアルをチェックして",
+      "details": "",
+      "unclear": false,
+      "photo": 150.2
+    },
+    {
+      "id": 10,
+      "keep": true,
+      "ts": 153.2,
+      "text": "下ろします",
+      "details": "",
+      "unclear": false,
+      "photo": 155.2
+    },
+    {
+      "id": 11,
+      "keep": true,
+      "ts": 161.3,
+      "text": "爪の先端が離れましたら前押し",
+      "details": "",
+      "unclear": false,
+      "photo": 163.3
+    },
+    {
+      "id": 12,
+      "keep": true,
+      "ts": 165.3,
+      "text": "広さしめ、深く刺します",
+      "details": "",
+      "unclear": false,
+      "photo": 167.3
+    },
+    {
+      "id": 13,
+      "keep": true,
+      "ts": 170.3,
+      "text": "両方つくように",
+      "details": "",
+      "unclear": false,
+      "photo": 172.3
+    },
+    {
+      "id": 14,
+      "keep": true,
+      "ts": 173.7,
+      "text": "サイドブレーキニュートラルにします",
+      "details": "",
+      "unclear": false,
+      "photo": 175.7
+    },
+    {
+      "id": 15,
+      "keep": true,
+      "ts": 184.8,
+      "text": "ちょっと上げます",
+      "details": "",
+      "unclear": false,
+      "photo": 186.8
+    },
+    {
+      "id": 16,
+      "keep": true,
+      "ts": 187.8,
+      "text": "色水平確認",
+      "details": "",
+      "unclear": false,
+      "photo": 189.8
+    },
+    {
+      "id": 17,
+      "keep": true,
+      "ts": 200.7,
+      "text": "バックします",
+      "details": "",
+      "unclear": false,
+      "photo": 202.7
+    },
+    {
+      "id": 18,
+      "keep": true,
+      "ts": 224.3,
+      "text": "チルトレバーで下ろします",
+      "details": "",
+      "unclear": false,
+      "photo": 226.3
+    },
+    {
+      "id": 19,
+      "keep": true,
+      "ts": 229.2,
+      "text": "10センチくらいまで上げます",
+      "details": "",
+      "unclear": false,
+      "photo": 231.2
+    },
+    {
+      "id": 20,
+      "keep": true,
+      "ts": 229.2,
+      "text": "パレット荷物の下面が通路から10センチくらいまで上げます",
+      "details": "",
+      "unclear": false,
+      "photo": 231.2
+    },
+    {
+      "id": 21,
+      "keep": true,
+      "ts": 237.3,
+      "text": "目いっぱい起こします",
+      "details": "",
+      "unclear": false,
+      "photo": 239.3
+    },
+    {
+      "id": 22,
+      "keep": true,
+      "ts": 268.1,
+      "text": "パレットの先端が20センチから30センチくらい台から近づけます",
+      "details": "",
+      "unclear": false,
+      "photo": 270.1
+    },
+    {
+      "id": 23,
+      "keep": true,
+      "ts": 277.1,
+      "text": "荷物をまず水平にします",
+      "details": "",
+      "unclear": false,
+      "photo": 279.1
+    },
+    {
+      "id": 24,
+      "keep": true,
+      "ts": 289.3,
+      "text": "ギフトレバーで上げます",
+      "details": "",
+      "unclear": false,
+      "photo": 291.3
+    },
+    {
+      "id": 25,
+      "keep": true,
+      "ts": 293.7,
+      "text": "だいたい台から10センチくらいの高さに上げます",
+      "details": "",
+      "unclear": false,
+      "photo": 295.7
+    },
+    {
+      "id": 26,
+      "keep": true,
+      "ts": 328.5,
+      "text": "5センチくらいまで下げます",
+      "details": "",
+      "unclear": false,
+      "photo": 330.5
+    },
+    {
+      "id": 27,
+      "keep": true,
+      "ts": 336.2,
+      "text": "2の水平を確認しましたら",
+      "details": "",
+      "unclear": false,
+      "photo": 338.2
+    },
+    {
+      "id": 28,
+      "keep": true,
+      "ts": 355.5,
+      "text": "前押し、後押し、前押し、後押し",
+      "details": "",
+      "unclear": false,
+      "photo": 357.5
+    },
+    {
+      "id": 29,
+      "keep": true,
+      "ts": 359.5,
+      "text": "少しバックします",
+      "details": "",
+      "unclear": false,
+      "photo": 361.5
+    },
+    {
+      "id": 30,
+      "keep": true,
+      "ts": 362.5,
+      "text": "白線が出ない程度、ほんの少しですね",
+      "details": "",
+      "unclear": false,
+      "photo": 364.5
+    },
+    {
+      "id": 31,
+      "keep": true,
+      "ts": 377.6,
+      "text": "火の水でチェック",
+      "details": "",
+      "unclear": false,
+      "photo": 379.6
+    },
+    {
+      "id": 32,
+      "keep": true,
+      "ts": 380.6,
+      "text": "10センチの高さくらいまで上げます",
+      "details": "",
+      "unclear": false,
+      "photo": 382.6
+    },
+    {
+      "id": 33,
+      "keep": true,
+      "ts": 393.1,
+      "text": "パレットとか荷物が曲がってないかどうかを確認します",
+      "details": "",
+      "unclear": false,
+      "photo": 395.1
+    },
+    {
+      "id": 34,
+      "keep": true,
+      "ts": 397.1,
+      "text": "白線とパレットを平行にします",
+      "details": "",
+      "unclear": false,
+      "photo": 399.1
+    },
+    {
+      "id": 35,
+      "keep": true,
+      "ts": 404.4,
+      "text": "前に前進します",
+      "details": "",
+      "unclear": false,
+      "photo": 406.4
+    },
+    {
+      "id": 36,
+      "keep": true,
+      "ts": 419.2,
+      "text": "荷物水平を確認します",
+      "details": "",
+      "unclear": false,
+      "photo": 421.2
+    },
+    {
+      "id": 37,
+      "keep": true,
+      "ts": 427.8,
+      "text": "荷物を前下がりにします",
+      "details": "",
+      "unclear": false,
+      "photo": 429.8
+    },
+    {
+      "id": 38,
+      "keep": true,
+      "ts": 443.8,
+      "text": "爪を抜きます",
+      "details": "",
+      "unclear": false,
+      "photo": 445.8
+    },
+    {
+      "id": 39,
+      "keep": true,
+      "ts": 467.0,
+      "text": "駐車スケースに入りましたら",
+      "details": "",
+      "unclear": false,
+      "photo": 469.0
+    },
+    {
+      "id": 40,
+      "keep": true,
+      "ts": 489.4,
+      "text": "エンジンを止めて",
+      "details": "",
+      "unclear": false,
+      "photo": 491.4
+    },
+    {
+      "id": 41,
+      "keep": true,
+      "ts": 491.4,
+      "text": "シートベルトを外しまして",
+      "details": "",
+      "unclear": false,
+      "photo": 493.4
+    },
+    {
+      "id": 42,
+      "keep": true,
+      "ts": 495.0,
+      "text": "前を後ろに押して",
+      "details": "",
+      "unclear": false,
+      "photo": 497.0
+    },
+    {
+      "id": 43,
+      "keep": true,
+      "ts": 496.6,
+      "text": "後ろ向きで降ります",
+      "details": "",
+      "unclear": false,
+      "photo": 498.6
+    }
+  ],
+  "tools": [],
+  "safety": [],
+  "translations": {
+    "右側で持ち上げて": "Lift from the right side.",
+    "1目を足します": "Add one to the count.",
+    "マストが台に当たらないくらいまで": "Raise the mast until it doesn't hit the deck.",
+    "白い点まで差します": "Apply until white dots appear.",
+    "まずリフトレバーで上げます": "Use the lift lever to raise it.",
+    "木の水平を確認します": "Check the level of the wood.",
+    "水平になりましたらよし": "Level it and it's done.",
+    "10センチの高さまで上げます": "Raise it to a height of 10 centimeters.",
+    "約5センチくらいまで下げましたら": "Lower it about 5 centimeters.",
+    "後ろシリアルをチェックして": "Check the rear serial number.",
+    "下ろします": "Lower down",
+    "爪の先端が離れましたら前押し": "When the fork tips apart, push forward.",
+    "広さしめ、深く刺します": "Pierce deeply, but not too wide.",
+    "両方つくように": "Make both.",
+    "サイドブレーキニュートラルにします": "Put the parking brake in neutral.",
+    "ちょっと上げます": "Lift it slightly.",
+    "色水平確認": "Confirm the color level.",
+    "バックします": "Press back.",
+    "チルトレバーで下ろします": "Use the tilt lever to lower it.",
+    "10センチくらいまで上げます": "Raise it up to about 10 centimeters.",
+    "パレット荷物の下面が通路から10センチくらいまで上げます": "Raise the pallet load about 10 centimeters from the pathway.",
+    "目いっぱい起こします": "Stimulate to the fullest extent.",
+    "パレットの先端が20センチから30センチくらい台から近づけます": "Move the pallet's front end close to the platform from 20 to 30 centimeters away.",
+    "荷物をまず水平にします": "Level the load first.",
+    "ギフトレバーで上げます": "Pull up with the gift lever",
+    "だいたい台から10センチくらいの高さに上げます": "Raise it about 10 centimeters from the desk.",
+    "5センチくらいまで下げます": "Lower it about 5 centimeters.",
+    "2の水平を確認しましたら": "Confirm the level is at 2.",
+    "前押し、後押し、前押し、後押し": "Perform forward press, backward press, forward press, backward press.",
+    "少しバックします": "Move back slightly.",
+    "白線が出ない程度、ほんの少しですね": "Make it just a little bit, so that the white line doesn't appear.",
+    "火の水でチェック": "Check with water fire.",
+    "10センチの高さくらいまで上げます": "Raise it to about 10 centimeters.",
+    "パレットとか荷物が曲がってないかどうかを確認します": "Check that the pallet and load are not crooked.",
+    "白線とパレットを平行にします": "Align the pallet with the white line.",
+    "前に前進します": "Move forward.",
+    "荷物水平を確認します": "Check the load level.",
+    "荷物を前下がりにします": "Shift the load forward.",
+    "爪を抜きます": "Remove the fork.",
+    "駐車スケースに入りましたら": "Enter the parking garage.",
+    "エンジンを止めて": "Stop the engine.",
+    "シートベルトを外しまして": "Unfasten your seatbelt.",
+    "前を後ろに押して": "Push forward.",
+    "後ろ向きで降ります": "Step backwards and down."
+  },
+  "title": "jap_jap_03_2",
+  "title_other": ""
+}

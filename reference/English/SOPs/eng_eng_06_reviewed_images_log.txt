@@ -1,0 +1,55 @@
+Selected Image Log — eng_06
+============================================================
+Step 1 [39.1s]: Identify an unsafe practice: worker wearing cotton work gloves（要確認）
+  -> Selected image: eng_eng_06-final-step-001.jpg
+
+Step 2 [59.6s]: 安定したプラットフォム上で作業する
+  -> Selected image: eng_eng_06-final-step-002.jpg
+
+Step 3 [66.2s]: 異常な音がする場合は作業を停止する
+  -> Selected image: eng_eng_06-final-step-003.jpg
+
+Step 4 [75.1s]: 始める前にケーブルの位置を確認する
+  -> Selected image: eng_eng_06-final-step-004.jpg
+
+Step 5 [80.0s]: 携帯用丸のこを移動するときは電源を切る
+  -> Selected image: eng_eng_06-final-step-005.jpg
+
+Step 6 [85.7s]: 刃が鋭くならないときは即刻交換する
+  -> Selected image: eng_eng_06-final-step-006.jpg
+
+Step 7 [124.8s]: 安全カバーから手を離す
+  -> Selected image: eng_eng_06-final-step-007.jpg
+
+Step 8 [142.9s]: 刃が鈍ったら即座に解放する
+  -> Selected image: eng_eng_06-final-step-008.jpg
+
+Step 9 [152.9s]: 細長い物を切るときには押しこみ棒を使用する
+  -> Selected image: eng_eng_06-final-step-009.jpg
+
+Step 10 [161.9s]: 狭い場所での形式枠の再仕上げには手用の鋸を使用する
+  -> Selected image: eng_eng_06-final-step-010.jpg
+
+Step 11 [191.4s]: 安全カバーを確認し維持する
+  -> Selected image: eng_eng_06-final-step-011.jpg
+
+Step 12 [203.4s]: 電動丸のこで安定した作業台上で切る
+  -> Selected image: eng_eng_06-final-step-012.jpg
+
+Step 13 [271.2s]: 異常な音や振動が発生したら使用を停止する
+  -> Selected image: eng_eng_06-final-step-013.jpg
+
+Step 14 [319.9s]: 作業開始前に起動検査を実施する
+  -> Selected image: eng_eng_06-final-step-014.jpg
+
+Step 15 [340.4s]: トリガーに指を置いたままタッカーや釘打機を動かさない
+  -> Selected image: eng_eng_06-final-step-015.jpg
+
+Step 16 [354.4s]: 作業が中断した場合、エアホースを外す
+  -> Selected image: eng_eng_06-final-step-016.jpg
+
+Step 17 [370.6s]: 異常を感じたら使用を停止する
+  -> Selected image: eng_eng_06-final-step-017.jpg
+
+Step 18 [396.8s]: 釘の方向には手を突っ込まない
+  -> Selected image: eng_eng_06-final-step-018.jpg

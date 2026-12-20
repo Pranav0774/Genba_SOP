@@ -1,0 +1,31 @@
+Selected Image Log — jap_01
+============================================================
+Step 1 [68.6s]: Always use the tire inflated.
+  -> Selected image: jap_01-final-step-001.jpg
+
+Step 2 [80.8s]: Do not use soft ground for setting up.
+  -> Selected image: jap_01-final-step-002.jpg
+
+Step 3 [112.9s]: Do not get stuck even if there is a jack race.
+  -> Selected image: jap_01-final-step-003.jpg
+
+Step 4 [119.9s]: The concrete cover shattered instantly.
+  -> Selected image: jap_01-final-step-004.jpg
+
+Step 5 [139.3s]: Lay down a thick steel plate to prevent it from sinking.
+  -> Selected image: jap_01-final-step-005.jpg
+
+Step 6 [141.1s]: Apply ground protection using lumber.
+  -> Selected image: jap_01-final-step-006.jpg
+
+Step 7 [197.2s]: Be careful with the wires.
+  -> Selected image: jap_01-final-step-007.jpg
+
+Step 8 [209.2s]: Avoid using rental equipment or reach trucks without insulation measures.
+  -> Selected image: jap_01-final-step-008.jpg
+
+Step 9 [209.2s]: Perform careful operations
+  -> Selected image: jap_01-final-step-009.jpg
+
+Step 10 [259.6s]: Protect your coworkers and your own life.
+  -> Selected image: jap_01-final-step-010.jpg
