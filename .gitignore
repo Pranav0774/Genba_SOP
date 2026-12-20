@@ -8,3 +8,15 @@ tools/
 ollama_models/
 /fleurs/
 .streamlit/last_video.txt
+
+# Office lock files and local tool state
+~$*
+.claude/scheduled_tasks.lock
+
+# Local backups of older outputs (already in git history)
+reference/*/SOPs_backup_demo/
+reference/English/SOPs_old_matching/
+
+# Hand-off package (copies of files already in the repo)
+deliverables/TL_package/
+deliverables/TL_package.zip
