@@ -1,0 +1,19 @@
+Selected Image Log — eng_video_1
+============================================================
+Step 1 [2.6s]: Unplug power
+  -> Selected image: eng_video_1-final-step-001.jpg
+
+Step 2 [4.8s]: Press power button to drain
+  -> Selected image: eng_video_1-final-step-002.jpg
+
+Step 3 [8.5s]: Unclip slot
+  -> Selected image: NO MATCH FOUND
+
+Step 4 [8.5s]: Align notch
+  -> Selected image: NO MATCH FOUND
+
+Step 5 [8.5s]: Push down until clips click
+  -> Selected image: NO MATCH FOUND
+
+Step 6 [10.1s]: Turn on PC
+  -> Selected image: NO MATCH FOUND

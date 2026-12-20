@@ -1,0 +1,65 @@
+{
+  "steps": [
+    {
+      "id": 0,
+      "keep": true,
+      "ts": 2.6,
+      "text": "Unplug power",
+      "details": "",
+      "unclear": false,
+      "photo": 4.6
+    },
+    {
+      "id": 1,
+      "keep": true,
+      "ts": 4.8,
+      "text": "Press power button to drain",
+      "details": "",
+      "unclear": false,
+      "photo": 6.8
+    },
+    {
+      "id": 2,
+      "keep": true,
+      "ts": 8.5,
+      "text": "Unclip slot",
+      "details": "",
+      "unclear": false,
+      "photo": 10.0
+    },
+    {
+      "id": 3,
+      "keep": true,
+      "ts": 8.5,
+      "text": "Align notch",
+      "details": "",
+      "unclear": false,
+      "photo": 10.0
+    },
+    {
+      "id": 4,
+      "keep": true,
+      "ts": 8.5,
+      "text": "Push down until clips click",
+      "details": "",
+      "unclear": false,
+      "photo": 10.0
+    },
+    {
+      "id": 5,
+      "keep": true,
+      "ts": 10.1,
+      "text": "Turn on PC",
+      "details": "",
+      "unclear": false,
+      "photo": 10.0
+    }
+  ],
+  "tools": [
+    "Memory module"
+  ],
+  "safety": [],
+  "translations": {},
+  "title": "eng_video_1",
+  "title_other": ""
+}

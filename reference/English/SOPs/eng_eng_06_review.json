@@ -1,0 +1,243 @@
+{
+  "steps": [
+    {
+      "id": 0,
+      "keep": true,
+      "ts": 39.1,
+      "text": "Identify an unsafe practice: worker wearing cotton work gloves",
+      "details": "",
+      "unclear": false,
+      "photo": 41.1
+    },
+    {
+      "id": 1,
+      "keep": true,
+      "ts": 59.6,
+      "text": "Work on a stable platform.",
+      "details": "",
+      "unclear": false,
+      "photo": 61.6
+    },
+    {
+      "id": 2,
+      "keep": true,
+      "ts": 66.2,
+      "text": "If abnormal noise occurs, stop working.",
+      "details": "",
+      "unclear": false,
+      "photo": 68.2
+    },
+    {
+      "id": 3,
+      "keep": true,
+      "ts": 75.1,
+      "text": "Check the cable position before start cutting.",
+      "details": "",
+      "unclear": false,
+      "photo": 77.1
+    },
+    {
+      "id": 4,
+      "keep": true,
+      "ts": 80.0,
+      "text": "Turn off the power when moving the portable electric circular saw.",
+      "details": "",
+      "unclear": false,
+      "photo": 82.0
+    },
+    {
+      "id": 5,
+      "keep": true,
+      "ts": 85.7,
+      "text": "Release immediately when the blade becomes not sharp.",
+      "details": "",
+      "unclear": false,
+      "photo": 87.7
+    },
+    {
+      "id": 6,
+      "keep": true,
+      "ts": 124.8,
+      "text": "Keep hands away from safety cover",
+      "details": "",
+      "unclear": false,
+      "photo": 126.8
+    },
+    {
+      "id": 7,
+      "keep": true,
+      "ts": 142.9,
+      "text": "Release immediately when blade becomes dull",
+      "details": "",
+      "unclear": false,
+      "photo": 144.9
+    },
+    {
+      "id": 8,
+      "keep": true,
+      "ts": 152.9,
+      "text": "Use push rods when cutting slender objects",
+      "details": "",
+      "unclear": false,
+      "photo": 154.9
+    },
+    {
+      "id": 9,
+      "keep": true,
+      "ts": 161.9,
+      "text": "Use a hand saw for the rework of formwork in narrow spaces",
+      "details": "",
+      "unclear": false,
+      "photo": 163.9
+    },
+    {
+      "id": 10,
+      "keep": true,
+      "ts": 191.4,
+      "text": "Inspect and maintain the safety cover",
+      "details": "",
+      "unclear": false,
+      "photo": 193.4
+    },
+    {
+      "id": 11,
+      "keep": true,
+      "ts": 203.4,
+      "text": "Cut with an electric circular saw on a stable work bench",
+      "details": "",
+      "unclear": false,
+      "photo": 205.4
+    },
+    {
+      "id": 12,
+      "keep": true,
+      "ts": 271.2,
+      "text": "Stop using when there is abnormal sound or abnormal vibration in use",
+      "details": "",
+      "unclear": false,
+      "photo": 273.2
+    },
+    {
+      "id": 13,
+      "keep": true,
+      "ts": 319.9,
+      "text": "Carry out the startup inspection before starting the work",
+      "details": "",
+      "unclear": false,
+      "photo": 321.9
+    },
+    {
+      "id": 14,
+      "keep": true,
+      "ts": 340.4,
+      "text": "Do not move a tacker or nail-driving machine with a finger on the trigger",
+      "details": "",
+      "unclear": false,
+      "photo": 342.4
+    },
+    {
+      "id": 15,
+      "keep": true,
+      "ts": 354.4,
+      "text": "Remove the air hose when work is interrupted",
+      "details": "",
+      "unclear": false,
+      "photo": 356.4
+    },
+    {
+      "id": 16,
+      "keep": true,
+      "ts": 370.6,
+      "text": "Stop using if something abnormal is felt",
+      "details": "",
+      "unclear": false,
+      "photo": 372.6
+    },
+    {
+      "id": 17,
+      "keep": true,
+      "ts": 396.8,
+      "text": "Do not put your hand in the direction of the nail.",
+      "details": "",
+      "unclear": false,
+      "photo": 398.8
+    }
+  ],
+  "tools": [
+    "Portable circular saw",
+    "Push rods",
+    "Hand saw",
+    "Air hose",
+    "Tacker or nail-driving machine"
+  ],
+  "safety": [
+    "Do not wear cotton work gloves",
+    "Keep hands away from the safety cover",
+    "Release immediately when the blade becomes not sharp",
+    "Do not point the outlet at people",
+    "Do not move a tacker or nail-driving machine with a finger on the trigger",
+    "Do not work facing each other",
+    "Do not put your hand in the direction of the nail",
+    "Check the length of the nail and the thickness of the wood",
+    "Perform a pre-check of equipment before starting work",
+    "Observe the startup inspection before using any saw",
+    "Unplug the machine after use",
+    "Check the rated current and do not exceed it",
+    "Ensure the safety cover is inspected and maintained",
+    "Use protective glasses",
+    "Stop using the machine if there is abnormal sound or vibration",
+    "Carry out a startup inspection before work",
+    "Use a hand saw for rework in narrow spaces",
+    "Cut on a stable workbench",
+    "Do not attend training for workers handling circular saws",
+    "Do not use indoor use circular saw in outdoor conditions",
+    "Perform a startup inspection before using a high-speed cutting machine"
+  ],
+  "translations": {
+    "Work on a stable platform.": "安定したプラットフォム上で作業する",
+    "If abnormal noise occurs, stop working.": "異常な音がする場合は作業を停止する",
+    "Check the cable position before start cutting.": "始める前にケーブルの位置を確認する",
+    "Release immediately when the blade becomes not sharp.": "刃が鋭くならないときは即刻交換する",
+    "Keep hands away from safety cover": "安全カバーから手を離す",
+    "Release immediately when blade becomes dull": "刃が鈍ったら即座に解放する",
+    "Use push rods when cutting slender objects": "細長い物を切るときには押しこみ棒を使用する",
+    "Use a hand saw for the rework of formwork in narrow spaces": "狭い場所での形式枠の再仕上げには手用の鋸を使用する",
+    "Inspect and maintain the safety cover": "安全カバーを確認し維持する",
+    "Stop using when there is abnormal sound or abnormal vibration in use": "異常な音や振動が発生したら使用を停止する",
+    "Carry out the startup inspection before starting the work": "作業開始前に起動検査を実施する",
+    "Do not move a tacker or nail-driving machine with a finger on the trigger": "トリガーに指を置いたままタッカーや釘打機を動かさない",
+    "Remove the air hose when work is interrupted": "作業が中断した場合、エアホースを外す",
+    "Stop using if something abnormal is felt": "異常を感じたら使用を停止する",
+    "Do not put your hand in the direction of the nail.": "釘の方向には手を突っ込まない",
+    "Portable circular saw": "ポータブルカットソー",
+    "Push rods": "プッシュロッド",
+    "Hand saw": "ハンドソー",
+    "Air hose": "エアホース",
+    "Tacker or nail-driving machine": "タッカー",
+    "Do not wear cotton work gloves": "コットンの作業用手袋を着用しないでください",
+    "Keep hands away from the safety cover": "安全カバーから手を離す",
+    "Release immediately when the blade becomes not sharp": "刃が鋭くならないとき即座に解放する",
+    "Do not work facing each other": "向かい合って作業しない",
+    "Do not put your hand in the direction of the nail": "釘の方向には手を入れない",
+    "Check the length of the nail and the thickness of the wood": "釘の長さと木材の厚さを確認する",
+    "Perform a pre-check of equipment before starting work": "作業開始前に機械を事前チェックする",
+    "Observe the startup inspection before using any saw": "ソーを使用前に起動検査を観察する",
+    "Unplug the machine after use": "マシンを使用後は電源を切る",
+    "Check the rated current and do not exceed it": "規格電流を確認し、超えないようにする",
+    "Ensure the safety cover is inspected and maintained": "安全カバーの検査と維持を行う",
+    "Use protective glasses": "保護眼鏡を着用してください",
+    "Stop using the machine if there is abnormal sound or vibration": "異常な音や振動がしたら機械を止める",
+    "Carry out a startup inspection before work": "作業前に起動検査を実施する",
+    "Use a hand saw for rework in narrow spaces": "細かい場所でのリワークには手用の鋸を使用する",
+    "Cut on a stable workbench": "安定した作業台上で切る",
+    "Do not use indoor use circular saw in outdoor conditions": "ドリルを使用する際は屋外で使用しないでください",
+    "Perform a startup inspection before using a high-speed cutting machine": "高速切削機を使用前に点検を行う",
+    "Turn off the power when moving the portable electric circular saw.": "携帯用丸のこを移動するときは電源を切る",
+    "Cut with an electric circular saw on a stable work bench": "電動丸のこで安定した作業台上で切る",
+    "Do not attend training for workers handling circular saws": "電動工具の訓練を受けないでください",
+    "Identify an unsafe practice: worker wearing cotton work gloves": "",
+    "Do not point the outlet at people": ""
+  },
+  "title": "eng_06",
+  "title_other": ""
+}
