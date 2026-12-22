@@ -1,15 +1,17 @@
 import subprocess
 import os
+
+import config  # sets the speech-model folder (HF_HOME) before faster_whisper is imported
 from faster_whisper import WhisperModel
 
 
-VIDEO_PATH = r"D:\genba-sop\videos\english\eng_01.mp4"
-AUDIO_PATH = r"D:\genba-sop\videos\english\eng_01_new_audio.wav"
+VIDEO_PATH = config.video_path("eng_01", "English")
+AUDIO_PATH = config.videos_path("English", "eng_01_new_audio.wav")
 MODEL_SIZE = "small"
 
 print("Extracting audio from video...")
 subprocess.run([
-    "ffmpeg",
+    config.FFMPEG,
     "-y",
     "-i", VIDEO_PATH,
     "-ar", "16000",

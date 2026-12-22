@@ -2,11 +2,13 @@ import numpy as np
 import soundfile as sf
 import os
 
+import config
+
 VIDEO_NAME = "eng_05"
 
-CLEAN_AUDIO_PATH = rf"D:\genba-sop\videos\english\{VIDEO_NAME}_audio.wav"
-NOISE_PATH = r"D:\genba-sop\noise_samples\factory_noise_16k.wav"
-OUTPUT_DIR = rf"D:\genba-sop\videos\noise_mixed\English\{VIDEO_NAME}_verified"
+CLEAN_AUDIO_PATH = config.audio_path(VIDEO_NAME, "English")
+NOISE_PATH = config.project_path("noise_samples", "factory_noise_16k.wav")
+OUTPUT_DIR = config.project_path("videos", "noise_mixed", "English", f"{VIDEO_NAME}_verified")
 
 TARGET_SNRS_DB = [20, 10, 5]
 

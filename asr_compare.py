@@ -21,12 +21,13 @@ import time
 
 sys.stdout.reconfigure(encoding="utf-8")
 
+import config  # sets the speech-model folder (HF_HOME) before the models are imported
 import reazonspeech_asr
 from asr_metrics import char_errors, clean_file_text, disagreement, normalize
 from video_config import video_and_language
 
-FFMPEG = r"D:\genba-sop\tools\ffmpeg\bin\ffmpeg.exe"
-JA = r"D:\genba-sop\reference\Japanese"
+FFMPEG = config.FFMPEG
+JA = config.reference_path("Japanese")
 DISAGREEMENT_FLAG = 0.35     # segments at or above this are listed for checking
 DROPPED_RATIO = 0.5          # ReazonSpeech output shorter than this share of large-v3's = it lost the speech
 SEGMENT_MARGIN = 0.3         # seconds of audio added before and after each segment
@@ -38,8 +39,8 @@ if VIDEO_NAME is None or LANGUAGE != "Japanese":
 TRANSCRIPT_PATH = os.path.join(JA, "Transcript_vocab_v3", f"{VIDEO_NAME}.txt")
 GROUND_TRUTH_PATH = os.path.join(JA, "Ground_Truth", f"{VIDEO_NAME}_ground_truth.txt")
 STEPS_PATH = os.path.join(JA, "SOPs", f"{VIDEO_NAME}_steps.txt")
-VIDEO_PATH = rf"D:\genba-sop\videos\japanese\{VIDEO_NAME}.mp4"
-AUDIO_PATH = rf"D:\genba-sop\videos\japanese\{VIDEO_NAME}_audio.wav"
+VIDEO_PATH = config.video_path(VIDEO_NAME, "Japanese")
+AUDIO_PATH = config.audio_path(VIDEO_NAME, "Japanese")
 OUT_DIR = os.path.join(JA, "ASR_compare")
 SECOND_TRANSCRIPT_PATH = os.path.join(JA, "Transcript_reazonspeech", f"{VIDEO_NAME}.txt")
 

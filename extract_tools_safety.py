@@ -4,8 +4,10 @@ import re
 import time
 import difflib
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "qwen2.5:7b-instruct"
+import config
+
+OLLAMA_URL = config.OLLAMA_URL
+MODEL = config.TEXT_MODEL
 
 MAX_ATTEMPTS = 3
 RETRY_BACKOFF_SECONDS = 5
@@ -17,11 +19,11 @@ VIDEO_NAME, LANGUAGE = video_and_language("jap_03")
 
 SOURCE_DIR = "Transcript_vocab_v3" if LANGUAGE == "Japanese" else "Ground_Truth"
 SOURCE_SUFFIX = "" if LANGUAGE == "Japanese" else "_ground_truth"
-TRANSCRIPT_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\{SOURCE_DIR}\{VIDEO_NAME}{SOURCE_SUFFIX}.txt"
+TRANSCRIPT_PATH = config.reference_path(LANGUAGE, SOURCE_DIR, f"{VIDEO_NAME}{SOURCE_SUFFIX}.txt")
 if not os.path.exists(TRANSCRIPT_PATH):
     # a new video has no hand-written ground truth, so use its speech-recognition transcript
-    TRANSCRIPT_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\Transcript\{VIDEO_NAME}.txt"
-OUTPUT_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\SOPs\{VIDEO_NAME}_tools_safety.txt"
+    TRANSCRIPT_PATH = config.reference_path(LANGUAGE, "Transcript", f"{VIDEO_NAME}.txt")
+OUTPUT_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_tools_safety.txt")
 
 PROMPT_TEMPLATE = """You are analyzing a spoken workplace training transcript to extract two lists for a Standard Operating Procedure (SOP) document.
 
@@ -169,8 +171,8 @@ def ground_result(result, raw_transcript):
     return "\n".join(lines), changes
 
 
-JA_TOOL_VOCAB_PATH = r"D:\genba-sop\reference\Japanese\tool_vocabulary.txt"
-JA_ASR_CORRECTIONS_PATH = r"D:\genba-sop\reference\Japanese\asr_corrections.txt"
+JA_TOOL_VOCAB_PATH = config.reference_path("Japanese", "tool_vocabulary.txt")
+JA_ASR_CORRECTIONS_PATH = config.reference_path("Japanese", "asr_corrections.txt")
 
 
 def _data_lines(path):
@@ -276,7 +278,7 @@ def canonical_tool_names(tools, entries):
     return result, log
 
 
-JA_NOT_TOOL_WORDS_PATH = r"D:\genba-sop\reference\Japanese\not_tool_words.txt"
+JA_NOT_TOOL_WORDS_PATH = config.reference_path("Japanese", "not_tool_words.txt")
 
 # Asked in Japanese, one item at a time, as a choice of category: on 24 labelled items from jap_01-03 this
 # was right on every item outside the vocabulary list. A YES/NO question in English was right on 18 of 24,

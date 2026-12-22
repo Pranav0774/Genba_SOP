@@ -1,9 +1,11 @@
 import re
 import jiwer
 
-GROUND_TRUTH_PATH = r"D:\genba-sop\reference\Japanese\Ground_Truth\jap_03_ground_truth.txt"
-MACHINE_PATH = r"D:\genba-sop\reference\Japanese\Transcript\jap_03.txt"
-OUTPUT_PATH = r"D:\genba-sop\reference\Japanese\Results\jap_03_res.txt"
+import config
+
+GROUND_TRUTH_PATH = config.reference_path("Japanese", "Ground_Truth", "jap_03_ground_truth.txt")
+MACHINE_PATH = config.reference_path("Japanese", "Transcript", "jap_03.txt")
+OUTPUT_PATH = config.reference_path("Japanese", "Results", "jap_03_res.txt")
 LANGUAGE = "japanese"
 STRIP_JAPANESE_PUNCTUATION = True
 

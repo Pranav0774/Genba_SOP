@@ -5,11 +5,13 @@ import subprocess
 
 from PIL import Image
 
+import config
+
 VIDEOS = ["jap_01", "jap_02", "jap_03"]
 
-VIDEO_PATH_TEMPLATE = r"D:\genba-sop\videos\japanese\{video}.mp4"
-SCENE_CSV_TEMPLATE = r"D:\genba-sop\photos\{video}\{video}-Scenes.csv"
-PHOTOS_DIR_TEMPLATE = r"D:\genba-sop\photos\{video}"
+VIDEO_PATH_TEMPLATE = config.videos_path("Japanese", "{video}.mp4")
+SCENE_CSV_TEMPLATE = config.project_path("photos", "{video}", "{video}-Scenes.csv")
+PHOTOS_DIR_TEMPLATE = config.project_path("photos", "{video}")
 
 DENSIFY_THRESHOLD_SECONDS = 20.0
 TARGET_SPACING_SECONDS = 10.0
@@ -35,7 +37,7 @@ def load_scenes(csv_path):
 def extract_frame(video_path, timestamp_sec, output_path):
     subprocess.run(
         [
-            "ffmpeg", "-y",
+            config.FFMPEG, "-y",
             "-ss", f"{timestamp_sec:.3f}",
             "-i", video_path,
             "-frames:v", "1",

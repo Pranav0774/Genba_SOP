@@ -6,8 +6,10 @@ import time
 
 import requests
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "qwen2.5:7b-instruct"
+import config
+
+OLLAMA_URL = config.OLLAMA_URL
+MODEL = config.TEXT_MODEL
 
 MAX_ATTEMPTS = 3
 RETRY_BACKOFF_SECONDS = 5
@@ -17,9 +19,9 @@ from video_config import video_and_language
 
 VIDEO_NAME, LANGUAGE = video_and_language("jap_03")
 
-STEPS_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\SOPs\{VIDEO_NAME}_steps.txt"
-FULL_STEPS_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\SOPs\{VIDEO_NAME}_steps_full.txt"
-LOG_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\SOPs\{VIDEO_NAME}_merge_log.txt"
+STEPS_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_steps.txt")
+FULL_STEPS_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_steps_full.txt")
+LOG_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_merge_log.txt")
 
 MAX_GROUP_SIZE = 3
 SUB_STEP_SEPARATOR = " || "

@@ -2,23 +2,23 @@ import os
 import subprocess
 import sys
 
+import config  # sets the speech-model folder (HF_HOME) before faster_whisper is imported
 from faster_whisper import WhisperModel
 
 from video_config import video_and_language
 
-FFMPEG = r"D:\genba-sop\tools\ffmpeg\bin\ffmpeg.exe"
-VOCAB_PATH = r"D:\genba-sop\reference\Japanese\genba_vocabulary.txt"
+FFMPEG = config.FFMPEG
+VOCAB_PATH = config.reference_path("Japanese", "genba_vocabulary.txt")
 JAPANESE_PROMPT_PREFIX = "建設・工場の安全教育ビデオ。用語: "
 
 VIDEO_NAME, LANGUAGE = video_and_language(None)
 if VIDEO_NAME is None:
     sys.exit("Usage: python transcribe_video.py <video name, e.g. jap_04 or eng_06> [--force]")
 
-VIDEO_FOLDER = rf"D:\genba-sop\videos\{'japanese' if LANGUAGE == 'Japanese' else 'english'}"
+VIDEO_FOLDER = config.videos_path(LANGUAGE)
 VIDEO_PATH = os.path.join(VIDEO_FOLDER, f"{VIDEO_NAME}.mp4")
 AUDIO_PATH = os.path.join(VIDEO_FOLDER, f"{VIDEO_NAME}_audio.wav")
-OUTPUT_DIR = (r"D:\genba-sop\reference\Japanese\Transcript_vocab_v3" if LANGUAGE == "Japanese"
-              else r"D:\genba-sop\reference\English\Transcript")
+OUTPUT_DIR = os.path.dirname(config.transcript_path(VIDEO_NAME, LANGUAGE))
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, f"{VIDEO_NAME}.txt")
 
 

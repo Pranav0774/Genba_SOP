@@ -12,13 +12,15 @@ import time
 import cv2
 import requests
 
-ROOT = r"D:\genba-sop"
+import config
+
+ROOT = config.ROOT
 SEPARATOR = " || "
-OLLAMA_TAGS_URL = "http://localhost:11434/api/tags"
+OLLAMA_TAGS_URL = config.OLLAMA_TAGS_URL
 EXCLUDE_FRAMES_BEFORE = {"eng_04": 64.5}
 NONE_MARKERS = ("記載なし", "None mentioned", "None listed")
 
-LANGUAGE_FOLDERS = {"Japanese": "japanese", "English": "english"}
+LANGUAGE_FOLDERS = config.LANGUAGE_FOLDERS
 PREFIXES = {"Japanese": "jap_", "English": "eng_"}
 
 
@@ -41,14 +43,12 @@ def list_videos():
 
 def paths(video):
     language = language_of(video)
-    sops = os.path.join(ROOT, "reference", language, "SOPs")
-    photos = (os.path.join(ROOT, "photos", video) if language == "Japanese"
-              else os.path.join(ROOT, "photos", "English", video))
-    transcript_dir = "Transcript_vocab_v3" if language == "Japanese" else "Transcript"
+    sops = config.sops_path(language)
+    photos = config.photos_path(video, language)
     return {
         "language": language,
-        "video": os.path.join(ROOT, "videos", LANGUAGE_FOLDERS[language], f"{video}.mp4"),
-        "transcript": os.path.join(ROOT, "reference", language, transcript_dir, f"{video}.txt"),
+        "video": config.video_path(video, language),
+        "transcript": config.transcript_path(video, language),
         "steps": os.path.join(sops, f"{video}_steps.txt"),
         "steps_full": os.path.join(sops, f"{video}_steps_full.txt"),
         "tools": os.path.join(sops, f"{video}_tools_safety.txt"),
@@ -344,7 +344,7 @@ def save_upload(language, filename, data):
 def run_stage(script, video, args=()):
     """Run one pipeline script for a video, yielding its output lines, then the exit code (an int)."""
     env = dict(os.environ)
-    env.setdefault("HF_HOME", os.path.join(ROOT, "hf_cache"))
+    env["HF_HOME"] = config.HF_HOME
     env["PYTHONIOENCODING"] = "utf-8"
     process = subprocess.Popen(
         [sys.executable, "-u", script, video, *args], cwd=ROOT,  # -u: show the script's output as it runs

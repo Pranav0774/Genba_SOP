@@ -6,7 +6,7 @@ int8, Apache-2.0) is downloaded once into the project HF cache.
 """
 import os
 
-os.environ.setdefault("HF_HOME", r"D:\genba-sop\hf_cache")
+import config  # noqa: F401  (sets the speech-model folder, HF_HOME, before huggingface_hub is imported)
 
 import numpy as np
 from huggingface_hub import hf_hub_download

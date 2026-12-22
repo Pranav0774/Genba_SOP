@@ -1,13 +1,15 @@
 import os
+
+import config  # sets the speech-model folder (HF_HOME) before faster_whisper is imported
 from faster_whisper import WhisperModel
 
 VIDEOS = ["jap_01", "jap_02", "jap_03"]
 LANGUAGE_CODE = "ja"
 MODEL_SIZE = "large-v3"
 
-AUDIO_TEMPLATE = r"D:\genba-sop\videos\japanese\{video}_audio.wav"
-VOCAB_PATH = r"D:\genba-sop\reference\Japanese\genba_vocabulary.txt"
-OUTPUT_DIR = r"D:\genba-sop\reference\Japanese\Transcript_vocab_v3"
+AUDIO_TEMPLATE = config.videos_path("Japanese", "{video}_audio.wav")
+VOCAB_PATH = config.reference_path("Japanese", "genba_vocabulary.txt")
+OUTPUT_DIR = config.reference_path("Japanese", "Transcript_vocab_v3")
 
 PROMPT_PREFIX = "建設・工場の安全教育ビデオ。用語: "
 

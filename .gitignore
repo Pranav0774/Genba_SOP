@@ -19,3 +19,6 @@ reference/English/SOPs_old_matching/
 # Hand-off package (copies of files already in the repo)
 deliverables/TL_package/
 deliverables/TL_package.zip
+
+# Machine settings (see config.example.ini)
+config.ini

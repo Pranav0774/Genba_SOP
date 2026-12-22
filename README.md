@@ -43,7 +43,7 @@ Step-by-step guide for a new machine: [SETUP_GUIDE.md](SETUP_GUIDE.md). Short ve
    ```
    ollama pull qwen2.5:7b-instruct
    ```
-4. Paths in the scripts are absolute (`D:\genba-sop\...`). The project is expected at `D:\genba-sop`.
+4. The project can be in any folder: every path is worked out from the project folder by [`config.py`](config.py). Machine settings (ffmpeg, Ollama address, model names, speech-model folder) have working defaults and can be changed in `config.ini` (copy [`config.example.ini`](config.example.ini)).
 
 Videos go in `videos\japanese\` or `videos\english\`. The language is taken from the file name: `jap_...mp4` is Japanese, `eng_...mp4` is English.
 

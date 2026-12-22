@@ -4,8 +4,10 @@ import time
 import os
 import difflib
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "qwen2.5:7b-instruct"
+import config
+
+OLLAMA_URL = config.OLLAMA_URL
+MODEL = config.TEXT_MODEL
 
 MAX_ATTEMPTS = 3
 RETRY_BACKOFF_SECONDS = 5
@@ -15,9 +17,8 @@ from video_config import video_and_language
 
 VIDEO_NAME, LANGUAGE = video_and_language("jap_03")
 
-TRANSCRIPT_DIR = "Transcript_vocab_v3" if LANGUAGE == "Japanese" else "Transcript"
-TRANSCRIPT_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\{TRANSCRIPT_DIR}\{VIDEO_NAME}.txt"
-OUTPUT_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\SOPs\{VIDEO_NAME}_steps.txt"
+TRANSCRIPT_PATH = config.transcript_path(VIDEO_NAME, LANGUAGE)
+OUTPUT_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_steps.txt")
 
 SEGMENTS_PER_CHUNK = 24 if LANGUAGE == "Japanese" else 8
 SNAP_MIN_COVERAGE = 0.5

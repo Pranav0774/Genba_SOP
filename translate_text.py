@@ -9,11 +9,13 @@ import time
 
 import requests
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "qwen2.5:7b-instruct"
+import config
+
+OLLAMA_URL = config.OLLAMA_URL
+MODEL = config.TEXT_MODEL
 MAX_ATTEMPTS = 3
 REQUEST_TIMEOUT_SECONDS = 300
-GLOSSARY_PATH = r"D:\genba-sop\reference\glossary.txt"
+GLOSSARY_PATH = config.project_path("reference", "glossary.txt")
 
 VERIFY_MARK_JA = "（要確認）"
 VERIFY_MARK_EN = " (please verify)"

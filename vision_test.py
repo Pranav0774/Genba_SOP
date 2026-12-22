@@ -1,10 +1,12 @@
 import requests
 import base64
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "qwen2.5vl:7b"
+import config
 
-IMAGE_PATH = r"D:\genba-sop\photos\English\eng_03\eng_03-Scene-005-02.jpg"
+OLLAMA_URL = config.OLLAMA_URL
+MODEL = config.VISION_MODEL
+
+IMAGE_PATH = config.project_path("photos", "English", "eng_03", "eng_03-Scene-005-02.jpg")
 
 PROMPT = (
     "You are looking at a photo from a workplace training video. "

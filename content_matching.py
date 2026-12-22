@@ -9,9 +9,11 @@ import time
 import requests
 from PIL import Image
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-VISION_MODEL = "qwen2.5vl:7b"
-TEXT_MODEL = "qwen2.5:7b-instruct"
+import config
+
+OLLAMA_URL = config.OLLAMA_URL
+VISION_MODEL = config.VISION_MODEL
+TEXT_MODEL = config.TEXT_MODEL
 
 MAX_ATTEMPTS = 5
 RETRY_BACKOFF_SECONDS = 15

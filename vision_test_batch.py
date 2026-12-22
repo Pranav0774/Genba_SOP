@@ -2,11 +2,13 @@ import requests
 import base64
 import os
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "qwen2.5vl:7b"
+import config
 
-PHOTO_FOLDER = r"D:\genba-sop\photos\English\eng_03"
-OUTPUT_PATH = r"D:\genba-sop\reference\English\Vision_des\vision_descriptions_eng_03.txt"
+OLLAMA_URL = config.OLLAMA_URL
+MODEL = config.VISION_MODEL
+
+PHOTO_FOLDER = config.project_path("photos", "English", "eng_03")
+OUTPUT_PATH = config.reference_path("English", "Vision_des", "vision_descriptions_eng_03.txt")
 
 PROMPT = (
     "You are looking at a photo from a workplace training video. "

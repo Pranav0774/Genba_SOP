@@ -5,31 +5,29 @@ from docx.shared import Inches, Pt
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 
+import config
 from video_config import video_and_language
 
 VIDEO_NAME, LANGUAGE = video_and_language("jap_03")
 
-STEPS_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\SOPs\{VIDEO_NAME}_steps.txt"
-TOOLS_SAFETY_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\SOPs\{VIDEO_NAME}_tools_safety.txt"
-PHOTOS_FOLDER = (rf"D:\genba-sop\photos\{VIDEO_NAME}" if LANGUAGE == "Japanese"
-                 else rf"D:\genba-sop\photos\English\{VIDEO_NAME}")
-SCENE_CSV_PATH = rf"D:\genba-sop\photos\{VIDEO_NAME}\{VIDEO_NAME}-Scenes.csv"
-TRANSCRIPT_DIR = "Transcript_vocab_v3" if LANGUAGE == "Japanese" else "Transcript"
-TRANSCRIPT_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\{TRANSCRIPT_DIR}\{VIDEO_NAME}.txt"
+STEPS_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_steps.txt")
+TOOLS_SAFETY_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_tools_safety.txt")
+PHOTOS_FOLDER = config.photos_path(VIDEO_NAME, LANGUAGE)
+SCENE_CSV_PATH = config.project_path("photos", VIDEO_NAME, f"{VIDEO_NAME}-Scenes.csv")
+TRANSCRIPT_PATH = config.transcript_path(VIDEO_NAME, LANGUAGE)
 
 # "frames": cut the frame at each step's timestamp straight from the video (works for any video)
 # "content": pick from the pre-cut scene photos using vision-model descriptions
 # "time":    pick from the pre-cut scene photos by timestamp only
 MATCHING = "frames"
 SHOW_PHOTO_FILENAME = False
-VIDEO_PATH = (rf"D:\genba-sop\videos\japanese\{VIDEO_NAME}.mp4" if LANGUAGE == "Japanese"
-              else rf"D:\genba-sop\videos\english\{VIDEO_NAME}.mp4")
+VIDEO_PATH = config.video_path(VIDEO_NAME, LANGUAGE)
 FRAMES_FOLDER = os.path.join(PHOTOS_FOLDER, "step_frames")
-DESCRIPTIONS_CACHE_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\SOPs\{VIDEO_NAME}_photo_descriptions.json"
-MATCH_REPORT_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\SOPs\{VIDEO_NAME}_photo_match_report.txt"
+DESCRIPTIONS_CACHE_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_photo_descriptions.json")
+MATCH_REPORT_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_photo_match_report.txt")
 
-OUTPUT_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\SOPs\{VIDEO_NAME}_SOP.docx"
-LOG_PATH = rf"D:\genba-sop\reference\{LANGUAGE}\SOPs\{VIDEO_NAME}_selected_images_log.txt"
+OUTPUT_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_SOP.docx")
+LOG_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_selected_images_log.txt")
 
 EXCLUDE_PHOTOS_BEFORE_SECONDS = {
     "eng_04": 64.5,

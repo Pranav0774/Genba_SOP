@@ -28,14 +28,14 @@ import sys
 import tarfile
 import time
 
-os.environ.setdefault("HF_HOME", r"D:\genba-sop\hf_cache")
+import config  # sets the speech-model folder (HF_HOME) before huggingface_hub is imported
 sys.stdout.reconfigure(encoding="utf-8")
 
 from huggingface_hub import hf_hub_download
 
 from asr_metrics import char_errors, normalize
 
-ROOT = r"D:\genba-sop"
+ROOT = config.ROOT
 AUDIO_DIR = os.path.join(ROOT, "fleurs", "ja_jp", "test")
 OUT_DIR = os.path.join(ROOT, "reference", "Japanese", "FLEURS")
 SUMMARY_PATH = os.path.join(ROOT, "reference", "Japanese", "Results", "fleurs_ja_res.txt")
