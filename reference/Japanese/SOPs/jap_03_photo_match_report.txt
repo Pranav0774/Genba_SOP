@@ -28,7 +28,7 @@ Step 9 [170.3s]: 両方つくように
   -> frame at 171.45s (motion 3.4, sharpness 621)
 
 Step 10 [173.7s]: サイドブレーキニュートラルにします
-  -> frame at 176.70s (motion 0.0, sharpness 259)
+  -> frame at 179.70s (motion 3.3, sharpness 698)  CHECK: WINDOW EXTENDED (blurred or dark frames at first)
 
 Step 11 [196.3s]: バックします
   -> frame at 197.80s (motion 1.8, sharpness 677)

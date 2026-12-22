@@ -1,5 +1,5 @@
 CORRECTED 1x: ジャッキレース -> ジャッキベース
 CORRECTED 1x: レンタル機やリーチ車 -> レンタル機やリース車
-SAFETY marked 要確認, weak support in the transcript (33%): 悲劇は無造作な操作から生まれる可能性がある。
+SAFETY marked 要確認, weak support in the transcript (41%): 地盤が軟弱な場合は注意が必要である。
 TOOL added from the vocabulary list: ブーム (said as ブーム)
 TOOL added from the vocabulary list: 木材 (said as 木材)

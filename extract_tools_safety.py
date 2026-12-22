@@ -235,6 +235,186 @@ def add_vocabulary_tools(result, transcript):
     return "\n".join(lines), added
 
 
+def _vocabulary_keys(entries):
+    """Every vocabulary name and variant, normalized, mapped to its name."""
+    keys = {}
+    for name, variants in entries:
+        for v in [name, re.sub(r"（.*?）", "", name)] + variants:
+            if _normalize(v):
+                keys[_normalize(v)] = name
+    return keys
+
+
+_KANA_NOISE = re.compile(r"^[ぁ-んァ-ンー]{1,2}$")
+
+
+def canonical_tool_names(tools, entries):
+    """Japanese: a tool that is a known equipment name with one or two extra kana stuck to it is the
+    known name misheard by the speech recognition (スキ鉄板 for 敷き鉄板). Such an item is replaced
+    with the vocabulary name, so it is not listed a second time under its right name. Longer additions
+    (クレーンのフック, 厚い鉄板) are left as they are: they name something more specific."""
+    keys = _vocabulary_keys(entries)
+    variants = sorted(keys, key=len, reverse=True)
+    result, log = [], []
+    for item in tools:
+        key = _normalize(item)
+        if key in keys:
+            result.append(item)
+            continue
+        name = None
+        for v in variants:
+            if len(v) >= 2 and v in key:
+                rest = key.replace(v, "", 1)
+                if _KANA_NOISE.match(rest) and (key.startswith(rest) or key.endswith(rest)):
+                    name = keys[v]
+                break  # only the longest known name inside the item is considered
+        if name:
+            result.append(name)
+            log.append(f"TOOL renamed, misheard spelling of a known name: {item} -> {name}")
+        else:
+            result.append(item)
+    return result, log
+
+
+JA_NOT_TOOL_WORDS_PATH = r"D:\genba-sop\reference\Japanese\not_tool_words.txt"
+
+# Asked in Japanese, one item at a time, as a choice of category: on 24 labelled items from jap_01-03 this
+# was right on every item outside the vocabulary list. A YES/NO question in English was right on 18 of 24,
+# and asking about all items in one call gave answers that changed with the other items in the list.
+OBJECT_CHECK_PROMPT = """建設・工場の安全教育ビデオから作ったSOPの「使用工具・材料」リストを確認しています。リストは音声認識の文字起こしから作られたので、聞き間違いの言葉や、物ではない言葉が入っていることがあります。
+
+次の語を、下のどれか一つに分類してください。
+
+A: 物（道具、機械、車両、機械の部品や操作レバー、装置、材料、保護具、無線、携帯する書類やカード、運ぶ荷物やパレット、床の白線や台など）
+B: 場所・地面（地盤、地面、現場など）
+C: 状態（水平、安定など）
+D: 動作・点検・作業のやり方（点検、確認、合図など）
+E: 人・役割（オペレーター、作業員、合図者など）
+F: 意味が通じない言葉（音声認識の誤り）
+
+語: {item}
+文字起こしの該当箇所: 「{context}」
+
+答えはアルファベット一文字だけ（A〜F）。"""
+OBJECT_CATEGORIES = {"B": "a place or the ground", "C": "a state", "D": "an action or way of working",
+                     "E": "a person or role", "F": "a word that does not make sense (misheard)"}
+
+
+def _context_line(item, raw_transcript):
+    """The first transcript line that contains the item (or its first three characters)."""
+    key = _normalize(item)
+    for line in raw_transcript.split("\n"):
+        text = re.sub(_TIMESTAMP_MARKERS, "", line).strip()
+        normalized = _normalize(text)
+        if normalized and (key in normalized or (len(key) >= 3 and key[:3] in normalized)):
+            return text
+    return "(not found in the transcript)"
+
+
+def not_tool_word(item, words):
+    """The listed word the item is or ends with (地盤, 木の水平 -> 水平), or None."""
+    key = _normalize(item)
+    for word in sorted(words, key=len, reverse=True):
+        w = _normalize(word)
+        if w and key.endswith(w):
+            return word
+    return None
+
+
+def _object_category(item, context):
+    """The model's category letter (A-F) for one item, or None when the call fails or the answer is unclear."""
+    payload = {
+        "model": MODEL,
+        "prompt": OBJECT_CHECK_PROMPT.format(item=item, context=context),
+        "stream": False,
+        "options": {"num_predict": 5, "num_ctx": 2048, "temperature": 0, "seed": 7},
+    }
+    try:
+        response = requests.post(OLLAMA_URL, json=payload, timeout=REQUEST_TIMEOUT_SECONDS)
+        response.raise_for_status()
+        match = re.search(r"[A-F]", response.json().get("response", "").upper())
+    except (requests.exceptions.RequestException, ValueError):
+        return None
+    return match.group() if match else None
+
+
+def check_tools_are_objects(tools, raw_transcript, entries):
+    """Japanese: drop items that are not physical objects (地盤, 木の水平, misheard words like シリアル).
+    Items from the equipment vocabulary are trusted and never removed. The rest are removed when they
+    end with a word from not_tool_words.txt, or when the model puts them in a category other than
+    'object'. An item the model gives no clear answer for is kept: a reviewer can delete a wrong tool,
+    but cannot see one that was removed. Every removal is logged. Returns the kept tools and a log."""
+    keys = _vocabulary_keys(entries)
+    words = _data_lines(JA_NOT_TOOL_WORDS_PATH)
+    kept, log = [], []
+    for item in tools:
+        if _normalize(item) in keys:
+            kept.append(item)
+            continue
+        word = not_tool_word(item, words)
+        if word:
+            log.append(f"TOOL removed, not a physical object (ends with {word}): {item}")
+            continue
+        category = _object_category(item, _context_line(item, raw_transcript))
+        if category in OBJECT_CATEGORIES:
+            log.append(f"TOOL removed, not a physical object ({OBJECT_CATEGORIES[category]}): {item}")
+            continue
+        if category is None:
+            log.append(f"TOOL kept, no clear answer from the object check: {item}")
+        kept.append(item)
+    return kept, log
+
+
+def _list_key(item):
+    return _normalize(re.sub(r"（.*?）|\(.*?\)", "", item)) or _normalize(item)
+
+
+def remove_duplicates(items):
+    """Items in order, without repeats (same text ignoring spaces, punctuation and a reading in
+    brackets). Returns the list and the repeats that were removed."""
+    kept, seen, removed = [], set(), []
+    for item in items:
+        key = _list_key(item)
+        if key in seen:
+            removed.append(item)
+        else:
+            seen.add(key)
+            kept.append(item)
+    return kept, removed
+
+
+def finish_japanese_lists(result, raw_transcript, entries):
+    """Japanese, last step: rename misheard equipment names, drop items that are not objects, remove
+    repeats, and mark any item that still has a Chinese character with 要確認. Returns text and a log."""
+    from japanese_text import non_japanese_characters, to_japanese_kanji
+
+    tools, safety = parse_sections(result)
+    tools = [to_japanese_kanji(t) for t in tools]
+    safety = [to_japanese_kanji(s) for s in safety if not any(m in s for m in NONE_MARKERS)]
+    tools, log = canonical_tool_names(tools, entries)
+    tools, object_log = check_tools_are_objects(tools, raw_transcript, entries)
+    log += object_log
+    tools, repeated = remove_duplicates(tools)
+    log += [f"TOOL removed, listed twice: {t}" for t in repeated]
+    safety, repeated = remove_duplicates(safety)
+    log += [f"SAFETY removed, listed twice: {s}" for s in repeated]
+
+    def flag_chinese(items, kind):
+        out = []
+        for item in items:
+            bad = non_japanese_characters(item)
+            if bad and "要確認" not in item:
+                log.append(f"{kind} marked 要確認, Chinese character(s) {''.join(bad)} left: {item}")
+                item = f"{item}（要確認）"
+            out.append(item)
+        return out
+
+    tools, safety = flag_chinese(tools, "TOOL"), flag_chinese(safety, "SAFETY")
+    lines = ["TOOLS AND MATERIALS"] + [f"- {t}" for t in tools]
+    lines += ["", "SAFETY POINTS"] + [f"- {s}" for s in (safety or [NO_ITEMS["Japanese"]])]
+    return "\n".join(lines), log
+
+
 PART_CHARS = 2500
 
 
@@ -337,9 +517,18 @@ if __name__ == "__main__":
         raw_path = OUTPUT_PATH.replace("_tools_safety.txt", "_tools_safety_raw.txt")
         with open(raw_path, "w", encoding="utf-8") as f:
             f.write(result)
+        # The model sometimes writes Simplified Chinese characters (过負荷, 无線, 强风). Repair them first, so
+        # the checks below compare Japanese with Japanese: before this, 无線 failed the transcript check
+        # and 过負荷防止装置 was not seen as the same item as 過負荷防止装置 and was listed twice.
+        from japanese_text import to_japanese_kanji
+
+        repaired = to_japanese_kanji(result)
+        kanji_log = [f"KANJI repaired: {a} -> {b}" for a, b in zip(result.split("\n"), repaired.split("\n")) if a != b]
+        result = repaired
         result, changes = ground_result(result, raw_transcript)
         result, added = add_vocabulary_tools(result, raw_transcript)
-        changes = corrections + changes + added
+        result, finished = finish_japanese_lists(result, raw_transcript, load_tool_vocabulary())
+        changes = corrections + kanji_log + changes + added + finished
         log_path = OUTPUT_PATH.replace("_tools_safety.txt", "_grounding_log.txt")
         with open(log_path, "w", encoding="utf-8") as f:
             f.write("\n".join(changes) if changes else "No changes: every tool and safety point is supported.")

@@ -2,9 +2,11 @@ CORRECTED 3x: タフ化防止装置 -> 過負荷防止装置
 CORRECTED 1x: 共釣り -> 共吊り
 CORRECTED 1x: 斜め釣り -> 斜め吊り
 CORRECTED 1x: 釣りに走行 -> 吊り荷走行
-TOOL removed, not in the transcript: 无線
-TOOL added from the vocabulary list: ラフテレーンクレーン (said as ラフテレーンクレーン)
-TOOL added from the vocabulary list: 過負荷防止装置 (said as 過負荷防止装置)
+SAFETY marked 要確認, weak support in the transcript (46%): 原則として共吊りは禁止です
+TOOL added from the vocabulary list: 運転資格証 (said as 運転資格証)
+TOOL added from the vocabulary list: 安全装置 (said as 安全装置)
 TOOL added from the vocabulary list: 敷鉄板 (said as 敷鉄板)
-TOOL added from the vocabulary list: 防護管 (said as 防護管)
 TOOL added from the vocabulary list: 無線 (said as 無線)
+TOOL renamed, misheard spelling of a known name: スキ鉄板 -> 敷鉄板
+TOOL removed, not a physical object (ends with 地盤): 地盤
+TOOL removed, listed twice: 敷鉄板

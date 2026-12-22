@@ -256,9 +256,28 @@ def apply_cjk_font(doc, font_name="Yu Gothic", latin_too=True):
                 del rfonts.attrib[qn(attr)]
 
 
+def unique_items(items):
+    """Items in order without repeats: the same text ignoring case, spaces and punctuation is listed once."""
+    seen, kept = set(), []
+    for item in items:
+        key = re.sub(r"[\s、。,.!！?？「」『』・:：\-–—]", "", item).lower()
+        if key and key not in seen:
+            seen.add(key)
+            kept.append(item)
+    return kept
+
+
 def build_document(video_name, steps, tools, safety, matched_photos, output_path, log_path, language=None):
     language = language or LANGUAGE
     L = LABELS[language]
+    if language == "Japanese":
+        from japanese_text import to_japanese_kanji
+
+        steps = [(to_japanese_kanji(text), unclear, ts) for text, unclear, ts in steps]
+        tools = [to_japanese_kanji(t) for t in tools]
+        safety = [to_japanese_kanji(s) for s in safety]
+    # repair first, then remove repeats: 过負荷防止装置 and 過負荷防止装置 are the same item
+    tools, safety = unique_items(tools), unique_items(safety)
     doc = Document()
     # always set the East Asian font: an English document can still hold Japanese (untranslated lines)
     apply_cjk_font(doc, latin_too=language == "Japanese")

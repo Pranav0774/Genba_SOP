@@ -13,6 +13,9 @@ av==18.1.1
 # second Japanese recogniser (ReazonSpeech) for asr_compare.py / fleurs_check.py
 sherpa-onnx==2.0.1
 
+# converts Simplified Chinese characters the text model slips into Japanese (Apache-2.0)
+opencc==1.4.2
+
 # accuracy checks (WER / CER)
 jiwer==4.0.0
 rapidfuzz==3.14.5

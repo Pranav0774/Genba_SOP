@@ -315,6 +315,10 @@ if __name__ == "__main__":
     if LANGUAGE == "Japanese":
         all_steps = snap_steps_to_segments(all_steps, segments)
         print("Snapped step timestamps to the start of their source transcript segments.")
+        # the model sometimes writes Simplified Chinese characters; save the steps in Japanese kanji
+        from japanese_text import to_japanese_kanji
+
+        all_steps = [(ts, to_japanese_kanji(text)) for ts, text in all_steps]
 
     output_lines = []
     for i, (ts, text) in enumerate(all_steps, 1):

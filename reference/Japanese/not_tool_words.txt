@@ -1,0 +1,35 @@
+# Words that are never a tool or material: places, states, actions, ways of working and people.
+# A tools-list item that is one of these words, or ends with one (木の水平, 作業の役割), is removed
+# before the model's object check. One word per line. Items from tool_vocabulary.txt are never removed.
+# places and ground
+地盤
+地面
+現場
+場所
+位置
+足元
+通路
+# states
+水平
+垂直
+安定
+状態
+傾き
+# actions, checks and ways of working
+確認
+点検
+作業
+合図
+操作
+役割
+系統
+指示
+手順
+注意
+# people and roles
+オペレーター
+作業員
+作業者
+合図者
+運転者
+誘導者
