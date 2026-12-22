@@ -132,10 +132,19 @@ def sentence_coverage(sentence, segments):
     return best
 
 
+# A list item that is only a word for "none" is the model saying the list is empty, not an item. The
+# model sometimes writes 无 (Chinese for "none"), which becomes 無 after the kanji repair.
+NONE_ITEMS = {"none", "なし", "無し", "無", "无", "特になし", "該当なし"}
+
+
 def parse_sections(result):
     tools_match = re.search(r"TOOLS AND MATERIALS\s*(.*?)\s*SAFETY POINTS", result, re.DOTALL)
     safety_match = re.search(r"SAFETY POINTS\s*(.*)", result, re.DOTALL)
-    split = lambda m: [l.strip().lstrip("-").strip() for l in m.group(1).split("\n") if l.strip().lstrip("-").strip()] if m else []
+
+    def split(m):
+        items = [l.strip().lstrip("-").strip() for l in m.group(1).split("\n")] if m else []
+        return [item for item in items if item and _normalize(item) not in NONE_ITEMS]
+
     return split(tools_match), split(safety_match)
 
 
@@ -225,9 +234,14 @@ def add_vocabulary_tools(result, transcript):
     tools, safety = parse_sections(result)
     have = [_normalize(t) for t in tools]
     added = []
+    def same_item(k, h):
+        # one name inside the other counts only for names of two or more characters: a stray one-character
+        # item such as 無 must not hide 無線
+        return k == h or (min(len(k), len(h)) >= 2 and (k in h or h in k))
+
     for name, variant in vocabulary_tools(transcript, load_tool_vocabulary()):
         keys = [_normalize(re.sub(r"（.*?）", "", name)), _normalize(variant)]
-        if name in tools or any(k in h or h in k for k in keys for h in have if h):
+        if name in tools or any(same_item(k, h) for k in keys for h in have if h and k):
             continue
         tools.append(name)
         have.extend(keys)

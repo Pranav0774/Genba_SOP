@@ -81,6 +81,7 @@ def load_video_state(video, use_saved=True):
     st.session_state.translation_failed = []
     st.session_state.translation_version = st.session_state.get("translation_version", 0) + 1
     st.session_state.version = st.session_state.get("version", 0) + 1
+    st.session_state.built = []  # download buttons belong to the video they were built for
     st.session_state.loaded_video = video
 
 
