@@ -434,7 +434,7 @@ def finish_japanese_lists(result, raw_transcript, entries):
 # Task 5, change 6. The model lists the rules as safety points (they are already the steps) and leaves out the
 # warnings about what can go wrong, which are most of the reference safety points. These words mark a hazard or
 # a consequence in Japanese safety speech. Sentences that contain one are added from the transcript itself, so
-# nothing is invented: on jap_01-03 this raised the safety points found from 6 to 14 of 20.
+# nothing is invented: on jap_01-03 this raised the safety points found from 6 to 13 of 20.
 HAZARD_WORDS = re.compile(r"恐れ|危険|事故|災害|転倒|破損|感電|墜落|落下|挟まれ|巻き込|怪我|けが|崩れ|割れ|潜り込|"
                           r"取り消し|当たり|当たる|働きません|働かない")
 HAZARD_SHORT = 15            # a hit shorter than this is a fragment: the segment before it is added for context
