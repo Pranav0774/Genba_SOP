@@ -1,0 +1,36 @@
+{
+  "_about": "Hand check for flag_check.py (Task 4b, KPI A15), 27 Dec 2026. Each document step was compared with the correct transcript (Ground_Truth). Listed: real mistakes, i.e. a wrong word or a changed meaning. A shortened or reworded step with the same meaning is not a mistake. 'speech' = a speech-recognition error carried into the step; 'wording' = the step-writing model changed the meaning. Steps under '_unknown' cannot be judged because the correct transcript says the speech there is not known; they are left out of the counts.",
+  "jap_01": {
+    "3": ["speech: ジャッキレース should be ジャッキベース"],
+    "8": ["speech: リーチ車 should be リース車",
+          "wording: 使用を避ける (avoid using them) - the speech says to operate them carefully (くれぐれも慎重な操作を)"]
+  },
+  "jap_02": {
+    "4": ["speech: 手を返し前 should be 作業開始前",
+          "speech: タフ化防止装置 should be 過負荷防止装置"],
+    "5": ["speech: タフ化防止装置 should be 過負荷防止装置"],
+    "9": ["speech: 立って立ちます should be 立って出します"],
+    "17": ["speech: 釣りに走行 should be つり荷走行",
+           "speech: 減速として禁止 should be 原則として禁止"]
+  },
+  "jap_03": {
+    "1": ["wording: サイドブレーキをニュートラルにします - the speech is サイドブレーキ、ニュートラル (two separate actions)"],
+    "3": ["speech: 木を水平に should be 荷を水平に"],
+    "6": ["speech: 後ろシリアルをチェック should be 荷の水平をチェック"],
+    "8": ["speech: 前押し - the correct transcript rejects 前押し; the call is probably 前よし"],
+    "12": ["speech: チルトレバーで下ろします - the on-screen caption says リフトレバー, and the step before says never to use the tilt lever here"],
+    "17": ["speech: 前押し前押し - probably 前よし、前よし (correct transcript's candidate)"],
+    "18": ["speech: 底に入れる should be そこに入れる"],
+    "19": ["speech: サイドブレーキに戻らない should be サイドブレーキ、ニュートラル"],
+    "20": ["speech: 2の水平 should be 荷の水平"],
+    "21": ["speech: 前押し、後押し - the correct transcript rejects 前押し; a short confirmation call"],
+    "23": ["speech: 火の水でチェック should be 荷の水平チェック"],
+    "29": ["speech: 鼻の端の方を確認 should be 離れたのを確認"],
+    "31": ["speech: ミュートラブル should be ニュートラル"]
+  },
+  "_unknown": {
+    "jap_01": {"5": "抜かれないようにしたい - the correct transcript says this ending is not confirmed"},
+    "jap_03": {"13": "上げます / 下ろします - the correct transcript says the speaker may have corrected themself",
+               "32": "走行姿勢を進めまして - the correct transcript does not know the verb"}
+  }
+}

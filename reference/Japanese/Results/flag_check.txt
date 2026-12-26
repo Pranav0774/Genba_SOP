@@ -1,0 +1,168 @@
+KPI A15 — are the 要確認 marks useful?  (target: 70% or more of real mistakes inside a mark)
+Correct transcripts are PROVISIONAL: not yet checked by a Japanese reviewer.
+
+1. Mistakes in the DOCUMENT's steps (checked by hand against the correct transcript)
+   'inside a mark' = the marks the review app shows (model [UNCLEAR] + recognisers disagree).
+   'model mark only' = the marks a Word file built by generate_sop_docx.py on its own shows.
+video     mistakes inside a mark  share    inside model mark  share
+jap_01           3             0     0%                    0     0%
+jap_02           6             3    50%                    1    17%
+jap_03          13             9    69%                    0     0%
+total           22            12    55%                    1     5%
+
+2. Every TRANSCRIPT mistake (automatic; includes spelling-only and ones that never reach the document)
+video     mistakes inside a mark  share
+jap_01          10             0     0%   (2 left out: speech not known)
+jap_02          28            13    46%   (2 left out: speech not known)
+jap_03          63            53    84%   (4 left out: speech not known)
+total          101            66    65%
+
+3. How many steps are marked, and whether each mark points at a real mistake in the step
+   (marked steps that cannot be judged are left out of 'marked')
+video    steps marked  share  has mistake  false alarm  not judged
+jap_01      10      0     0%            0            0           1
+jap_02      21      4    19%            2            2           0
+jap_03      35     19    54%            9           10           2
+total       66     23    35%           11           12           3
+
+Marks by reason (a step can have both): marked steps / of them with a real mistake
+  model [UNCLEAR]: 1 / 1
+  recognisers disagree: 22 / 10
+
+Document mistakes, one per line:
+  jap_01 step  3 [no mark]  speech: ジャッキレース should be ジャッキベース
+  jap_01 step  8 [no mark]  speech: リーチ車 should be リース車
+  jap_01 step  8 [no mark]  wording: 使用を避ける (avoid using them) - the speech says to operate them carefully (くれぐれも慎重な操作を)
+  jap_02 step  4 [no mark]  speech: 手を返し前 should be 作業開始前
+  jap_02 step  4 [no mark]  speech: タフ化防止装置 should be 過負荷防止装置
+  jap_02 step  5 [要確認]      speech: タフ化防止装置 should be 過負荷防止装置
+  jap_02 step  9 [no mark]  speech: 立って立ちます should be 立って出します
+  jap_02 step 17 [要確認]      speech: 釣りに走行 should be つり荷走行
+  jap_02 step 17 [要確認]      speech: 減速として禁止 should be 原則として禁止
+  jap_03 step  1 [要確認]      wording: サイドブレーキをニュートラルにします - the speech is サイドブレーキ、ニュートラル (two separate actions)
+  jap_03 step  3 [no mark]  speech: 木を水平に should be 荷を水平に
+  jap_03 step  6 [no mark]  speech: 後ろシリアルをチェック should be 荷の水平をチェック
+  jap_03 step  8 [要確認]      speech: 前押し - the correct transcript rejects 前押し; the call is probably 前よし
+  jap_03 step 12 [no mark]  speech: チルトレバーで下ろします - the on-screen caption says リフトレバー, and the step before says never to use the tilt lever here
+  jap_03 step 17 [要確認]      speech: 前押し前押し - probably 前よし、前よし (correct transcript's candidate)
+  jap_03 step 18 [no mark]  speech: 底に入れる should be そこに入れる
+  jap_03 step 19 [要確認]      speech: サイドブレーキに戻らない should be サイドブレーキ、ニュートラル
+  jap_03 step 20 [要確認]      speech: 2の水平 should be 荷の水平
+  jap_03 step 21 [要確認]      speech: 前押し、後押し - the correct transcript rejects 前押し; a short confirmation call
+  jap_03 step 23 [要確認]      speech: 火の水でチェック should be 荷の水平チェック
+  jap_03 step 29 [要確認]      speech: 鼻の端の方を確認 should be 離れたのを確認
+  jap_03 step 31 [要確認]      speech: ミュートラブル should be ニュートラル
+
+Transcript mistakes, one per line:
+jap_01: 4 reviewer notes removed from the correct transcript, 882 characters compared
+  jap_01   88.9s step  2 [no mark]  correct 'キベ' -> machine 'ジレ'
+  jap_01  112.9s step  3 [no mark]  correct 'ベ' -> machine 'レ'
+  jap_01  124.7s step  4 [no mark]  correct 'ファ' -> machine 'パ'
+  jap_01  130.4s step  4 [left out] correct 'すべ' -> machine '全'
+  jap_01  132.4s step  4 [left out] correct '' -> machine 'このような場合は最初に厚い鉄板を敷いて抜かれないようにしたい'
+  jap_01  150.6s step  6 [no mark]  correct '高所' -> machine '工序'
+  jap_01  185.8s step  6 [no mark]  correct '感電' -> machine '関連'
+  jap_01  197.2s step  7 [no mark]  correct '線' -> machine '子'
+  jap_01  199.3s step  7 [no mark]  correct 'ス' -> machine 'チ'
+  jap_01  212.6s step  8 [no mark]  correct '高所' -> machine '工舎'
+  jap_01  212.6s step  8 [no mark]  correct '車' -> machine '者'
+  jap_01  231.6s step  8 [no mark]  correct 'しかし' -> machine ''
+jap_02: 11 reviewer notes removed from the correct transcript, 1003 characters compared
+  jap_02   22.7s step  1 [no mark]  correct '担' -> machine '散'
+  jap_02   32.4s step  2 [要確認]      correct '開始前' -> machine 'を返せない'
+  jap_02   38.5s step  2 [要確認]      correct 'った' -> machine 'つか'
+  jap_02   44.3s step  2 [要確認]      correct 'った' -> machine 'つか'
+  jap_02   52.8s step  2 [要確認]      correct '設置' -> machine '接'
+  jap_02   52.8s step  2 [要確認]      correct '転倒' -> machine '検討'
+  jap_02   52.8s step  2 [要確認]      correct '分' -> machine 'わ'
+  jap_02   78.2s step  2 [要確認]      correct '盛り土' -> machine '森戸'
+  jap_02   83.6s step  2 [要確認]      correct '整地' -> machine '設置'
+  jap_02   87.6s step  2 [要確認]      correct '敷' -> machine 'スキ'
+  jap_02   92.2s step  2 [要確認]      correct 'リ' -> machine 'レ'
+  jap_02  103.4s step  2 [left out] correct 'ク' -> machine 'プ'
+  jap_02  103.4s step  2 [left out] correct '' -> machine 'の安定する作業条件とその最大値で示したものが正確相過重症ですその機体形状の負荷をかけるとプレーン'
+  jap_02  122.6s step  4 [no mark]  correct '作業開始' -> machine '手を返し'
+  jap_02  122.6s step  4 [no mark]  correct '過負荷' -> machine 'タフ化'
+  jap_02  135.0s step  4 [no mark]  correct '自体' -> machine '事態'
+  jap_02  140.0s step  4 [no mark]  correct '過負荷' -> machine 'タフ化'
+  jap_02  146.2s step  5 [要確認]      correct '過負荷' -> machine 'タフ化'
+  jap_02  184.1s step  8 [no mark]  correct 'も' -> machine 'が'
+  jap_02  187.9s step  9 [no mark]  correct '出し' -> machine '立ち'
+  jap_02  206.8s step 10 [no mark]  correct '時' -> machine 'とき'
+  jap_02  263.5s step 13 [no mark]  correct 'フ' -> machine 'ク'
+  jap_02  263.5s step 13 [no mark]  correct 'クレーン' -> machine 'プレイ'
+  jap_02  263.5s step 13 [no mark]  correct '則' -> machine '足'
+  jap_02  284.6s step 14 [no mark]  correct 'づ' -> machine '釣'
+  jap_02  286.8s step 14 [no mark]  correct 'づ' -> machine '釣'
+  jap_02  310.3s step 17 [要確認]      correct 'つり荷' -> machine '釣りに'
+  jap_02  310.3s step 17 [要確認]      correct '原則' -> machine '減速'
+  jap_02  325.0s step 19 [no mark]  correct '' -> machine 'に'
+  jap_02  343.5s step 21 [no mark]  correct 'る' -> machine ''
+jap_03: 58 reviewer notes removed from the correct transcript, 1239 characters compared
+  jap_03    0.8s step  - [left out] correct '' -> machine 'この辺から説明するといいですか利益だけ説明すればいいですかはい'
+  jap_03   33.4s step  1 [left out] correct '' -> machine 'に'
+  jap_03   45.7s step  1 [要確認]      correct '爪が' -> machine 'おすすめの'
+  jap_03   48.1s step  1 [要確認]      correct '爪を' -> machine '右側で持ち上げてはい1目の水位を確認しましたらはい2目を'
+  jap_03   64.5s step  1 [要確認]      correct '' -> machine '前押し前押し'
+  jap_03   69.5s step  1 [要確認]      correct '爪を差' -> machine '1目を足'
+  jap_03   81.0s step  2 [要確認]      correct '線' -> machine '点'
+  jap_03   87.8s step  2 [要確認]      correct 'ニュートラル' -> machine 'に移られます'
+  jap_03   89.6s step  2 [要確認]      correct '荷役を' -> machine '2駅'
+  jap_03  102.1s step  2 [要確認]      correct '荷' -> machine '木'
+  jap_03  104.7s step  3 [no mark]  correct '荷' -> machine '木'
+  jap_03  117.5s step  4 [要確認]      correct '' -> machine 'いきますよ'
+  jap_03  129.6s step  4 [要確認]      correct 'つらを目標' -> machine '面を向くよう'
+  jap_03  132.6s step  4 [要確認]      correct 'ニュートラルにしま' -> machine 'に移動しますターンもあかんじゃないで'
+  jap_03  148.2s step  6 [no mark]  correct '荷の水平' -> machine 'はい後ろシリアル'
+  jap_03  153.2s step  7 [no mark]  correct 'す' -> machine 'ーす爪の先端が離れましたら前押し前押しで'
+  jap_03  165.3s step  8 [要確認]      correct '2度差し' -> machine '広さしめ'
+  jap_03  165.3s step  8 [要確認]      correct '差' -> machine '刺'
+  jap_03  170.3s step  9 [no mark]  correct '' -> machine '両方つくように'
+  jap_03  171.8s step  9 [no mark]  correct '構わ' -> machine 'かま'
+  jap_03  187.8s step 10 [要確認]      correct '荷の' -> machine 'はい色'
+  jap_03  187.8s step 10 [要確認]      correct 'を' -> machine ''
+  jap_03  189.9s step 10 [要確認]      correct 'します' -> machine 'よし'
+  jap_03  195.8s step 11 [要確認]      correct '' -> machine 'はい'
+  jap_03  198.3s step 11 [要確認]      correct '' -> machine '前前です'
+  jap_03  211.0s step 11 [要確認]      correct '' -> machine '50'
+  jap_03  211.0s step 11 [要確認]      correct '' -> machine 'くらい'
+  jap_03  220.4s step 11 [要確認]      correct 'はい' -> machine ''
+  jap_03  224.3s step 12 [no mark]  correct 'リフ' -> machine 'チル'
+  jap_03  226.3s step 12 [no mark]  correct '' -> machine 'はい'
+  jap_03  237.3s step 14 [要確認]      correct 'はい' -> machine ''
+  jap_03  247.5s step 14 [要確認]      correct 'はい' -> machine ''
+  jap_03  249.5s step 14 [要確認]      correct 'だいたい' -> machine '前押し後押し前押し後押し下ろしていきます来ました大体'
+  jap_03  268.1s step 14 [要確認]      correct 'はい' -> machine 'パレットの先端が20cmから30cmくらい台から近づけます'
+  jap_03  289.3s step 15 [no mark]  correct 'リ' -> machine 'ギ'
+  jap_03  300.7s step 17 [要確認]      correct '' -> machine '押し前押しで前'
+  jap_03  313.7s step 18 [no mark]  correct 'そこ' -> machine '底'
+  jap_03  323.4s step 19 [left out] correct 'ニュートラル' -> machine 'に戻らず3の半分5cmくらいまで下げます'
+  jap_03  331.5s step 20 [left out] correct '荷' -> machine 'ば2'
+  jap_03  336.2s step 20 [要確認]      correct '荷' -> machine '2'
+  jap_03  344.8s step 20 [要確認]      correct 'と' -> machine 'って'
+  jap_03  352.2s step 20 [要確認]      correct '離' -> machine '剥が'
+  jap_03  355.5s step 21 [要確認]      correct '' -> machine 'はい前押し後押し前押し後押し'
+  jap_03  373.6s step 22 [要確認]      correct 'はい' -> machine ''
+  jap_03  377.6s step 23 [要確認]      correct 'はい荷' -> machine '火'
+  jap_03  377.6s step 23 [要確認]      correct '平' -> machine 'で'
+  jap_03  380.6s step 23 [要確認]      correct 'よしはい' -> machine ''
+  jap_03  385.6s step 23 [要確認]      correct 'はい' -> machine ''
+  jap_03  385.6s step 23 [要確認]      correct 'よ' -> machine '押'
+  jap_03  385.6s step 23 [要確認]      correct 'よし' -> machine '押しで'
+  jap_03  393.1s step 24 [no mark]  correct 'い' -> machine ''
+  jap_03  401.1s step 25 [要確認]      correct 'こんな感じですね' -> machine ''
+  jap_03  404.4s step 25 [要確認]      correct '' -> machine 'に前'
+  jap_03  408.6s step 25 [要確認]      correct 'スト' -> machine 'ウスド'
+  jap_03  413.2s step 25 [要確認]      correct 'ニュー' -> machine 'にエン'
+  jap_03  419.2s step 27 [要確認]      correct 'の' -> machine '物'
+  jap_03  430.2s step 27 [要確認]      correct '白線' -> machine '発電'
+  jap_03  430.2s step 27 [要確認]      correct 'ように下ろし' -> machine 'んですよはい下げ'
+  jap_03  438.4s step 29 [要確認]      correct 'が離れたの' -> machine '鼻の端の方'
+  jap_03  438.4s step 29 [要確認]      correct 'す' -> machine 'したらはいよし前押しよし'
+  jap_03  452.9s step 31 [要確認]      correct 'そしたら' -> machine 'また'
+  jap_03  452.9s step 31 [要確認]      correct 'ニ' -> machine 'ミ'
+  jap_03  452.9s step 31 [要確認]      correct '' -> machine 'ブ'
+  jap_03  458.5s step 32 [要確認]      correct '' -> machine 'はい走行姿勢を進めましてはい踏切を進めます踏切を進めまして'
+  jap_03  467.0s step 32 [要確認]      correct 'ペ' -> machine 'ケ'
+  jap_03  486.7s step 33 [要確認]      correct 'チェーン' -> machine '前'
+  jap_03  495.0s step 35 [要確認]      correct '' -> machine '前を後ろに押して後ろ向きで降ります'
