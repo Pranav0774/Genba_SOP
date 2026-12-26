@@ -60,6 +60,21 @@ def parse_steps(path):
     return steps
 
 
+def add_recogniser_marks(video_name, steps):
+    """Japanese: also mark 要確認 on the steps whose speech the two recognisers disagree on (asr_compare.py),
+    as the review app does. Before this, a Word file built here showed only the model's [UNCLEAR] marks:
+    1 of the 22 real mistakes in jap_01-03 was inside a mark, against 12 in the review app (Task 4b)."""
+    import app_core
+
+    timed = [{"ts": ts, "index": i} for i, (_, _, ts) in enumerate(steps)]
+    marked = set()
+    for segment in app_core.asr_check(video_name):
+        owner = app_core.step_at(timed, segment["start"])
+        if owner is not None:
+            marked.add(owner["index"])
+    return [(text, unclear or i in marked, ts) for i, (text, unclear, ts) in enumerate(steps)]
+
+
 def parse_tools_safety(path):
     with open(path, "r", encoding="utf-8") as f:
         content = f.read()
@@ -351,7 +366,9 @@ def build_document(video_name, steps, tools, safety, matched_photos, output_path
 if __name__ == "__main__":
     print("Parsing steps...")
     steps = parse_steps(STEPS_PATH)
-    print(f"Found {len(steps)} steps ({sum(1 for _, u, _ in steps if u)} marked unclear)")
+    if LANGUAGE == "Japanese":
+        steps = add_recogniser_marks(VIDEO_NAME, steps)
+    print(f"Found {len(steps)} steps ({sum(1 for _, u, _ in steps if u)} marked 要確認)")
 
     print("Parsing tools and safety...")
     tools, safety = parse_tools_safety(TOOLS_SAFETY_PATH)

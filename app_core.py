@@ -188,13 +188,15 @@ def initial_review(video, use_full_steps=False):
 
 
 def asr_check(video):
-    """Segments asr_compare.py flagged (large-v3 and ReazonSpeech disagree), or [] if it has not been run."""
+    """Segments where large-v3 and ReazonSpeech disagree (asr_compare.py output), or [] if it has not been run.
+    Segments where ReazonSpeech returned much less text count too: they hid real errors (後ろシリアル for
+    荷の水平) and marking them added no false alarms on jap_01-03 (Task 5, flag_check.py)."""
     path = os.path.join(ROOT, "reference", "Japanese", "ASR_compare", f"{video}_asr_compare.json")
     if language_of(video) != "Japanese" or not os.path.exists(path):
         return []
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
-    return [s for s in data["segments"] if s.get("flagged") and s["disagreement"] >= data["flag_threshold"]]
+    return [s for s in data["segments"] if s["disagreement"] >= data["flag_threshold"]]
 
 
 def reversed_meaning(video, items):

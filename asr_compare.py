@@ -106,10 +106,11 @@ for n, seg in enumerate(segments, 1):
     owner = step_for(seg, steps)
     seg["step"] = owner["number"] if owner else None
     seg["step_unclear"] = bool(owner and owner["unclear"])
-    # ReazonSpeech often returns only "はい" for short or quiet segments; that is the second tool missing the
-    # speech, not evidence against large-v3, so those segments are listed apart and do not flag a step.
+    # ReazonSpeech often returns only "はい" for short or quiet segments. That can be the second tool missing
+    # the speech, but such segments also hid real errors (後ろシリアル for 荷の水平), so they flag a step too;
+    # second_dropped is kept so the report can say why.
     seg["second_dropped"] = len(normalize(seg["reazonspeech"])) < DROPPED_RATIO * len(normalize(seg["whisper"]))
-    seg["flagged"] = (seg["disagreement"] >= DISAGREEMENT_FLAG and not seg["second_dropped"]) or seg["step_unclear"]
+    seg["flagged"] = seg["disagreement"] >= DISAGREEMENT_FLAG or seg["step_unclear"]
     print(f"[{n}/{len(segments)}] {seg['start']:.1f}s  {seg['disagreement']:.0%}  {seg['reazonspeech']}")
 elapsed = time.time() - began
 
@@ -122,7 +123,6 @@ with open(os.path.join(OUT_DIR, f"{VIDEO_NAME}_asr_compare.json"), "w", encoding
               ensure_ascii=False, indent=1)
 
 flagged = [s for s in segments if s["flagged"]]
-dropped = [s for s in segments if s["second_dropped"] and not s["flagged"] and s["disagreement"] >= DISAGREEMENT_FLAG]
 steps_by_number = {s["number"]: s for s in steps}
 flagged_steps = sorted({s["step"] for s in flagged if s["step"] is not None})
 whisper_text = "".join(s["whisper"] for s in segments)
@@ -131,8 +131,7 @@ second_text = "".join(s["reazonspeech"] for s in segments)
 lines = [
     f"ASR second opinion for {VIDEO_NAME}: large-v3 (pipeline transcript) vs ReazonSpeech k2-v2",
     f"Segments: {len(segments)}   flagged: {len(flagged)}   "
-    f"(disagreement >= {DISAGREEMENT_FLAG:.0%}, or the segment feeds a step marked [UNCLEAR])   "
-    f"not judged (ReazonSpeech lost the speech): {len(dropped)}",
+    f"(disagreement >= {DISAGREEMENT_FLAG:.0%}, or the segment feeds a step marked [UNCLEAR])",
     f"Average disagreement: {sum(s['disagreement'] for s in segments) / max(len(segments), 1):.0%}   "
     f"ReazonSpeech time: {elapsed:.0f} s",
     "",
@@ -161,17 +160,13 @@ if flagged_steps:
 lines.append("FLAGGED SEGMENTS")
 for s in flagged:
     where = f"step {s['step']}" if s["step"] is not None else "before the first step"
-    reason = "step marked [UNCLEAR]" if s["step_unclear"] and s["disagreement"] < DISAGREEMENT_FLAG else ""
+    reason = ("step marked [UNCLEAR]" if s["step_unclear"] and s["disagreement"] < DISAGREEMENT_FLAG
+              else "ReazonSpeech returned much less text" if s["second_dropped"] else "")
     lines += [
         f"[{s['start']:.1f}s -> {s['end']:.1f}s]  {where}  disagreement {s['disagreement']:.0%}  {reason}".rstrip(),
         f"    large-v3:     {s['whisper']}",
         f"    ReazonSpeech: {s['reazonspeech']}",
     ]
-
-if dropped:
-    lines += ["", "NOT JUDGED: ReazonSpeech returned much less text than large-v3, so it gives no second opinion here"]
-    for s in dropped:
-        lines.append(f"[{s['start']:.1f}s] step {s['step']}  large-v3: {s['whisper']}  |  ReazonSpeech: {s['reazonspeech']}")
 
 report = "\n".join(lines)
 report_path = os.path.join(OUT_DIR, f"{VIDEO_NAME}_asr_compare.txt")

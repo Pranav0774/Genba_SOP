@@ -3,31 +3,31 @@ Correct transcripts are PROVISIONAL: not yet checked by a Japanese reviewer.
 
 1. Mistakes in the DOCUMENT's steps (checked by hand against the correct transcript)
    'inside a mark' = the marks the review app shows (model [UNCLEAR] + recognisers disagree).
-   'model mark only' = the marks a Word file built by generate_sop_docx.py on its own shows.
+   'model mark only' = the model's [UNCLEAR] marks alone (all a Word file from generate_sop_docx.py showed before Task 5).
 video     mistakes inside a mark  share    inside model mark  share
 jap_01           3             0     0%                    0     0%
 jap_02           6             3    50%                    1    17%
-jap_03          13             9    69%                    0     0%
-total           22            12    55%                    1     5%
+jap_03          13            11    85%                    0     0%
+total           22            14    64%                    1     5%
 
 2. Every TRANSCRIPT mistake (automatic; includes spelling-only and ones that never reach the document)
 video     mistakes inside a mark  share
 jap_01          10             0     0%   (2 left out: speech not known)
 jap_02          28            13    46%   (2 left out: speech not known)
-jap_03          63            53    84%   (4 left out: speech not known)
-total          101            66    65%
+jap_03          63            56    89%   (4 left out: speech not known)
+total          101            69    68%
 
 3. How many steps are marked, and whether each mark points at a real mistake in the step
    (marked steps that cannot be judged are left out of 'marked')
 video    steps marked  share  has mistake  false alarm  not judged
 jap_01      10      0     0%            0            0           1
 jap_02      21      4    19%            2            2           0
-jap_03      35     19    54%            9           10           2
-total       66     23    35%           11           12           3
+jap_03      35     21    60%           11           10           2
+total       66     25    38%           13           12           3
 
 Marks by reason (a step can have both): marked steps / of them with a real mistake
   model [UNCLEAR]: 1 / 1
-  recognisers disagree: 22 / 10
+  recognisers disagree: 24 / 12
 
 Document mistakes, one per line:
   jap_01 step  3 [no mark]  speech: ジャッキレース should be ジャッキベース
@@ -41,9 +41,9 @@ Document mistakes, one per line:
   jap_02 step 17 [要確認]      speech: 減速として禁止 should be 原則として禁止
   jap_03 step  1 [要確認]      wording: サイドブレーキをニュートラルにします - the speech is サイドブレーキ、ニュートラル (two separate actions)
   jap_03 step  3 [no mark]  speech: 木を水平に should be 荷を水平に
-  jap_03 step  6 [no mark]  speech: 後ろシリアルをチェック should be 荷の水平をチェック
+  jap_03 step  6 [要確認]      speech: 後ろシリアルをチェック should be 荷の水平をチェック
   jap_03 step  8 [要確認]      speech: 前押し - the correct transcript rejects 前押し; the call is probably 前よし
-  jap_03 step 12 [no mark]  speech: チルトレバーで下ろします - the on-screen caption says リフトレバー, and the step before says never to use the tilt lever here
+  jap_03 step 12 [要確認]      speech: チルトレバーで下ろします - the on-screen caption says リフトレバー, and the step before says never to use the tilt lever here
   jap_03 step 17 [要確認]      speech: 前押し前押し - probably 前よし、前よし (correct transcript's candidate)
   jap_03 step 18 [no mark]  speech: 底に入れる should be そこに入れる
   jap_03 step 19 [要確認]      speech: サイドブレーキに戻らない should be サイドブレーキ、ニュートラル
@@ -113,7 +113,7 @@ jap_03: 58 reviewer notes removed from the correct transcript, 1239 characters c
   jap_03  117.5s step  4 [要確認]      correct '' -> machine 'いきますよ'
   jap_03  129.6s step  4 [要確認]      correct 'つらを目標' -> machine '面を向くよう'
   jap_03  132.6s step  4 [要確認]      correct 'ニュートラルにしま' -> machine 'に移動しますターンもあかんじゃないで'
-  jap_03  148.2s step  6 [no mark]  correct '荷の水平' -> machine 'はい後ろシリアル'
+  jap_03  148.2s step  6 [要確認]      correct '荷の水平' -> machine 'はい後ろシリアル'
   jap_03  153.2s step  7 [no mark]  correct 'す' -> machine 'ーす爪の先端が離れましたら前押し前押しで'
   jap_03  165.3s step  8 [要確認]      correct '2度差し' -> machine '広さしめ'
   jap_03  165.3s step  8 [要確認]      correct '差' -> machine '刺'
@@ -127,8 +127,8 @@ jap_03: 58 reviewer notes removed from the correct transcript, 1239 characters c
   jap_03  211.0s step 11 [要確認]      correct '' -> machine '50'
   jap_03  211.0s step 11 [要確認]      correct '' -> machine 'くらい'
   jap_03  220.4s step 11 [要確認]      correct 'はい' -> machine ''
-  jap_03  224.3s step 12 [no mark]  correct 'リフ' -> machine 'チル'
-  jap_03  226.3s step 12 [no mark]  correct '' -> machine 'はい'
+  jap_03  224.3s step 12 [要確認]      correct 'リフ' -> machine 'チル'
+  jap_03  226.3s step 12 [要確認]      correct '' -> machine 'はい'
   jap_03  237.3s step 14 [要確認]      correct 'はい' -> machine ''
   jap_03  247.5s step 14 [要確認]      correct 'はい' -> machine ''
   jap_03  249.5s step 14 [要確認]      correct 'だいたい' -> machine '前押し後押し前押し後押し下ろしていきます来ました大体'

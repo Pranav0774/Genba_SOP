@@ -270,7 +270,7 @@ def main():
         "",
         "1. Mistakes in the DOCUMENT's steps (checked by hand against the correct transcript)",
         "   'inside a mark' = the marks the review app shows (model [UNCLEAR] + recognisers disagree).",
-        "   'model mark only' = the marks a Word file built by generate_sop_docx.py on its own shows.",
+        "   'model mark only' = the model's [UNCLEAR] marks alone (all a Word file from generate_sop_docx.py showed before Task 5).",
         f"{'video':8} {'mistakes':>9} {'inside a mark':>13} {'share':>6} {'inside model mark':>20} {'share':>6}",
         *rows_d,
         f"{'total':8} {t['d_all']:>9} {t['d_in']:>13} {pct(t['d_in'], t['d_all']):>6} {t['d_model']:>20} "
