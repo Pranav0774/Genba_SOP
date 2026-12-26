@@ -75,6 +75,19 @@ Run time: about 15 minutes, with under 1 GB of memory free.
 With less Japanese text per call the model switched to Chinese, and without the whole quiz in one chunk it lost
 which answer was correct.
 
+### Change 3b — Japanese steps: keep 24-segment chunks, only replace the "2 to 8 steps" hint (A3) — REJECTED
+
+The hint was replaced with "a section that is a list of rules gives one step per rule".
+
+| Video | Before | After |
+|---|---|---|
+| jap_02 | 70% (16/23) | **written in Chinese again** (運転資格証要時刻携帯, 確実実施検査，発現異常要修理) |
+| jap_01 | 67% (6/9) | 56% (5/9) |
+
+The wording change alone pushes the model into Chinese. **Lesson:** the Japanese prompt is fragile, and small
+rewordings flip the language. The changes that worked (6, 7) leave the prompt alone and add text taken from the
+transcript.
+
 ### Change 4 — a safety prompt asking for hazard warnings and their causes (A5) — REJECTED
 
 | Video | Tools | Safety | A5 before → after |
