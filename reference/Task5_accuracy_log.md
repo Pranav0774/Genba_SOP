@@ -121,3 +121,21 @@ jap_01: nothing added (its narration has no sentence ending like this), 67% stay
 reference step was already counted as found, so 79% stays.
 
 **A3 average: 67% → 69%** (target 80%).
+
+### Change 5 — English: in a process video, each process stage is a step (A3) — KEPT
+
+eng_05 is a factory documentary in the passive voice ("the bottles are labelled"). The English prompt kept only
+actions a worker is told to do, so most process stages were dropped. A rule in the chunk prompt and the clean-up
+prompt now keeps each stage of a process the narrator describes.
+
+| Video | Before | After |
+|---|---|---|
+| eng_05 | 57% (13/23) | **83% (19/23)** — order still 100% |
+
+Newly found: dilute the syrup, add sweetener, label, inspect bottles, warm to room temperature, seal the cans.
+Still missing: water from the wells and syrup by forklift (first 40 s), final inspection, washing the cans.
+Cost: some near-repeats (two "flush with filtered water", two "heat the film") and one non-instruction
+("This process involves …"), so a little more editing. One run only — English runs are not seeded and vary —
+but the gain is 6 steps, all of them the process stages the rule is for. Run time: 16 minutes.
+
+**A3 average: 69% → 72%.**

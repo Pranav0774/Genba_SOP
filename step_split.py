@@ -42,6 +42,7 @@ STRICT RULES - follow these exactly:
    - Single-word or filler exclamations ("Mm.", "Flat.", "Okay.")
 3. Instructions are often phrased indirectly. KEEP them as steps, for example: "you have to ...", "you also need to ...", "use your ... to ...", "make sure ...", "first ...", "I'll ...", "let's add ...", "next I ...". A choice or setting the worker must make (which size, which setting) is a step too.
    Product recommendations, shopping advice and tips about what to buy are NOT steps.
+   Process videos: when the narrator describes how something is made instead of telling the viewer what to do (for example a factory tour in the passive voice: "the syrup is diluted with water in a mixing unit", "the bottles are then labelled"), each stage of the process is a step. Write it as an action ("Dilute the syrup with water in the mixing unit").
 4. Every step you DO keep must start with its timestamp in square brackets, e.g. "[12.3s] Step text". Do NOT number the steps yourself.
 5. Write each kept step as a short imperative instruction, removing filler words.
 6. If a kept step is ambiguous or unclear, mark it with "[UNCLEAR]" at the end.
@@ -174,6 +175,8 @@ Some of these may NOT be genuine physical actions - they could be leftover jokes
 Review the list and output ONLY the entries that describe a genuine, actionable physical step someone would follow to perform the task. Remove everything else. Keep the original timestamp and wording for the ones you keep - do not rewrite them.
 
 Also remove: entries that only explain a reason or a result and contain no action; filler that announces work without saying what to do (e.g. "Let's begin"); shopping or buying advice (e.g. "Buy a good pair of gloves"); and an entry that repeats the one just before it.
+
+In a process video (a narrator describing how something is made, often in the passive voice), each stage of the process is a genuine step: keep it.
 
 IMPORTANT: testing, trying out, or verifying the finished build (e.g. "try it out with the planer", "test run with the planer", "assign someone to hold the shop vac for dust collection") is a genuine, valuable final step, NOT commentary - keep entries like this. Only remove entries that are actual jokes, sponsor reads, or meta-commentary about the video itself, not steps about validating the finished product.
 
