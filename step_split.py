@@ -252,6 +252,37 @@ def snap_steps_to_segments(steps, segments):
     return sorted(snapped, key=lambda x: x[0])
 
 
+# Task 5, change 7. The model drops some rules while it reads a chunk (jap_02: 共吊りは禁止, 斜め吊り・横引きは禁止).
+# A transcript sentence that ends as a clear instruction or rule and that no step covers is added as a step, word
+# for word, so nothing is invented. Japanese only.
+INSTRUCTION_END = re.compile(r"(ください|しましょう|禁止|いけません|必要があります|お願いしたい|しないこと|すること)[。！!]?$")
+INSTRUCTION_COVERED = 0.6     # a step whose wording is this much inside the sentence already covers it
+
+
+def add_missed_instructions(steps, segments):
+    """Japanese: (steps, log) with every uncovered instruction sentence of the transcript added as a step."""
+    added = []
+    for start, _end, text in segments:
+        text = text.strip()
+        if not INSTRUCTION_END.search(text):
+            continue
+        sentence = _normalize_for_match(text)
+        covered = False
+        for _ts, step in steps:
+            step_norm = _normalize_for_match(step)
+            if not step_norm:
+                continue
+            blocks = difflib.SequenceMatcher(None, step_norm, sentence, autojunk=False).get_matching_blocks()
+            if sum(b.size for b in blocks if b.size >= 2) / len(step_norm) >= INSTRUCTION_COVERED:
+                covered = True
+                break
+        if not covered:
+            step = re.sub(r"^(\d+[.．、]\s*|はい[、,]?\s*|そして[、,]?\s*)+", "", text).rstrip("。")
+            added.append((start, step))
+    log = [f"STEP added from the transcript (instruction no step covered) [{ts:.1f}s]: {t}" for ts, t in added]
+    return sorted(steps + added, key=lambda x: x[0]), log
+
+
 def parse_step_lines(raw_output):
     lines = []
     for line in raw_output.split("\n"):
@@ -320,6 +351,9 @@ if __name__ == "__main__":
         from japanese_text import to_japanese_kanji
 
         all_steps = [(ts, to_japanese_kanji(text)) for ts, text in all_steps]
+        all_steps, added = add_missed_instructions(all_steps, segments)
+        for line in added:
+            print(line)
 
     output_lines = []
     for i, (ts, text) in enumerate(all_steps, 1):

@@ -104,3 +104,20 @@ disagree on is marked 要確認. Statistics (死亡災害は約32%) and points a
 word itself is a speech error (転倒する恐れ), so the point is not carried. The added quotes keep speech errors
 (プレーン for クレーン, マウスド for マスト); the reviewer corrects them like any other text.
 Measured by applying the step to the current (committed) model lists; the full pipeline run is in the final check.
+
+### Change 7 — add the transcript's instruction sentences that no step covers (A3) — KEPT
+
+`step_split.add_missed_instructions`, Japanese. A transcript sentence that ends as a clear instruction or rule
+(〜ください, 〜しましょう, 〜禁止, 〜いけません, 〜必要があります, 〜お願いしたい) and that no step's wording covers is added
+as a step, word for word. Nothing is invented. Added steps go through the same 要確認 marking by time.
+
+| Run | jap_02 before | jap_02 after | Added |
+|---|---|---|---|
+| Committed steps (old laptop) | 74% (17/23) | **87% (20/23)** | 敷鉄板で補強, 共吊りは禁止, 斜め吊り・横引きは禁止 (+ その点を心がけて…, not a reference step) |
+| Today's run (this laptop) | 70% (16/23) | **87% (20/23)** | 見える位置で合図, 合図を復唱, 共釣りは禁止, 吊り荷走行は禁止 (+ その点を心がけて…) |
+
+jap_01: nothing added (its narration has no sentence ending like this), 67% stays. jap_03: adds
+ここではチルトレバーは絶対使わないでください, the rule the current step contradicts (チルトレバーで下ろします). Its
+reference step was already counted as found, so 79% stays.
+
+**A3 average: 67% → 69%** (target 80%).
