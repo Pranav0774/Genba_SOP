@@ -55,3 +55,52 @@ the disagreement is 35% or more, like any other segment (`app_core.asr_check`, `
 
 Kept: 2 more mistakes caught and no new false alarms. Not tried: lowering the threshold. Reaching 70% needs
 0.20, where more than half of all steps would be marked (see `flag_check_summary.md`).
+
+### Baseline run on this laptop (for comparison, not a change)
+
+step_split on jap_02 with today's code: **16/23 steps found (70%)**. The committed file, made on the old laptop
+with the same code and seed, scored 74%. One run can move by a step or so between machines.
+Most missing steps are lost while the model reads a chunk (指揮命令系統, 立場ごとの注意点, 見える位置で合図, 復唱,
+共づり, つり荷走行 never reach the draft). The clean-up pass removed one more (オペレーター側に立つ).
+Run time: about 15 minutes, with under 1 GB of memory free.
+
+### Change 3 — Japanese steps: chunks of 12 segments instead of 24, no "2 to 8 steps" hint (A3) — REJECTED
+
+| Video | Before | After |
+|---|---|---|
+| jap_02 | 70% (16/23, this laptop) | 78% by content (18/23), but **written in Chinese** (運転資格証要随時携帯, 確保検査并及時修復異常) |
+| jap_01 | 67% (6/9) | 33% (3/9), and adds the wrong quiz answer as a step: アウトリガーをコンクリート蓋に直接設置する |
+| jap_03 | 79% (27/34) | not scored (63 near-verbatim steps), the change was already rejected |
+
+With less Japanese text per call the model switched to Chinese, and without the whole quiz in one chunk it lost
+which answer was correct.
+
+### Change 4 — a safety prompt asking for hazard warnings and their causes (A5) — REJECTED
+
+| Video | Tools | Safety | A5 before → after |
+|---|---|---|---|
+| jap_01 | 6/7 → 5/7 | 3/6 → 3/6 | 69% → 62% |
+| jap_02 | 9/10 → 9/10 | 0/6 → 2/6 | 56% → 69% |
+| jap_03 | 8/12 → 9/12 | 3/8 → 3/8 | 55% → 60% |
+
+A small gain alone (+2 safety points out of 20), but the whole answer changes, so the tools list changed too
+(jap_01 lost レバー and ボタン, jap_03 lost フォークリフト), and the jap_02 safety list grew to 18 items, mostly the
+rules repeated. Combined with change 6 it scored lower than change 6 alone (Japanese A5 total 217 against 225).
+
+### Change 6 — add the transcript's hazard warnings to the safety list (A5) — KEPT
+
+`extract_tools_safety.add_hazard_warnings`, Japanese. Sentences with a hazard or consequence word (恐れ, 危険, 災害,
+転倒, 破損, 感電, 割れ, 崩れ, 潜り込, 取り消し, 当たる, 働かない, …) are added from the transcript, with the segment
+before when it runs on into them. They are quotes, so nothing is invented. A warning the two speech recognisers
+disagree on is marked 要確認. Statistics (死亡災害は約32%) and points already in the list are skipped.
+
+| Video | Safety before → after | A5 before → after | Added |
+|---|---|---|---|
+| jap_01 | 3/6 → 4/6 | 69% → 77% | バランスが崩れる (tyres on the ground), 潜り込んでしまう, 割れてしまった |
+| jap_02 | 0/6 → 5/6 | 56% → 88% | 6 warnings, incl. 警告を無視すると災害が発生する恐れ, 免許取り消しになる場合 |
+| jap_03 | 3/8 → 4/8 | 55% → 60% | 前に行きますとマ(ス)トが当たります |
+
+**A5 average: 66% → 72%** (target 70%). Not counted: jap_02 このように直接地盤に接すると検討する恐れ — the hazard
+word itself is a speech error (転倒する恐れ), so the point is not carried. The added quotes keep speech errors
+(プレーン for クレーン, マウスド for マスト); the reviewer corrects them like any other text.
+Measured by applying the step to the current (committed) model lists; the full pipeline run is in the final check.

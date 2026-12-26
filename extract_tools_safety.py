@@ -431,6 +431,55 @@ def finish_japanese_lists(result, raw_transcript, entries):
     return "\n".join(lines), log
 
 
+# Task 5, change 6. The model lists the rules as safety points (they are already the steps) and leaves out the
+# warnings about what can go wrong, which are most of the reference safety points. These words mark a hazard or
+# a consequence in Japanese safety speech. Sentences that contain one are added from the transcript itself, so
+# nothing is invented: on jap_01-03 this raised the safety points found from 6 to 14 of 20.
+HAZARD_WORDS = re.compile(r"恐れ|危険|事故|災害|転倒|破損|感電|墜落|落下|挟まれ|巻き込|怪我|けが|崩れ|割れ|潜り込|"
+                          r"取り消し|当たり|当たる|働きません|働かない")
+HAZARD_SHORT = 15            # a hit shorter than this is a fragment: the segment before it is added for context
+# the segment before a hit is also added when it runs on into the hit (ends in a joining form: 〜と, 〜ば, 〜て, 〜り)
+RUNS_ON = re.compile(r"(と|ば|て|で|り|が|ので|から|、)$")
+HAZARD_SAME_AS = 0.7         # an existing safety point this alike already covers the warning
+
+
+def transcript_segments(raw_transcript):
+    return [(float(a), text.strip()) for a, _b, text in
+            re.findall(r"\[(\d+\.?\d*)s\s*->\s*(\d+\.?\d*)s\]\s*(.*)", raw_transcript)]
+
+
+def add_hazard_warnings(result, raw_transcript, video=None):
+    """Japanese: add the transcript's hazard warnings (HAZARD_WORDS) that the safety list does not already
+    cover. A warning whose speech the two recognisers disagree on is marked 要確認. Returns text and a log."""
+    tools, safety = parse_sections(result)
+    safety = [s for s in safety if not any(m in s for m in NONE_MARKERS)]
+    disputed = set()
+    if video:
+        import app_core
+        disputed = {round(s["start"], 1) for s in app_core.asr_check(video)}
+    segments = transcript_segments(raw_transcript)
+    log = []
+    for i, (start, text) in enumerate(segments):
+        if not HAZARD_WORDS.search(text) or "%" in text:      # a statistic (死亡災害は約32%) is not a warning
+            continue
+        used = [(start, text)]
+        previous = segments[i - 1] if i else None
+        if previous and (len(_normalize(text)) < HAZARD_SHORT or RUNS_ON.search(previous[1].rstrip())):
+            used.insert(0, previous)
+        warning = "、".join(t.rstrip("。、") for _, t in used) + "。"
+        key = _normalize(warning)
+        if any(difflib.SequenceMatcher(None, key, _normalize(s), autojunk=False).ratio() >= HAZARD_SAME_AS
+               or _normalize(text) in _normalize(s) for s in safety):
+            continue
+        if any(round(t, 1) in disputed for t, _ in used):
+            warning += "（要確認）"
+        safety.append(warning)
+        log.append(f"SAFETY added from the transcript (hazard warning at {start:.1f}s): {warning}")
+    lines = ["TOOLS AND MATERIALS"] + [f"- {t}" for t in tools]
+    lines += ["", "SAFETY POINTS"] + [f"- {s}" for s in (safety or [NO_ITEMS["Japanese"]])]
+    return "\n".join(lines), log
+
+
 PART_CHARS = 2500
 
 
@@ -544,7 +593,8 @@ if __name__ == "__main__":
         result, changes = ground_result(result, raw_transcript)
         result, added = add_vocabulary_tools(result, raw_transcript)
         result, finished = finish_japanese_lists(result, raw_transcript, load_tool_vocabulary())
-        changes = corrections + kanji_log + changes + added + finished
+        result, hazards = add_hazard_warnings(result, raw_transcript, VIDEO_NAME)
+        changes = corrections + kanji_log + changes + added + finished + hazards
         log_path = OUTPUT_PATH.replace("_tools_safety.txt", "_grounding_log.txt")
         with open(log_path, "w", encoding="utf-8") as f:
             f.write("\n".join(changes) if changes else "No changes: every tool and safety point is supported.")
