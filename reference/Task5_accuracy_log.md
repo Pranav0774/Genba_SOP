@@ -135,6 +135,15 @@ reference step was already counted as found, so 79% stays.
 
 **A3 average: 67% → 69%** (target 80%).
 
+**Checked on a video not used for tuning (jap_04, disc grinder; no reference SOP, so no score).** The word lists of
+changes 6 and 7 were chosen while looking at jap_01–03, so both were run on jap_04's saved outputs:
+- Change 7 found two real rules the model had dropped: 軍手をしてはいけません, and checking that the wheel's rated speed
+  and size match the machine. It also added 5 useless steps: 4 that only point elsewhere (ご覧の点を守ってください) and
+  1 already inside a longer step. Both faults are fixed: jap_04 now gets only the two real rules. On jap_01–03 the
+  only difference is that その点を心がけて… is no longer added; the scores do not change.
+- Change 6 added one point, the inspection of the wheel for cracks (ひび、割れ). True, but it is a check, not a hazard
+  warning, and it repeats a step. Left as it is.
+
 ### Change 5 — English: in a process video, each process stage is a step (A3) — KEPT
 
 eng_05 is a factory documentary in the passive voice ("the bottles are labelled"). The English prompt kept only
@@ -152,3 +161,19 @@ Cost: some near-repeats (two "flush with filtered water", two "heat the film") a
 but the gain is 6 steps, all of them the process stages the rule is for. Run time: 16 minutes.
 
 **A3 average: 69% → 72%.**
+
+### Change 8 — English: each action the presenter shows in the first person is a step (A3) — checking
+
+eng_01 and eng_03 are demonstrations ("I like to use a clamp", "I add some supplemental pieces", "I found the
+blood vessel"). The English prompt kept mostly imperative sentences, so these actions were dropped. A rule in the
+chunk prompt now keeps each action or choice the presenter shows, written as an instruction. Its examples are
+neutral (a blade, a dial). A first version used eng_01's own sentences as examples; that run (3/4) is not
+counted, because it tests the prompt on its own examples.
+
+| Video | Before | After |
+|---|---|---|
+| eng_01 | 25% (1/4) | **50% (2/4)** in both runs: probe on the arm, find the blood vessel. Still missing: choose the probe, adjust the image (drafted once, removed by the clean-up pass) |
+| eng_03 | 63% (12/19) | **79% (15/19)**: gains mark the screw locations, clamp before driving screws, supplemental blocks, casters; loses "place the planer" |
+
+Cost on eng_03: one step taken from the sponsor read ("Charge devices via USB ports") and two weak ones ("Use
+screws", "Flatten the lines"). Run time: 23 minutes for eng_03.

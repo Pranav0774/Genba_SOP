@@ -260,6 +260,9 @@ def snap_steps_to_segments(steps, segments):
 # for word, so nothing is invented. Japanese only.
 INSTRUCTION_END = re.compile(r"(ください|しましょう|禁止|いけません|必要があります|お願いしたい|しないこと|すること)[。！!]?$")
 INSTRUCTION_COVERED = 0.6     # a step whose wording is this much inside the sentence already covers it
+INSTRUCTION_INSIDE = 0.9      # or the sentence is, in one piece, this much inside a longer step
+# "follow the points shown / the following": it points at other sentences and says nothing by itself
+POINTER_ONLY = re.compile(r"(ご覧の|次の|以下の|その|この|これらの)(点|こと|事項)[をに]")
 
 
 def add_missed_instructions(steps, segments):
@@ -267,7 +270,7 @@ def add_missed_instructions(steps, segments):
     added = []
     for start, _end, text in segments:
         text = text.strip()
-        if not INSTRUCTION_END.search(text):
+        if not INSTRUCTION_END.search(text) or POINTER_ONLY.search(text):
             continue
         sentence = _normalize_for_match(text)
         covered = False
@@ -276,7 +279,8 @@ def add_missed_instructions(steps, segments):
             if not step_norm:
                 continue
             blocks = difflib.SequenceMatcher(None, step_norm, sentence, autojunk=False).get_matching_blocks()
-            if sum(b.size for b in blocks if b.size >= 2) / len(step_norm) >= INSTRUCTION_COVERED:
+            if (sum(b.size for b in blocks if b.size >= 2) / len(step_norm) >= INSTRUCTION_COVERED
+                    or max(b.size for b in blocks) >= INSTRUCTION_INSIDE * len(sentence)):
                 covered = True
                 break
         if not covered:
