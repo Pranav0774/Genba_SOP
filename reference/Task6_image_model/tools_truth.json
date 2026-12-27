@@ -1,0 +1,13 @@
+{
+  "_about": "Tools and materials visible in the step photos, listed from the photos before the image model was run (27 Dec 2026). 'missing' = in the reference SOP, not in our tools list, and visible in at least one step photo. 'also_visible' = really there, so not a wrong answer, but not in the reference SOP.",
+  "eng_03": {
+    "missing_from_list": ["saw", "drill bits", "wood glue", "pencil", "scrap wood", "SketchUp"],
+    "missing": ["saw (miter saw)", "drill bits", "wood glue", "pencil", "scrap wood"],
+    "also_visible": ["2x4", "1x4", "drill", "screws", "clamps", "jigsaw", "planer", "casters", "tape measure", "ear protection", "respirator", "power station", "battery charger", "workbench", "water bottle", "speaker", "square"]
+  },
+  "eng_04": {
+    "missing_from_list": ["saw", "drill bits", "wood glue", "clamps", "scrap wood", "tape measure and pencil"],
+    "missing": ["saw (miter saw)", "drill bits", "wood glue", "clamps", "scrap wood", "tape measure and pencil"],
+    "also_visible": ["2x4", "1x4", "drill", "screws", "square", "planer", "dowel", "ear protection", "respirator", "power station", "jigsaw", "pliers", "phone", "charger", "work stand", "rolling cart", "cable"]
+  }
+}

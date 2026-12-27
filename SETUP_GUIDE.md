@@ -56,7 +56,7 @@ ollama pull qwen2.5:7b-instruct
 ollama list
 ```
 
-`qwen2.5vl:7b` is only needed for the optional photo-by-content mode and can be skipped.
+`qwen2.5vl:7b` is only needed for the optional photo-by-content mode and can be skipped. The app does not use it; see [why](reference/Task6_image_model/README.md).
 
 The models are about 5 GB each. To keep them off the C: drive, open the Ollama window, go to
 **Settings**, and set **Model location** to a folder on another drive. Then quit Ollama from its tray

@@ -20,6 +20,8 @@ Full spec, KPIs and scope are in [`Genba_Video_SOP_Generator 1.docx`](Genba_Vide
 
 Supporting files: [`app_core.py`](app_core.py) (app logic), [`translate_text.py`](translate_text.py) and [`reference/glossary.txt`](reference/glossary.txt) (translation with a domain glossary), [`japanese_text.py`](japanese_text.py) (repairs and detects Chinese characters the model leaks into Japanese: a fixed table, then OpenCC for any other character Japanese does not use; applied to steps, tools and safety points when they are saved and again when the Word file is built, which also removes repeated tools and safety points), [`video_config.py`](video_config.py) (video name from the command line).
 
+The image model `qwen2.5vl` was tested and is not used: [results and reasons](reference/Task6_image_model/README.md).
+
 Accuracy and test tooling from Phase 1 is unchanged: [`wer_check.py`](wer_check.py), [`cer_check.py`](cer_check.py), [`mix_noise_snr.py`](mix_noise_snr.py).
 
 ## Japanese accuracy checks without a Japanese reviewer
