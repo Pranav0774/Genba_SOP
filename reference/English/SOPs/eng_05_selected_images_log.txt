@@ -1,61 +1,115 @@
 Selected Image Log — eng_05
 ============================================================
-Step 1 [74.8s]: Blend and pump syrup, water, and sweetener through pipes
+Step 1 [43.1s]: Dilute the syrup with water in the mixing unit
   -> Selected image: eng_05-step-001.jpg
 
-Step 2 [80.4s]: Transfer mixture to batch tanks
+Step 2 [54.2s]: Add precise amounts of natural or artificial sweeteners depending on the product
   -> Selected image: eng_05-step-002.jpg
 
-Step 3 [86.1s]: Carbonate mix with CO2 in votator
+Step 3 [74.8s]: Blend and pump syrup, water, and sweetener through pipes
   -> Selected image: eng_05-step-003.jpg
 
-Step 4 [107.8s]: Label bottles
+Step 4 [80.4s]: Flow mixture to votator at mixing station
   -> Selected image: eng_05-step-004.jpg
 
-Step 5 [142.0s]: Scan bottles for defects
+Step 5 [86.1s]: Infuse mix with carbon dioxide
   -> Selected image: eng_05-step-005.jpg
 
-Step 6 [183.8s]: Air removed from bottles
+Step 6 [98.1s]: Flip bottles upside down
   -> Selected image: eng_05-step-006.jpg
 
-Step 7 [189.1s]: Apply aluminum crown to bottles
+Step 7 [103.1s]: Flush bottles with filtered water
   -> Selected image: eng_05-step-007.jpg
 
-Step 8 [220.6s]: Pump mixture into filling lines
+Step 8 [107.1s]: Return bottles upright
   -> Selected image: eng_05-step-008.jpg
 
-Step 9 [224.9s]: Fill cans with mixture
+Step 9 [118.4s]: Label bottles
   -> Selected image: eng_05-step-009.jpg
 
-Step 10 [230.1s]: Supervise can seaming process
+Step 10 [130.9s]: Scan bottles for defects
   -> Selected image: eng_05-step-010.jpg
 
-Step 11 [269.2s]: Cut cardboard to correct length
+Step 11 [142.0s]: Remove any bottle that fails inspection from the line
   -> Selected image: eng_05-step-011.jpg
 
-Step 12 [274.0s]: Shape cardboard to fit bottles
+Step 12 [157.6s]: Flow syrup mixture at 41 to 43 degrees into bottles
   -> Selected image: eng_05-step-012.jpg
 
-Step 13 [278.5s]: Secure packaging with pre-folded clips
+Step 13 [169.3s]: Transfer filled bottles to filler's reservoir
   -> Selected image: eng_05-step-013.jpg
 
-Step 14 [283.1s]: Wrap bottles in shrink film
+Step 14 [179.6s]: Apply caps to bottles
   -> Selected image: eng_05-step-014.jpg
 
-Step 15 [296.4s]: Pack cans into boxes
+Step 15 [183.8s]: Ensure caps are sealed tightly
   -> Selected image: eng_05-step-015.jpg
 
-Step 16 [312.2s]: Wrap plastic film around boxes
+Step 16 [189.1s]: Crimp on aluminum crown
   -> Selected image: eng_05-step-016.jpg
 
-Step 17 [315.6s]: Heat the shrink wrap film
+Step 17 [198.8s]: Bring bottles to room temperature
   -> Selected image: eng_05-step-017.jpg
 
-Step 18 [318.9s]: Shrink wrap cans
+Step 18 [210.7s]: Clean cans
   -> Selected image: eng_05-step-018.jpg
 
-Step 19 [355.3s]: Wrap sorted cases to keep them stable during transport
+Step 19 [224.9s]: Fill cans with mixture
   -> Selected image: eng_05-step-019.jpg
 
-Step 20 [389.2s]: Load pallets onto trucks
+Step 20 [230.1s]: Seem cans
   -> Selected image: eng_05-step-020.jpg
+
+Step 21 [241.5s]: High-speed cameras and sensors check for misaligned seams or accidental spills
+  -> Selected image: eng_05-step-021.jpg
+
+Step 22 [261.5s]: Once the bottles are filled and capped, they're wrapped in cardboard for protection
+  -> Selected image: eng_05-step-022.jpg
+
+Step 23 [265.6s]: Unwind cardboard from a reel
+  -> Selected image: eng_05-step-023.jpg
+
+Step 24 [269.2s]: The cardboard is unwound from a reel, cut to the correct length
+  -> Selected image: eng_05-step-024.jpg
+
+Step 25 [274.0s]: Shape cardboard to fit around bottles
+  -> Selected image: eng_05-step-025.jpg
+
+Step 26 [278.5s]: Secure packaging with pre-folded clips
+  -> Selected image: eng_05-step-026.jpg
+
+Step 27 [283.1s]: Wrap bottles in cardboard
+  -> Selected image: eng_05-step-027.jpg
+
+Step 28 [287.7s]: Apply shrink wrap tightly
+  -> Selected image: eng_05-step-028.jpg
+
+Step 29 [293.5s]: Pack cans into sturdy boxes
+  -> Selected image: eng_05-step-029.jpg
+
+Step 30 [296.4s]: Ensure boxes are precisely the right size to hold cans securely
+  -> Selected image: eng_05-step-030.jpg
+
+Step 31 [312.2s]: Wrap plastic film around boxes
+  -> Selected image: eng_05-step-031.jpg
+
+Step 32 [315.6s]: Heat the film to shrink it tightly around the cans
+  -> Selected image: eng_05-step-032.jpg
+
+Step 33 [326.7s]: Sort bottle cases by automated systems
+  -> Selected image: eng_05-step-033.jpg
+
+Step 34 [355.3s]: Wrap the sorted cases to keep them stable during transport
+  -> Selected image: eng_05-step-034.jpg
+
+Step 35 [359.2s]: Shrink-wrap sorted cases to keep them stable during transport
+  -> Selected image: eng_05-step-035.jpg
+
+Step 36 [375.1s]: Stack cases with precision using robots
+  -> Selected image: eng_05-step-036.jpg
+
+Step 37 [391.9s]: Load the pallets onto trucks
+  -> Selected image: eng_05-step-037.jpg
+
+Step 38 [399.4s]: Monitor loading to ensure security and efficiency
+  -> Selected image: eng_05-step-038.jpg

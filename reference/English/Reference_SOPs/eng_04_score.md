@@ -15,26 +15,26 @@ A reference step counts as found when a generated step (G1, G2, ...) carries its
 |---|---|---|
 | 1 | Measurements and cut list | G3 |
 | 2 | Cut all parts at the start | G3 |
-| 3 | Assemble legs (scrap support, square) | G4 |
+| 3 | Assemble legs (scrap support, square) | G5, G6, G7 |
 | 4 | Glue the joints | not found |
-| 5 | Screws at each leg joint | G5, G6 |
-| 6 | Measure stretcher locations, pre-drill | G7-G9 |
-| 7 | Clamp stretchers, drive screws | G10, G11 |
-| 8 | Cut four 1x4 pieces | G12-G14 |
-| 9 | Glue and screw two pieces per leg | G15, G16 |
-| 10 | Cut top support to length | G17 |
-| 11 | Mark upright positions | G18 |
-| 12 | Glue top support, drive screws | G19 |
-| 13 | Top hole through both pieces | G21, G22 |
-| 14 | Series of height holes | G23, G24 |
-| 15 | Repeat on the other side | G25, G26 |
-| 16 | Dowel stops | G27 |
-| 17 | Test with the planer and shop vac | G39, G40 |
+| 5 | Screws at each leg joint | G8 |
+| 6 | Measure stretcher locations, pre-drill | G10 |
+| 7 | Clamp stretchers, drive screws | G11, G12 |
+| 8 | Cut four 1x4 pieces | G13, G14 |
+| 9 | Glue and screw two pieces per leg | G15 |
+| 10 | Cut top support to length | G20 |
+| 11 | Mark upright positions | G21 |
+| 12 | Glue top support, drive screws | G22, G23 |
+| 13 | Top hole through both pieces | G26 |
+| 14 | Series of height holes | G27, G28 |
+| 15 | Repeat on the other side | G29 |
+| 16 | Dowel stops | G30 |
+| 17 | Test with the planer and shop vac | G37 |
 
 ## Notes
 
-Not steps: G1, G2 (introduction), G28 ("Drill two holes up"), G31, G32 (fragments), G37, G38 (filler).
-G29-G36 are the closing tips, listed as steps. Repeats: G13, G22, G26, G30, G34, G40.
+Scored on 27 December 2026 (Task 5) on this laptop's run.
+Missing: gluing the joints. Not steps: G16 (filler), G17-G19 (sponsor segment and an invented line). G31-G36 are the closing tips.
 Tools found: drill, screws, square, 2x4, 1x4, dowel, shop vac, planer. Missing: saw, drill bits, glue,
 clamps, scrap wood, tape measure and pencil. Wrong: Jackery Explorer 1000, laptop (sponsor segment),
 "None mentioned in transcript" listed as a tool.

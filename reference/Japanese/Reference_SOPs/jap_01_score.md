@@ -5,9 +5,9 @@ A reference step counts as found when a generated step (G1, G2, ...) carries its
 
 | KPI | Score | Target |
 |---|---|---|
-| A3 Steps found | 67% (6 of 9) | 80% |
-| A4 Step order | 100% (6 of 6) | 90% |
-| A5 Tools and safety found | 54% (tools 5 of 7, safety 2 of 6) | 70% |
+| A3 Steps found | 56% (5 of 9) | 80% |
+| A4 Step order | 100% (5 of 5) | 90% |
+| A5 Tools and safety found | 77% (tools 6 of 7, safety 4 of 6) | 70% |
 
 ## Steps
 
@@ -17,18 +17,16 @@ A reference step counts as found when a generated step (G1, G2, ...) carries its
 | 2 | 地盤の状態を確認する | G2 |
 | 3 | 軟弱地盤では厚い鉄板を敷く | G5 |
 | 4 | 木材で養生する | G6 |
-| 5 | コンクリート蓋に直接設置しない | (G4 describes the cover cracking only) |
-| 6 | 電線に気をつける | G7 |
-| 7 | レンタル機・リース車は慎重に操作する | G9 |
+| 5 | コンクリート蓋に直接設置しない | not found |
+| 6 | 電線に気をつける | not found |
+| 7 | レンタル機・リース車は慎重に操作する | G8 |
 | 8 | ボタン・レバーを一つ一つ確認する | not found |
 | 9 | 慣れで無造作に操作しない | not found |
 
 ## Notes
 
-Not steps: G3, G4 (descriptions of the wrong examples), G10 (closing message). G8 changes the meaning
-("avoid using" rental machines; the video says operate them carefully).
-Tools found: アウトリガー, ジャッキベース, 厚い鉄板, ブーム, 木材. Missing: 高所作業車, 操作ボタン・レバー.
-Safety found: rentals without insulation, careless operation. Missing: tyres on the ground, soft ground,
-concrete covers crack, electric wires.
-Reversed safety point: 地盤が軟弱な場合、コンクリート蓋に直接アウトリガーを設置する方が安定する. The video shows the
-cover cracking.
+Scored on 27 December 2026 (Task 5) on this laptop's run.
+Missing: concrete cover (G4 only describes it cracking), electric wires, checking each lever (G9 describes how people used to do it),
+careless operation. The file made on the old laptop had the wires step (6 of 9). G9 高ness is a model error, marked 要確認.
+Tools missing: 高所作業車. Safety found: tyres on the ground, soft ground, concrete covers, no insulation.
+Safety missing: electric wires, careless operation.

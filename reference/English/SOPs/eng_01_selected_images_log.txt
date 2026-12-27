@@ -1,4 +1,7 @@
 Selected Image Log — eng_01
 ============================================================
-Step 1 [16.2s]: Demonstrate on arm
-  -> Selected image: eng_01-Scene-002-01.jpg
+Step 1 [16.2s]: Position the probe against the arm to begin scanning
+  -> Selected image: eng_01-step-001.jpg
+
+Step 2 [23.2s]: Identify the blood vessel as the red blob on the screen
+  -> Selected image: eng_01-step-002.jpg

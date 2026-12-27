@@ -3,6 +3,24 @@
 Checked 27 Dec 2026 on jap_01, jap_02 and jap_03 (66 steps). Script: `flag_check.py`.
 Full lists: `flag_check.txt`. Hand labels: `step_mistake_labels.json`. Worksheet: `flag_check_worksheet.txt`.
 
+> **Update after Task 5 (27 Dec 2026): 89% (16 of 18), above the 70% target.** The rest of this page is the first
+> check, on the older step files; numbers and step numbers below refer to those. `flag_check.txt` and
+> `step_mistake_labels.json` now hold the new check.
+>
+> | Video | Real mistakes in the steps | Inside a 要確認 mark |
+> |---|---|---|
+> | jap_01 | 1 | 1 |
+> | jap_02 | 3 | 2 |
+> | jap_03 | 14 | 13 |
+> | **Total** | **18** | **16 (89%)** |
+>
+> - 25 of 66 steps are marked; 11 marks point at no mistake.
+> - Not marked: 木の水平 for 荷の水平 (jap_03 step 3) and 手を返し前 for 作業開始前 (jap_02 step 5).
+> - Five jap_03 steps and one jap_01 step could not be judged, because the correct transcript does not know the speech.
+> - Why it rose: "lost speech" segments are now marked, and known speech errors are corrected, so fewer mistakes are
+>   left. The new steps were also judged a little more strictly.
+> - Word files built from the command line now show the same marks as the app.
+
 **Spec method (A15):** count the real mistakes that fall inside a 要確認 mark. Target: 70% or more.
 
 **Caveat:** the correct transcripts are still provisional. A Japanese reviewer hasn't checked them yet, and they

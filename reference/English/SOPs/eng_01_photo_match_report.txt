@@ -1,0 +1,7 @@
+Frame match report (exact-time frames)
+============================================================
+Step 1 [16.2s]: Position the probe against the arm to begin scanning
+  -> frame at 18.70s (motion 5.1, sharpness 737)
+
+Step 2 [23.2s]: Identify the blood vessel as the red blob on the screen
+  -> frame at 25.20s (motion 12.0, sharpness 89)

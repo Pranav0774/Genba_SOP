@@ -1,55 +1,109 @@
 Frame match report (exact-time frames)
 ============================================================
-Step 1 [89.3s]: Fire up the drills
+Step 1 [20.2s]: Get a stand for the planer
+  -> frame at 21.23s (motion 45.7, sharpness 121)  CHECK: POSSIBLE TRANSITION
+
+Step 2 [20.2s]: Position the planer on a stand
+  -> frame at 21.27s (motion 45.5, sharpness 114)  CHECK: SAME MOMENT AS PREVIOUS STEP, POSSIBLE TRANSITION
+
+Step 3 [66.3s]: Cut all the parts for the primary frame first
+  -> frame at 68.30s (motion 13.0, sharpness 100)
+
+Step 4 [89.3s]: Fire up the drills
   -> frame at 90.45s (motion 13.5, sharpness 101)
 
-Step 2 [91.9s]: Get started by making the two side sub-assemblies
-  -> frame at 92.90s (motion 3.8, sharpness 1093)
+Step 5 [95.4s]: Make the two side sub-assemblies
+  -> frame at 97.40s (motion 2.9, sharpness 84)
 
-Step 3 [100.5s]: Jam screws in from the outside
+Step 6 [100.5s]: Jam some screws in from the outside
   -> frame at 102.00s (motion 4.4, sharpness 69)
 
-Step 4 [106.0s]: Mark screw locations
-  -> frame at 110.00s (motion 2.2, sharpness 84)  CHECK: WINDOW EXTENDED (blurred or dark frames at first)
-
-Step 5 [111.9s]: Drill pilot holes from the outside
+Step 7 [111.9s]: Drill pilot holes from the outside
   -> frame at 112.90s (motion 5.0, sharpness 95)
 
-Step 6 [125.5s]: Use larger bit to counterbore about an inch down
-  -> frame at 129.10s (motion 5.9, sharpness 144)  CHECK: WINDOW EXTENDED (blurred or dark frames at first)
+Step 8 [116.2s]: Sink the screw pretty deep
+  -> frame at 117.20s (motion 2.4, sharpness 88)
 
-Step 7 [136.5s]: Apply glue to each joint
+Step 9 [116.2s]: Bites into the adjoining piece
+  -> frame at 119.20s (motion 3.8, sharpness 84)
+
+Step 10 [128.4s]: Clean off the bench
+  -> frame at 129.40s (motion 10.9, sharpness 125)
+
+Step 11 [136.5s]: Apply glue to each joint
   -> frame at 137.60s (motion 4.5, sharpness 91)
 
-Step 8 [188.8s]: Carefully locate the screw holes
-  -> frame at 189.80s (motion 5.7, sharpness 45)
+Step 12 [144.5s]: Use a clamp to hold pieces together while driving screws
+  -> frame at 145.50s (motion 6.7, sharpness 102)
 
-Step 9 [201.3s]: Start one side at a time
-  -> frame at 202.45s (motion 24.7, sharpness 39)  CHECK: POSSIBLE TRANSITION
+Step 13 [146.6s]: Prevent screws from slipping
+  -> frame at 147.60s (motion 3.0, sharpness 115)
 
-Step 10 [216.9s]: Keep things from shifting
+Step 14 [151.0s]: Use four-inch screws
+  -> frame at 152.50s (motion 3.2, sharpness 82)
+
+Step 15 [161.2s]: Assemble the second one
+  -> frame at 162.20s (motion 8.7, sharpness 71)
+
+Step 16 [186.4s]: Connect these two with the other rails
+  -> frame at 187.40s (motion 3.9, sharpness 43)
+
+Step 17 [186.4s]: Locate the screw holes
+  -> frame at 188.50s (motion 4.3, sharpness 47)
+
+Step 18 [191.0s]: Offset them slightly to avoid hitting previous screws
+  -> frame at 195.10s (motion 3.1, sharpness 78)  CHECK: WINDOW EXTENDED (blurred or dark frames at first)
+
+Step 19 [201.3s]: Start one side at a time
+  -> frame at 202.40s (motion 25.6, sharpness 42)  CHECK: POSSIBLE TRANSITION
+
+Step 20 [202.8s]: Use clamps to keep things from shifting
+  -> frame at 203.90s (motion 29.3, sharpness 43)  CHECK: POSSIBLE TRANSITION
+
+Step 21 [216.9s]: Position the other side
   -> frame at 219.90s (motion 5.1, sharpness 103)
 
-Step 11 [398.3s]: Cut one-by-fours into slats
+Step 22 [229.5s]: Locate screw holes for the other side
+  -> frame at 231.50s (motion 28.2, sharpness 66)  CHECK: POSSIBLE TRANSITION
+
+Step 23 [348.5s]: Attach the wheels to the stand
+  -> frame at 349.20s (motion 3.9, sharpness 71)
+
+Step 24 [349.5s]: Add three-inch casters
+  -> frame at 351.00s (motion 1.8, sharpness 73)
+
+Step 25 [359.8s]: Add supplemental pieces to the bottom
+  -> frame at 361.80s (motion 4.2, sharpness 54)
+
+Step 26 [390.8s]: Cut a bunch of one-by-fours into slats
+  -> frame at 392.80s (motion 4.1, sharpness 118)
+
+Step 27 [398.3s]: Notch the two outer slats for the legs
   -> frame at 400.30s (motion 11.9, sharpness 66)
 
-Step 12 [400.8s]: Notch outer slats for legs
-  -> frame at 401.50s (motion 21.4, sharpness 36)  CHECK: POSSIBLE TRANSITION
+Step 28 [400.8s]: Draw the lines for notching
+  -> frame at 401.80s (motion 11.0, sharpness 51)
 
-Step 13 [401.8s]: Draw lines for notching
-  -> frame at 402.80s (motion 3.7, sharpness 70)
+Step 29 [411.2s]: Flatten the lines
+  -> frame at 411.90s (motion 74.0, sharpness 49)  CHECK: POSSIBLE TRANSITION
 
-Step 14 [412.2s]: Use a jigsaw to cut out the notches
+Step 30 [412.2s]: Use a jigsaw to cut out the notches
   -> frame at 413.70s (motion 7.7, sharpness 57)
 
-Step 15 [423.9s]: Attach the slat to the frame with a single screw
-  -> frame at 424.90s (motion 6.7, sharpness 50)
+Step 31 [422.8s]: Attach each slat to the frame with a single screw
+  -> frame at 423.80s (motion 17.6, sharpness 55)
 
-Step 16 [426.1s]: Place a single screw in the middle
-  -> frame at 427.10s (motion 4.4, sharpness 55)
+Step 32 [426.1s]: Allow the boards to expand and contract freely with a single screw in the middle
+  -> frame at 427.28s (motion 5.4, sharpness 54)
 
-Step 17 [439.4s]: Add a little overhang on each side of the top
+Step 33 [426.1s]: Place a single screw in the middle of each board
+  -> frame at 427.62s (motion 6.6, sharpness 55)  CHECK: SAME MOMENT AS PREVIOUS STEP
+
+Step 34 [439.4s]: Add a little overhang on each side of the top
   -> frame at 440.40s (motion 14.5, sharpness 54)
 
-Step 18 [453.1s]: Bring in the planer to test the finished stand
+Step 35 [441.5s]: Space them as evenly as possible
+  -> frame at 443.50s (motion 4.5, sharpness 61)
+
+Step 36 [453.1s]: Bring in the planer
   -> frame at 454.60s (motion 15.0, sharpness 77)

@@ -1,61 +1,115 @@
 Frame match report (exact-time frames)
 ============================================================
-Step 1 [74.8s]: Blend and pump syrup, water, and sweetener through pipes
+Step 1 [43.1s]: Dilute the syrup with water in the mixing unit
+  -> frame at 46.10s (motion 0.4, sharpness 123)
+
+Step 2 [54.2s]: Add precise amounts of natural or artificial sweeteners depending on the product
+  -> frame at 57.20s (motion 6.0, sharpness 241)
+
+Step 3 [74.8s]: Blend and pump syrup, water, and sweetener through pipes
   -> frame at 76.30s (motion 32.9, sharpness 14)  CHECK: POSSIBLE TRANSITION
 
-Step 2 [80.4s]: Transfer mixture to batch tanks
+Step 4 [80.4s]: Flow mixture to votator at mixing station
   -> frame at 82.40s (motion 5.3, sharpness 39)
 
-Step 3 [86.1s]: Carbonate mix with CO2 in votator
+Step 5 [86.1s]: Infuse mix with carbon dioxide
   -> frame at 88.10s (motion 8.9, sharpness 14)
 
-Step 4 [107.8s]: Label bottles
-  -> frame at 109.80s (motion 5.3, sharpness 28)
+Step 6 [98.1s]: Flip bottles upside down
+  -> frame at 100.10s (motion 25.1, sharpness 68)  CHECK: POSSIBLE TRANSITION
 
-Step 5 [142.0s]: Scan bottles for defects
-  -> frame at 144.50s (motion 44.8, sharpness 10)  CHECK: POSSIBLE TRANSITION
+Step 7 [103.1s]: Flush bottles with filtered water
+  -> frame at 104.10s (motion 29.0, sharpness 15)  CHECK: POSSIBLE TRANSITION
 
-Step 6 [183.8s]: Air removed from bottles
+Step 8 [107.1s]: Return bottles upright
+  -> frame at 110.10s (motion 0.5, sharpness 26)
+
+Step 9 [118.4s]: Label bottles
+  -> frame at 120.40s (motion 37.7, sharpness 35)  CHECK: POSSIBLE TRANSITION
+
+Step 10 [130.9s]: Scan bottles for defects
+  -> frame at 132.40s (motion 21.9, sharpness 129)  CHECK: POSSIBLE TRANSITION
+
+Step 11 [142.0s]: Remove any bottle that fails inspection from the line
+  -> frame at 145.50s (motion 57.8, sharpness 43)  CHECK: WINDOW EXTENDED (blurred or dark frames at first), POSSIBLE TRANSITION
+
+Step 12 [157.6s]: Flow syrup mixture at 41 to 43 degrees into bottles
+  -> frame at 160.10s (motion 39.6, sharpness 91)  CHECK: POSSIBLE TRANSITION
+
+Step 13 [169.3s]: Transfer filled bottles to filler's reservoir
+  -> frame at 171.80s (motion 30.2, sharpness 24)  CHECK: POSSIBLE TRANSITION
+
+Step 14 [179.6s]: Apply caps to bottles
+  -> frame at 181.60s (motion 15.9, sharpness 12)
+
+Step 15 [183.8s]: Ensure caps are sealed tightly
   -> frame at 186.80s (motion 33.5, sharpness 79)  CHECK: POSSIBLE TRANSITION
 
-Step 7 [189.1s]: Apply aluminum crown to bottles
+Step 16 [189.1s]: Crimp on aluminum crown
   -> frame at 191.10s (motion 3.8, sharpness 69)
 
-Step 8 [220.6s]: Pump mixture into filling lines
-  -> frame at 223.60s (motion 42.4, sharpness 10)  CHECK: POSSIBLE TRANSITION
+Step 17 [198.8s]: Bring bottles to room temperature
+  -> frame at 201.80s (motion 16.4, sharpness 78)
 
-Step 9 [224.9s]: Fill cans with mixture
+Step 18 [210.7s]: Clean cans
+  -> frame at 216.20s (motion 0.7, sharpness 36)  CHECK: WINDOW EXTENDED (blurred or dark frames at first)
+
+Step 19 [224.9s]: Fill cans with mixture
   -> frame at 226.90s (motion 22.3, sharpness 12)  CHECK: POSSIBLE TRANSITION
 
-Step 10 [230.1s]: Supervise can seaming process
-  -> frame at 232.60s (motion 18.1, sharpness 10)
+Step 20 [230.1s]: Seem cans
+  -> frame at 231.60s (motion 19.6, sharpness 49)
 
-Step 11 [269.2s]: Cut cardboard to correct length
+Step 21 [241.5s]: High-speed cameras and sensors check for misaligned seams or accidental spills
+  -> frame at 244.50s (motion 73.1, sharpness 24)  CHECK: POSSIBLE TRANSITION
+
+Step 22 [261.5s]: Once the bottles are filled and capped, they're wrapped in cardboard for protection
+  -> frame at 263.00s (motion 13.9, sharpness 19)
+
+Step 23 [265.6s]: Unwind cardboard from a reel
+  -> frame at 267.10s (motion 12.0, sharpness 11)
+
+Step 24 [269.2s]: The cardboard is unwound from a reel, cut to the correct length
   -> frame at 271.20s (motion 28.4, sharpness 12)  CHECK: POSSIBLE TRANSITION
 
-Step 12 [274.0s]: Shape cardboard to fit bottles
+Step 25 [274.0s]: Shape cardboard to fit around bottles
   -> frame at 275.00s (motion 17.9, sharpness 35)
 
-Step 13 [278.5s]: Secure packaging with pre-folded clips
-  -> frame at 280.00s (motion 21.9, sharpness 9)  CHECK: POSSIBLE TRANSITION
+Step 26 [278.5s]: Secure packaging with pre-folded clips
+  -> frame at 281.50s (motion 24.8, sharpness 13)  CHECK: POSSIBLE TRANSITION
 
-Step 14 [283.1s]: Wrap bottles in shrink film
+Step 27 [283.1s]: Wrap bottles in cardboard
   -> frame at 285.10s (motion 26.5, sharpness 23)  CHECK: POSSIBLE TRANSITION
 
-Step 15 [296.4s]: Pack cans into boxes
+Step 28 [287.7s]: Apply shrink wrap tightly
+  -> frame at 288.70s (motion 16.2, sharpness 24)
+
+Step 29 [293.5s]: Pack cans into sturdy boxes
+  -> frame at 296.00s (motion 15.0, sharpness 13)
+
+Step 30 [296.4s]: Ensure boxes are precisely the right size to hold cans securely
   -> frame at 299.40s (motion 10.7, sharpness 542)
 
-Step 16 [312.2s]: Wrap plastic film around boxes
+Step 31 [312.2s]: Wrap plastic film around boxes
   -> frame at 313.20s (motion 14.7, sharpness 8)  CHECK: SOFT FRAME (blurred, possibly a dissolve)
 
-Step 17 [315.6s]: Heat the shrink wrap film
+Step 32 [315.6s]: Heat the film to shrink it tightly around the cans
   -> frame at 318.10s (motion 20.3, sharpness 12)  CHECK: POSSIBLE TRANSITION
 
-Step 18 [318.9s]: Shrink wrap cans
-  -> frame at 320.90s (motion 36.4, sharpness 38)  CHECK: POSSIBLE TRANSITION
+Step 33 [326.7s]: Sort bottle cases by automated systems
+  -> frame at 327.70s (motion 24.9, sharpness 21)  CHECK: POSSIBLE TRANSITION
 
-Step 19 [355.3s]: Wrap sorted cases to keep them stable during transport
+Step 34 [355.3s]: Wrap the sorted cases to keep them stable during transport
   -> frame at 358.30s (motion 21.3, sharpness 195)  CHECK: POSSIBLE TRANSITION
 
-Step 20 [389.2s]: Load pallets onto trucks
-  -> frame at 391.70s (motion 28.7, sharpness 527)  CHECK: POSSIBLE TRANSITION
+Step 35 [359.2s]: Shrink-wrap sorted cases to keep them stable during transport
+  -> frame at 361.70s (motion 22.7, sharpness 368)  CHECK: POSSIBLE TRANSITION
+
+Step 36 [375.1s]: Stack cases with precision using robots
+  -> frame at 377.10s (motion 14.0, sharpness 104)
+
+Step 37 [391.9s]: Load the pallets onto trucks
+  -> frame at 392.90s (motion 16.8, sharpness 128)
+
+Step 38 [399.4s]: Monitor loading to ensure security and efficiency
+  -> frame at 401.90s (motion 20.4, sharpness 36)  CHECK: POSSIBLE TRANSITION

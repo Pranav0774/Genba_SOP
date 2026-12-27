@@ -10,3 +10,9 @@ TOOL added from the vocabulary list: 無線 (said as 無線)
 TOOL renamed, misheard spelling of a known name: スキ鉄板 -> 敷鉄板
 TOOL removed, not a physical object (ends with 地盤): 地盤
 TOOL removed, listed twice: 敷鉄板
+SAFETY added from the transcript (hazard warning at 52.8s): このように直接地盤に接すると検討する恐れがあるのがわかります。
+SAFETY added from the transcript (hazard warning at 115.7s): その機体形状の負荷をかけると、プレーンは転倒あるいは破損します。（要確認）
+SAFETY added from the transcript (hazard warning at 140.0s): 入力事態を忘れたり誤った入力をしますと、過負荷防止装置の監視機能が有効に働きません。
+SAFETY added from the transcript (hazard warning at 150.9s): 解除して災害を起こせば免許取り消しになる場合もあります。
+SAFETY added from the transcript (hazard warning at 165.2s): よく複数で合図をしてオペレーターが迷うことになり、災害につながる恐れがあります。
+SAFETY added from the transcript (hazard warning at 218.3s): このように安全装置の警告を無視すると災害が発生する恐れがあります。

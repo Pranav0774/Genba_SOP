@@ -1,55 +1,109 @@
 Selected Image Log — eng_03
 ============================================================
-Step 1 [89.3s]: Fire up the drills
+Step 1 [20.2s]: Get a stand for the planer
   -> Selected image: eng_03-step-001.jpg
 
-Step 2 [91.9s]: Get started by making the two side sub-assemblies
+Step 2 [20.2s]: Position the planer on a stand
   -> Selected image: eng_03-step-002.jpg
 
-Step 3 [100.5s]: Jam screws in from the outside
+Step 3 [66.3s]: Cut all the parts for the primary frame first
   -> Selected image: eng_03-step-003.jpg
 
-Step 4 [106.0s]: Mark screw locations
+Step 4 [89.3s]: Fire up the drills
   -> Selected image: eng_03-step-004.jpg
 
-Step 5 [111.9s]: Drill pilot holes from the outside
+Step 5 [95.4s]: Make the two side sub-assemblies
   -> Selected image: eng_03-step-005.jpg
 
-Step 6 [125.5s]: Use larger bit to counterbore about an inch down
+Step 6 [100.5s]: Jam some screws in from the outside
   -> Selected image: eng_03-step-006.jpg
 
-Step 7 [136.5s]: Apply glue to each joint
+Step 7 [111.9s]: Drill pilot holes from the outside
   -> Selected image: eng_03-step-007.jpg
 
-Step 8 [188.8s]: Carefully locate the screw holes
+Step 8 [116.2s]: Sink the screw pretty deep
   -> Selected image: eng_03-step-008.jpg
 
-Step 9 [201.3s]: Start one side at a time
+Step 9 [116.2s]: Bites into the adjoining piece
   -> Selected image: eng_03-step-009.jpg
 
-Step 10 [216.9s]: Keep things from shifting
+Step 10 [128.4s]: Clean off the bench
   -> Selected image: eng_03-step-010.jpg
 
-Step 11 [398.3s]: Cut one-by-fours into slats
+Step 11 [136.5s]: Apply glue to each joint
   -> Selected image: eng_03-step-011.jpg
 
-Step 12 [400.8s]: Notch outer slats for legs
+Step 12 [144.5s]: Use a clamp to hold pieces together while driving screws
   -> Selected image: eng_03-step-012.jpg
 
-Step 13 [401.8s]: Draw lines for notching
+Step 13 [146.6s]: Prevent screws from slipping
   -> Selected image: eng_03-step-013.jpg
 
-Step 14 [412.2s]: Use a jigsaw to cut out the notches
+Step 14 [151.0s]: Use four-inch screws
   -> Selected image: eng_03-step-014.jpg
 
-Step 15 [423.9s]: Attach the slat to the frame with a single screw
+Step 15 [161.2s]: Assemble the second one
   -> Selected image: eng_03-step-015.jpg
 
-Step 16 [426.1s]: Place a single screw in the middle
+Step 16 [186.4s]: Connect these two with the other rails
   -> Selected image: eng_03-step-016.jpg
 
-Step 17 [439.4s]: Add a little overhang on each side of the top
+Step 17 [186.4s]: Locate the screw holes
   -> Selected image: eng_03-step-017.jpg
 
-Step 18 [453.1s]: Bring in the planer to test the finished stand
+Step 18 [191.0s]: Offset them slightly to avoid hitting previous screws
   -> Selected image: eng_03-step-018.jpg
+
+Step 19 [201.3s]: Start one side at a time
+  -> Selected image: eng_03-step-019.jpg
+
+Step 20 [202.8s]: Use clamps to keep things from shifting
+  -> Selected image: eng_03-step-020.jpg
+
+Step 21 [216.9s]: Position the other side
+  -> Selected image: eng_03-step-021.jpg
+
+Step 22 [229.5s]: Locate screw holes for the other side
+  -> Selected image: eng_03-step-022.jpg
+
+Step 23 [348.5s]: Attach the wheels to the stand
+  -> Selected image: eng_03-step-023.jpg
+
+Step 24 [349.5s]: Add three-inch casters
+  -> Selected image: eng_03-step-024.jpg
+
+Step 25 [359.8s]: Add supplemental pieces to the bottom
+  -> Selected image: eng_03-step-025.jpg
+
+Step 26 [390.8s]: Cut a bunch of one-by-fours into slats
+  -> Selected image: eng_03-step-026.jpg
+
+Step 27 [398.3s]: Notch the two outer slats for the legs
+  -> Selected image: eng_03-step-027.jpg
+
+Step 28 [400.8s]: Draw the lines for notching
+  -> Selected image: eng_03-step-028.jpg
+
+Step 29 [411.2s]: Flatten the lines
+  -> Selected image: eng_03-step-029.jpg
+
+Step 30 [412.2s]: Use a jigsaw to cut out the notches
+  -> Selected image: eng_03-step-030.jpg
+
+Step 31 [422.8s]: Attach each slat to the frame with a single screw
+  -> Selected image: eng_03-step-031.jpg
+
+Step 32 [426.1s]: Allow the boards to expand and contract freely with a single screw in the middle
+  -> Selected image: eng_03-step-032.jpg
+
+Step 33 [426.1s]: Place a single screw in the middle of each board
+  -> Selected image: eng_03-step-033.jpg
+
+Step 34 [439.4s]: Add a little overhang on each side of the top
+  -> Selected image: eng_03-step-034.jpg
+
+Step 35 [441.5s]: Space them as evenly as possible
+  -> Selected image: eng_03-step-035.jpg
+
+Step 36 [453.1s]: Bring in the planer
+  -> Selected image: eng_03-step-036.jpg

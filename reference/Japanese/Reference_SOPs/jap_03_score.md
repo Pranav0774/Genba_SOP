@@ -5,53 +5,52 @@ A reference step counts as found when a generated step (G1, G2, ...) carries its
 
 | KPI | Score | Target |
 |---|---|---|
-| A3 Steps found | 79% (27 of 34) | 80% |
-| A4 Step order | 100% (27 of 27) | 90% |
-| A5 Tools and safety found | 40% (tools 8 of 12, safety 0 of 8) | 70% |
+| A3 Steps found | 74% (25 of 34) | 80% |
+| A4 Step order | 100% (25 of 25) | 90% |
+| A5 Tools and safety found | 55% (tools 9 of 12, safety 2 of 8) | 70% |
 
 ## Steps
 
 | Ref | Step | Found in |
 |---|---|---|
-| 1 | サイドブレーキ・ニュートラル、マスト垂直 | G1 |
-| 2 | 爪の水平を確認 | G1 |
+| 1 | サイドブレーキ・ニュートラル、マスト垂直 | not found |
+| 2 | 爪の水平を確認 | not found |
 | 3 | 前方確認、爪を差しに行く | not found |
-| 4 | 台に接近し白線まで差す | G2 |
-| 5 | 少し上げて荷の水平確認 | G2, G3 |
+| 4 | 台に接近し白線まで差す | G1, G2 |
+| 5 | 少し上げて荷の水平確認 | G3 |
 | 6 | 10cmまで上げる | G4 |
 | 7 | 台のつらを目標に後退 | not found |
-| 8 | 5cmまで下げ、水平確認して下ろす | G5-G7 |
-| 9 | 二度差しで深く差す | G8, G9 |
-| 10 | サイドブレーキ、少し上げて確認 | G10 |
-| 11 | 10cmまで上げてバック | G11 |
+| 8 | 5cmまで下げ、水平確認して下ろす | G5, G6, G7 |
+| 9 | 二度差しで深く差す | G8 |
+| 10 | サイドブレーキ、少し上げて確認 | G9 |
+| 11 | 10cmまで上げてバック | G10 |
 | 12 | パレットが台から離れたら止まる | not found |
-| 13 | リフトレバーで通路から10cmまで下ろす | (G12 says tilt lever: wrong) |
-| 14 | マストを起こし走行姿勢 | G14 |
+| 13 | リフトレバーで通路から10cmまで下ろす | not found |
+| 14 | マストを起こし走行姿勢 | G16 |
 | 15 | 前後を確認して移動 | not found |
-| 16 | 台から20-30cmで止まる | G14 |
-| 17 | 荷物を水平にする | G15 |
-| 18 | 台から10cmまで上げる | G15, G16 |
-| 19 | 前進し白線の枠に入る | G17, G18 |
+| 16 | 台から20-30cmで止まる | G16 |
+| 17 | 荷物を水平にする | G17 |
+| 18 | 台から10cmまで上げる | G18 |
+| 19 | 前進し白線の枠に入る | G19 |
 | 20 | 手前で止まりサイドブレーキ | not found |
-| 21 | 下げて水平確認 | G19, G20 |
+| 21 | 下げて水平確認 | G20 |
 | 22 | 着床させる | not found |
-| 23 | 爪が離れたら少しバック | G21, G22 |
-| 24 | 持ち上げて水平確認、10cm | G23 |
-| 25 | 前進、曲がっていないか確認 | G24 |
-| 26 | 白線と平行にして前進 | G24, G25 |
-| 27 | 5cmまで下げ水平確認 | G26, G27 |
-| 28 | 前下がりにしてしっかり下ろす | G27, G28 |
-| 29 | 爪を抜く | G29 |
-| 30 | 台から離れたら止まり爪を下ろす | G30, G31 |
-| 31 | 走行姿勢で戻る | G32 |
-| 32 | 駐車: 爪を床につけチェーンをたるませる | G33 |
-| 33 | エンジン停止、シートベルトを外す | G34, G35 |
-| 34 | 後ろ向きで降りる | G35 |
+| 23 | 爪が離れたら少しバック | G21 |
+| 24 | 持ち上げて水平確認、10cm | G22 |
+| 25 | 前進、曲がっていないか確認 | G23 |
+| 26 | 白線と平行にして前進 | G23, G24 |
+| 27 | 5cmまで下げ水平確認 | G25, G26 |
+| 28 | 前下がりにしてしっかり下ろす | G27 |
+| 29 | 爪を抜く | G28 |
+| 30 | 台から離れたら止まり爪を下ろす | G29, G30 |
+| 31 | 走行姿勢で戻る | G31 |
+| 32 | 駐車: 爪を床につけチェーンをたるませる | G32 |
+| 33 | エンジン停止、シートベルトを外す | G33, G34 |
+| 34 | 後ろ向きで降りる | G34 |
 
 ## Notes
 
-Safety-critical error: G12 チルトレバーで下ろします (lower with the tilt lever); the video says never use the
-tilt lever here. G13 says 上げます where it should lower. Neither is marked 要確認.
-Tools found: フォークリフト, 爪（フォーク）, マスト, リフトレバー, チルトレバー, サイドブレーキ, パレット, シートベルト.
-Missing: 荷, 台, 白線, チェーン. Wrong items: 木の水平, シリアル (recognition errors).
-Safety: the generated list says 記載なし (none).
+Scored on 27 December 2026 (Task 5) on this laptop's run.
+Safety-critical: G13 チルトレバーで下ろします contradicts G12 チルトレバーは絶対使わないでください (added in Task 5, so the reviewer now
+sees both). G15 says 上げます where it should lower. The file made on the old laptop had 27 of 34 (also steps 1 and 2).
+Tools missing: 荷, 台, チェーン. Safety found: the tilt lever, the mast hitting.

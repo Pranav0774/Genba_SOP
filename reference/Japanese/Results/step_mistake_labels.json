@@ -1,36 +1,71 @@
 {
-  "_about": "Hand check for flag_check.py (Task 4b, KPI A15), 27 Dec 2026. Each document step was compared with the correct transcript (Ground_Truth). Listed: real mistakes, i.e. a wrong word or a changed meaning. A shortened or reworded step with the same meaning is not a mistake. 'speech' = a speech-recognition error carried into the step; 'wording' = the step-writing model changed the meaning. Steps under '_unknown' cannot be judged because the correct transcript says the speech there is not known; they are left out of the counts.",
+  "_about": "Hand check for flag_check.py (KPI A15), judged again on 27 Dec 2026 for the step files made in Task 5; the labels for the older step files are in git (commit 503cfe9 and before). Each document step was compared with the correct transcript (Ground_Truth). Listed: real mistakes, i.e. a wrong word or a changed meaning. A shortened or reworded step with the same meaning is not a mistake. 'speech' = a speech-recognition error carried into the step; 'wording' = the step-writing model changed the meaning. Steps under '_unknown' cannot be judged because the correct transcript says the speech there is not known; they are left out of the counts.",
   "jap_01": {
-    "3": ["speech: ジャッキレース should be ジャッキベース"],
-    "8": ["speech: リーチ車 should be リース車",
-          "wording: 使用を避ける (avoid using them) - the speech says to operate them carefully (くれぐれも慎重な操作を)"]
+    "9": [
+      "wording: 高ness should be 高さ - the step-writing model mixed English in"
+    ]
   },
   "jap_02": {
-    "4": ["speech: 手を返し前 should be 作業開始前",
-          "speech: タフ化防止装置 should be 過負荷防止装置"],
-    "5": ["speech: タフ化防止装置 should be 過負荷防止装置"],
-    "9": ["speech: 立って立ちます should be 立って出します"],
-    "17": ["speech: 釣りに走行 should be つり荷走行",
-           "speech: 減速として禁止 should be 原則として禁止"]
+    "3": [
+      "speech: スキ鉄板 should be 敷鉄板"
+    ],
+    "5": [
+      "speech: 手を返し前 should be 作業開始前"
+    ],
+    "17": [
+      "speech: 減速として禁止 should be 原則として禁止"
+    ]
   },
   "jap_03": {
-    "1": ["wording: サイドブレーキをニュートラルにします - the speech is サイドブレーキ、ニュートラル (two separate actions)"],
-    "3": ["speech: 木を水平に should be 荷を水平に"],
-    "6": ["speech: 後ろシリアルをチェック should be 荷の水平をチェック"],
-    "8": ["speech: 前押し - the correct transcript rejects 前押し; the call is probably 前よし"],
-    "12": ["speech: チルトレバーで下ろします - the on-screen caption says リフトレバー, and the step before says never to use the tilt lever here"],
-    "17": ["speech: 前押し前押し - probably 前よし、前よし (correct transcript's candidate)"],
-    "18": ["speech: 底に入れる should be そこに入れる"],
-    "19": ["speech: サイドブレーキに戻らない should be サイドブレーキ、ニュートラル"],
-    "20": ["speech: 2の水平 should be 荷の水平"],
-    "21": ["speech: 前押し、後押し - the correct transcript rejects 前押し; a short confirmation call"],
-    "23": ["speech: 火の水でチェック should be 荷の水平チェック"],
-    "29": ["speech: 鼻の端の方を確認 should be 離れたのを確認"],
-    "31": ["speech: ミュートラブル should be ニュートラル"]
+    "1": [
+      "speech: 1目を足します should be 爪を差します"
+    ],
+    "2": [
+      "speech: 白い点 should be 白い線"
+    ],
+    "3": [
+      "speech: 木の水平 should be 荷の水平"
+    ],
+    "6": [
+      "speech: 後ろシリアルをチェック should be 荷の水平をチェック"
+    ],
+    "8": [
+      "speech: 前押し - the correct transcript rejects 前押し; the call is probably 前よし",
+      "speech: 広さしめ should be 二度差し"
+    ],
+    "13": [
+      "speech: チルトレバーで下ろします - the on-screen caption says リフトレバー, and the step before says never to use the tilt lever here"
+    ],
+    "19": [
+      "speech: 底に入れる should be そこに入れる"
+    ],
+    "20": [
+      "speech: 2の水平 should be 荷の水平"
+    ],
+    "22": [
+      "speech: 火の水でチェック should be 荷の水平チェック"
+    ],
+    "27": [
+      "speech: 鼻の端の方を確認 should be 離れたのを確認"
+    ],
+    "29": [
+      "speech: ミュートラブル should be ニュートラル"
+    ],
+    "32": [
+      "speech: 駐車スケース should be 駐車スペース",
+      "speech: 前を少したるませて should be チェーンを少したるませて"
+    ]
   },
   "_unknown": {
-    "jap_01": {"5": "抜かれないようにしたい - the correct transcript says this ending is not confirmed"},
-    "jap_03": {"13": "上げます / 下ろします - the correct transcript says the speaker may have corrected themself",
-               "32": "走行姿勢を進めまして - the correct transcript does not know the verb"}
+    "jap_01": {
+      "5": "抜かれないようにしたい - the correct transcript says this ending is not confirmed"
+    },
+    "jap_03": {
+      "11": "前です - the correct transcript does not confirm the order or number of these calls",
+      "14": "上げます / 下ろします - the correct transcript says the speaker may have corrected themself",
+      "15": "the same sentence as step 14",
+      "31": "走行姿勢を進めまして - the correct transcript does not know the verb",
+      "34": "前を後ろに押して - the correct transcript says the speech here is unclear"
+    }
   }
 }

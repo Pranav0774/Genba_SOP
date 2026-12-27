@@ -1,9 +1,8 @@
 CORRECTED 1x: ギフトレバー -> リフトレバー
-SAFETY marked 要確認, weak support in the transcript (47%): 荷物を水平にすることを確認する
 TOOL added from the vocabulary list: チルトレバー (said as チルトレバー)
 TOOL added from the vocabulary list: シートベルト (said as シートベルト)
+TOOL added from the vocabulary list: パレット (said as パレット)
 TOOL added from the vocabulary list: エンジン (said as エンジン)
 TOOL added from the vocabulary list: 爪（フォーク） (said as 爪)
-TOOL removed, not a physical object (a word that does not make sense (misheard)): ニュートラル
-TOOL removed, not a physical object (a word that does not make sense (misheard)): 白い点
 TOOL removed, not a physical object (ends with 水平): 木の水平
+SAFETY added from the transcript (hazard warning at 408.6s): あまり前に行きますとマウスドが当たりますので。
