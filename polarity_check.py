@@ -17,7 +17,9 @@ POSITIVE = re.compile(r"\b(be sure to|make sure|ensure|always|must|need to|have 
 # A sentence only counts as forbidding something when it is an instruction: "Do not ..." at the start of a
 # clause, or "must not", "never", "prohibited"... Conversational "if you can't see", "I don't have" is not.
 PROHIBITION = re.compile(r"(?:^|[.,;:!?]\s*|\b(?:please|and|so|but|then|also)\s+)(?:do not|don't|dont)\b|"
-                         r"\b(?:never|must not|mustn't|should not|shouldn't|prohibited|forbidden|not allowed)\b",
+                         r"\b(?:never|must not|mustn't|should not|shouldn't|prohibited|forbidden|not allowed)\b|"
+                         # "I really don't advise using your drill battery as a hammer"
+                         r"\bI\s+(?:\w+\s+)?(?:do not|don't|dont|would not|wouldn't)\s+(?:\w+\s+)?(?:advise|recommend|suggest)\b",
                          re.IGNORECASE)
 # Plain commands ("Use push rods when ...") also count as "do this": a sentence starting with one of these verbs.
 COMMAND_VERBS = set("""use wear keep check turn cut carry perform inspect stop remove pull push select work release

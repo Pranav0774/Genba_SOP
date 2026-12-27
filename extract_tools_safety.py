@@ -137,12 +137,17 @@ def sentence_coverage(sentence, segments):
 NONE_ITEMS = {"none", "なし", "無し", "無", "无", "特になし", "該当なし"}
 
 
+# The model sometimes writes "none stated" after a real item ("チルトレバーを使用しないでください - 記載なし"). Such a line used
+# to be dropped as "nothing found", which lost the rule; now only the tag is cut off.
+NONE_TAG = re.compile(r"(?<=\S)\s*[-–—:：(（]+\s*(?:記載なし|None mentioned(?: in (?:the )?transcript)?)[)）.。]*\s*$")
+
+
 def parse_sections(result):
     tools_match = re.search(r"TOOLS AND MATERIALS\s*(.*?)\s*SAFETY POINTS", result, re.DOTALL)
     safety_match = re.search(r"SAFETY POINTS\s*(.*)", result, re.DOTALL)
 
     def split(m):
-        items = [l.strip().lstrip("-").strip() for l in m.group(1).split("\n")] if m else []
+        items = [NONE_TAG.sub("", l.strip().lstrip("-").strip()) for l in m.group(1).split("\n")] if m else []
         return [item for item in items if item and _normalize(item) not in NONE_ITEMS]
 
     return split(tools_match), split(safety_match)
