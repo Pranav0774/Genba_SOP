@@ -1,0 +1,44 @@
+1. [43.1s] Dilute the syrup with water in the mixing unit
+2. [54.2s] Add precise amounts of natural or artificial sweeteners depending on the product
+3. [70.3s] Blend and pump the mixture through pipes
+4. [74.8s] Transfer the mixture to batch tanks
+5. [80.4s] Flow the mixture to the votator at the mixing station
+6. [86.1s] Infuse the mix with carbon dioxide
+7. [98.1s] Flip bottles upside down
+8. [103.1s] Flush bottles with filtered water
+9. [107.1s] Return bottles upright
+10. [118.4s] Label bottles
+11. [130.9s] Scan bottles for defects
+12. [142.0s] Remove any bottle that fails inspection from the line
+13. [157.6s] Maintain syrup mixture temperature between 41 to 43 degrees
+14. [169.3s] Remove air from each bottle in the filler's reservoir
+15. [179.6s] Each bottle is filled with a specific amount of Coca-Cola
+16. [183.8s] Caps are twisted onto the bottles
+17. [189.1s] Each cap is sealed tightly by the capping machine
+18. [194.0s] Glass bottles get an aluminum crown
+19. [194.0s] Crimped on securely by the crown capping machine
+20. [198.8s] Travel through a warmer
+21. [198.8s] Bring bottles to room temperature
+22. [204.5s] Undergo one last inspection
+23. [210.7s] Prepared and cleaned by the can cleaning system
+24. [220.6s] Mix syrup with water and sweeteners
+25. [224.9s] Fill cans with mixture
+26. [224.9s] Cap cans
+27. [235.7s] Seal cans tightly
+28. [241.5s] Wash and inspect cans
+29. [246.1s] Check for misaligned seams or spills
+30. [261.5s] Wrap bottles in cardboard
+31. [265.6s] Unwind cardboard from a reel
+32. [269.2s] The cardboard is unwound from a reel, cut to the correct length
+33. [269.2s] Shape cardboard to fit around bottles
+34. [274.0s] Secure packaging with pre-folded clips
+35. [287.7s] Apply shrink wrap tightly
+36. [293.5s] Pack cans into sturdy boxes
+37. [296.4s] Ensure boxes are precisely the right size to hold cans securely
+38. [312.2s] Wrap a plastic film around the boxes
+39. [315.6s] Heat the film to shrink tightly around cans
+40. [326.7s] Sort bottle cases by automated systems
+41. [355.3s] Wrap sorted cases to keep them stable during transport
+42. [359.2s] Shrink-wrap sorted cases to keep them stable during transport
+43. [375.1s] Stack cases with precision using robots
+44. [391.9s] Load pallets onto trucks

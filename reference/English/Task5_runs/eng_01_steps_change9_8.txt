@@ -1,0 +1,2 @@
+1. [16.2s] Position the probe against the arm to begin scanning
+2. [23.2s] Identify the blood vessel as the red blob on the screen

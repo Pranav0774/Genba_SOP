@@ -23,7 +23,8 @@ OUTPUT_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_steps.txt")
 SEGMENTS_PER_CHUNK = 24 if LANGUAGE == "Japanese" else 8
 SNAP_MIN_COVERAGE = 0.5
 NUM_PREDICT_CHUNK =800 if LANGUAGE == "Japanese" else 400
-EXTRA_OPTIONS = {"num_ctx": 8192, "temperature": 0.1, "seed": 7} if LANGUAGE == "Japanese" else {}
+# fixed settings, so the same video gives the same steps again on the same machine (English too since task 5, change 9)
+EXTRA_OPTIONS = {"num_ctx": 8192, "temperature": 0.1, "seed": 7}
 
 PROMPT_TEMPLATE = """You are converting part of a spoken workplace training transcript into a clean Standard Operating Procedure (SOP).
 
@@ -137,6 +138,51 @@ def drop_overlap_duplicates(steps, max_gap=3.0, min_ratio=0.6):
     return kept
 
 
+# English repeats (task 5, change 13): "Turn the machine on" twice, or "Turn fabric" beside "Turn the fabric and
+# continue sewing the other side". The shorter one goes, only if a neighbour does the same action and says all of it.
+FILLER_WORDS = set("a an the of to in on at your you it its and or with for up down as is this that these those little bit".split())
+REPEAT_MAX_SECONDS = 12.0
+REPEAT_NEIGHBOURS = 2
+
+
+def _step_words(text):
+    words = set()
+    for word in re.findall(r"[a-z0-9']+", text.replace("[UNCLEAR]", "").lower()):
+        if word in FILLER_WORDS:
+            continue
+        ending = next((e for e in ("ing", "ed", "es", "s") if word.endswith(e) and len(word) - len(e) >= 3), "")
+        words.add(word[:len(word) - len(ending)])
+    return words
+
+
+def _same_action(text, other):
+    """The verb that opens text also opens other, or other does it too ("Reach back and press the lever")."""
+    first = re.search(r"[a-z']+", text.lower())
+    if not first:
+        return False
+    verb = re.escape(first.group())
+    return bool(re.match(rf"\W*{verb}\b", other.lower())
+                or re.search(rf"\b(?:and|then|or)\s+(?:then\s+)?{verb}\b", other.lower()))
+
+
+def drop_repeated_steps(steps):
+    """English: (steps, dropped) without the steps that a neighbouring step already says in full."""
+    dropped = {}
+    for i, (ts, text) in enumerate(steps):
+        words = _step_words(text)
+        if len(words) < 2:
+            continue
+        for j in range(max(0, i - REPEAT_NEIGHBOURS), min(len(steps), i + REPEAT_NEIGHBOURS + 1)):
+            if j == i or j in dropped or abs(steps[j][0] - ts) > REPEAT_MAX_SECONDS:
+                continue
+            other = _step_words(steps[j][1])
+            if words <= other and (words != other or j < i) and _same_action(text, steps[j][1]):
+                dropped[i] = j
+                break
+    return ([s for i, s in enumerate(steps) if i not in dropped],
+            [(steps[i], steps[j]) for i, j in dropped.items()])
+
+
 def segments_to_transcript_text(segments):
     return "\n".join(f"[{s:.1f}s -> {e:.1f}s] {t}" for s, e, t in segments)
 
@@ -205,6 +251,20 @@ Output ONLY the kept lines, in the exact same "[X.Xs] text" format, one per line
 
 if LANGUAGE == "Japanese":
     CONSOLIDATE_PROMPT_TEMPLATE = CONSOLIDATE_PROMPT_TEMPLATE_JA
+
+
+def mark_reversed_steps(steps, raw_transcript):
+    """English: a step the speech warns against ("I don't advise ...") is marked [UNCLEAR] for the reviewer."""
+    from polarity_check import conflicts
+    reversed_texts = {item for item, _ in conflicts([t.replace("[UNCLEAR]", "").strip() for _, t in steps], raw_transcript)}
+    marked = []
+    for ts, text in steps:
+        plain = text.replace("[UNCLEAR]", "").strip()
+        if plain in reversed_texts:
+            print(f"  Marked: the video seems to say the opposite: [{ts:.1f}s] {plain}")
+            text = f"{plain} [UNCLEAR]"
+        marked.append((ts, text))
+    return marked
 
 
 def consolidate_steps(steps):
@@ -290,6 +350,29 @@ def add_missed_instructions(steps, segments):
     return sorted(steps + added, key=lambda x: x[0]), log
 
 
+def correct_misheard_names(steps):
+    """Japanese: (steps, log) with the known speech errors of asr_corrections.txt fixed, as the tools stage does."""
+    from extract_tools_safety import apply_asr_corrections
+    fixed, log = [], []
+    for ts, text in steps:
+        text, changes = apply_asr_corrections(text)
+        log += [f"STEP corrected [{ts:.1f}s]: {c.split(': ', 1)[1]}" for c in changes]
+        fixed.append((ts, text))
+    return fixed, log
+
+
+def mark_leaked_english(steps, raw_transcript):
+    """Japanese: mark a step [UNCLEAR] when it has English letters the speech does not have (高ness for 高さ)."""
+    marked = []
+    for ts, text in steps:
+        words = re.findall(r"[A-Za-z]{2,}", text.replace("[UNCLEAR]", ""))
+        if "[UNCLEAR]" not in text and any(w.lower() not in raw_transcript.lower() for w in words):
+            print(f"  Marked: English letters that are not in the transcript: [{ts:.1f}s] {text}")
+            text = f"{text} [UNCLEAR]"
+        marked.append((ts, text))
+    return marked
+
+
 def parse_step_lines(raw_output):
     lines = []
     for line in raw_output.split("\n"):
@@ -359,8 +442,17 @@ if __name__ == "__main__":
 
         all_steps = [(ts, to_japanese_kanji(text)) for ts, text in all_steps]
         all_steps, added = add_missed_instructions(all_steps, segments)
-        for line in added:
+        all_steps, corrected = correct_misheard_names(all_steps)
+        all_steps = mark_leaked_english(all_steps, raw_transcript)
+        for line in added + corrected:
             print(line)
+    else:
+        # the model sometimes writes a line that is only "[UNCLEAR]"
+        all_steps = [(ts, text) for ts, text in all_steps if re.search(r"\w", text.replace("[UNCLEAR]", ""))]
+        all_steps, repeats = drop_repeated_steps(all_steps)
+        for (ts, text), (_, same) in repeats:
+            print(f"  Removed (repeat): [{ts:.1f}s] {text}  = {same}")
+        all_steps = mark_reversed_steps(all_steps, raw_transcript)
 
     output_lines = []
     for i, (ts, text) in enumerate(all_steps, 1):

@@ -1,0 +1,39 @@
+1. [43.1s] Dilute the syrup with water in the mixing unit
+2. [54.2s] Add precise amounts of natural or artificial sweeteners depending on the product
+3. [74.8s] Blend and pump syrup, water, and sweetener through pipes
+4. [80.4s] Flow mixture to votator at mixing station
+5. [86.1s] Infuse mix with carbon dioxide
+6. [98.1s] Flip bottles upside down
+7. [103.1s] Flush bottles with filtered water
+8. [107.1s] Return bottles upright
+9. [118.4s] Label bottles
+10. [130.9s] Scan bottles for defects
+11. [142.0s] Remove any bottle that fails inspection from the line
+12. [157.6s] Flow syrup mixture at 41 to 43 degrees into bottles
+13. [169.3s] Transfer filled bottles to filler's reservoir
+14. [179.6s] Apply caps to bottles
+15. [183.8s] Ensure caps are sealed tightly
+16. [189.1s] Crimp on aluminum crown
+17. [198.8s] Bring bottles to room temperature
+18. [210.7s] Clean cans
+19. [224.9s] Fill cans with mixture
+20. [230.1s] Seem cans
+21. [241.5s] High-speed cameras and sensors check for misaligned seams or accidental spills
+22. [261.5s] Once the bottles are filled and capped, they're wrapped in cardboard for protection
+23. [265.6s] Unwind cardboard from a reel
+24. [269.2s] The cardboard is unwound from a reel, cut to the correct length
+25. [274.0s] Shape cardboard to fit around bottles
+26. [278.5s] Secure packaging with pre-folded clips
+27. [283.1s] Wrap bottles in cardboard
+28. [287.7s] Apply shrink wrap tightly
+29. [293.5s] Pack cans into sturdy boxes
+30. [296.4s] Ensure boxes are precisely the right size to hold cans securely
+31. [312.2s] Wrap plastic film around boxes
+32. [315.6s] Heat the film to shrink it tightly around the cans
+33. [318.9s] Heat film to shrink tightly around cans
+34. [326.7s] Sort bottle cases by automated systems
+35. [355.3s] Wrap the sorted cases to keep them stable during transport
+36. [359.2s] Shrink-wrap sorted cases to keep them stable during transport
+37. [375.1s] Stack cases with precision using robots
+38. [391.9s] Load the pallets onto trucks
+39. [399.4s] Monitor loading to ensure security and efficiency

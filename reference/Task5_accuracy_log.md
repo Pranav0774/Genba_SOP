@@ -17,7 +17,7 @@ Machine: this laptop, CPU only (Intel Iris Xe, no NVIDIA GPU, 16 GB RAM), Ollama
 
 | KPI | Before | Notes |
 |---|---|---|
-| A3 Steps found | 67% | Same step files as the hand scores in `Final_Scores_A3_A4_A5.md`. No step file has changed since. |
+| A3 Steps found | 67% | Same step files as the hand scores in `Final_Scores_A3_A4_A5.md`. The step files were replaced at the end of Task 5. |
 | A5 Tools and safety | 66% | 63% in the report. Task 1 changed the Japanese lists, so those were re-scored on 27 Dec. |
 | A15 要確認 marks | 55% | Task 4b. Word files built by `generate_sop_docx.py`: 5%. |
 
@@ -130,10 +130,10 @@ as a step, word for word. Nothing is invented. Added steps go through the same �
 | Today's run (this laptop) | 70% (16/23) | **87% (20/23)** | 見える位置で合図, 合図を復唱, 共釣りは禁止, 吊り荷走行は禁止 (+ その点を心がけて…) |
 
 jap_01: nothing added (its narration has no sentence ending like this), 67% stays. jap_03: adds
-ここではチルトレバーは絶対使わないでください, the rule the current step contradicts (チルトレバーで下ろします). Its
-reference step was already counted as found, so 79% stays.
+ここではチルトレバーは絶対使わないでください, the rule the current step contradicts (チルトレバーで下ろします). That
+rule is reference step 13. It is still not counted as found, because the wrong step stays beside it, so 79% stays.
 
-**A3 average: 67% → 69%** (target 80%).
+**A3 average: 67% → 69%** (target 80%), on the old laptop's files.
 
 **Checked on a video not used for tuning (jap_04, disc grinder; no reference SOP, so no score).** The word lists of
 changes 6 and 7 were chosen while looking at jap_01–03, so both were run on jap_04's saved outputs:
@@ -150,30 +150,109 @@ eng_05 is a factory documentary in the passive voice ("the bottles are labelled"
 actions a worker is told to do, so most process stages were dropped. A rule in the chunk prompt and the clean-up
 prompt now keeps each stage of a process the narrator describes.
 
-| Video | Before | After |
+| eng_05 | Before | After |
 |---|---|---|
-| eng_05 | 57% (13/23) | **83% (19/23)** — order still 100% |
+| First run (random settings) | 57% (13/23) | 83% (19/23) |
+| Fixed settings (change 9), final code | not run | **87% (20/23)**, order still 100% |
 
-Newly found: dilute the syrup, add sweetener, label, inspect bottles, warm to room temperature, seal the cans.
-Still missing: water from the wells and syrup by forklift (first 40 s), final inspection, washing the cans.
-Cost: some near-repeats (two "flush with filtered water", two "heat the film") and one non-instruction
-("This process involves …"), so a little more editing. One run only — English runs are not seeded and vary —
-but the gain is 6 steps, all of them the process stages the rule is for. Run time: 16 minutes.
+Found now and not before: dilute the syrup, add sweetener, label, inspect bottles, warm to room temperature, seal
+the cans, pack the cans. Still missing: water from the wells and syrup by forklift (first 40 s), final inspection.
+The first run alone did not prove the gain, because English runs were random then. The fixed-settings run confirms it.
 
-**A3 average: 69% → 72%.**
+### Change 8 — English: each action the presenter shows in the first person is a step (A3) — REJECTED
 
-### Change 8 — English: each action the presenter shows in the first person is a step (A3) — checking
+eng_01 and eng_03 are demonstrations ("I like to use a clamp", "I found the blood vessel"). A rule in the chunk prompt
+asked for each action the presenter shows, written as an instruction. The first single runs looked good (eng_01 1 → 2
+of 4, eng_03 12 → 15 of 19), but those runs were random. With fixed settings (table under change 10) it finds fewer
+steps than the same code without it. It is not in the code.
+A first version used eng_01's own sentences as examples. That run is not counted: it tests the prompt on its own examples.
 
-eng_01 and eng_03 are demonstrations ("I like to use a clamp", "I add some supplemental pieces", "I found the
-blood vessel"). The English prompt kept mostly imperative sentences, so these actions were dropped. A rule in the
-chunk prompt now keeps each action or choice the presenter shows, written as an instruction. Its examples are
-neutral (a blade, a dial). A first version used eng_01's own sentences as examples; that run (3/4) is not
-counted, because it tests the prompt on its own examples.
+### Change 9 — English: fixed settings (A3) — KEPT
 
-| Video | Before | After |
-|---|---|---|
-| eng_01 | 25% (1/4) | **50% (2/4)** in both runs: probe on the arm, find the blood vessel. Still missing: choose the probe, adjust the image (drafted once, removed by the clean-up pass) |
-| eng_03 | 63% (12/19) | **79% (15/19)**: gains mark the screw locations, clamp before driving screws, supplemental blocks, casters; loses "place the planer" |
+English step_split ran with no fixed seed and the model's default (high) temperature, so every run came out different
+and earlier English numbers were single random runs. English now uses the settings Japanese always had: seed 7,
+temperature 0.1, context 8192. All five videos were run again (table under change 10). With change 5 it scores 80 of
+93 steps, against 66 of 93 before Task 5. The effect of the settings alone was not measured apart from change 5.
 
-Cost on eng_03: one step taken from the sponsor read ("Charge devices via USB ports") and two weak ones ("Use
-screws", "Flatten the lines"). Run time: 23 minutes for eng_03.
+### Change 10 — English: a clean-up pass that lists what to remove instead of rewriting the list (A3) — REJECTED
+
+The rule for choosing was fixed before the results were in: the highest average A3 over the five English videos wins,
+and if two are within one step, the one with fewer lines wins.
+
+Steps found / lines in the list (fixed settings, before change 13):
+
+| Version | eng_01 (4) | eng_02 (30) | eng_03 (19) | eng_04 (17) | eng_05 (23) | Found | Average |
+|---|---|---|---|---|---|---|---|
+| Before Task 5 (one random run each) | 1 | 24 | 12 | 16 | 13 | 66 | 64% |
+| **Change 9 only (chosen)** | 2 / 2 | 27 / 72 | 15 / 38 | 16 / 43 | 20 / 39 | **80** | **80%** |
+| Changes 9 + 10 | 2 / 2 | 26 / 56 | 15 / 50 | 15 / 52 | 21 / 38 | 79 | 79% |
+| Changes 9 + 8 | 2 / 2 | 23 / 56 | 14 / 29 | 13 / 51 | 21 / 44 | 73 | 74% |
+| Changes 9 + 8 + 10 | 3 / 3 | 20 / 36 | 15 / 44 | 14 / 48 | at most 21* | at most 73 | at most 79% |
+
+\* Not run: change 8's draft for eng_05 already misses 2 of the 23 steps before any clean-up, so this version could not win.
+
+Change 10 removed real steps on eng_02 ("Increase stitch length…", "Continue sewing the rest of your seam").
+All lists were scored in one pass against the reference. The scores have not been checked by a reviewer yet.
+
+### Change 11 — Japanese steps: use the list of known speech errors (A3, A15) — KEPT
+
+The tools stage already corrected known errors from `reference/Japanese/asr_corrections.txt` (ジャッキレース → ジャッキベース,
+タフ化防止装置 → 過負荷防止装置). The steps now get the same corrections, and each one is logged. A step with English letters
+the speech does not have (高ness for 高さ) is marked 要確認.
+**Limit:** the list was built from jap_01–03. It fixes those errors in new videos too, but new errors need new entries,
+so on a new video more mistakes will be left than these numbers suggest.
+
+### Change 12 — keep a safety point the model tagged "記載なし" (A5) — KEPT
+
+The model sometimes added "- 記載なし" (none stated) to a real safety point, and the whole point was deleted without a
+log line. Only the tag is cut now. jap_03 gets back 2 points, including チルトレバーは絶対使わないでください.
+jap_01 and jap_02 are unchanged.
+
+Also fixed: a step the presenter warns against ("Use your drill battery as a hammer") is marked [UNCLEAR]. No false
+marks on the other English videos.
+
+### Change 13 — English: drop a step that its neighbour already says (editing time) — KEPT
+
+A step goes only if a step at most 2 places and 12 seconds away does the same action and contains all its words
+("Turn fabric" beside "Turn the fabric and continue sewing the other side"). No model call.
+
+| | eng_01 | eng_02 | eng_03 | eng_04 | eng_05 |
+|---|---|---|---|---|---|
+| Lines before → after | 2 → 2 | 72 → 63 | 38 → 36 | 43 → 37 | 39 → 38 |
+
+No reference step is lost on any video.
+
+## Final result (27 December 2026, full pipeline on this laptop)
+
+| Video | A3 before | A3 now | A4 now | A5 before | A5 now |
+|---|---|---|---|---|---|
+| eng_01 | 25% (1/4) | 50% (2/4) | 100% | 100% | 100% (2/2) |
+| eng_02 | 80% (24/30) | 90% (27/30) | 89% | 81% | 81% (13/16) |
+| eng_03 | 63% (12/19) | 79% (15/19) | 87% | 44% | 44% (7/16) |
+| eng_04 | 94% (16/17) | 94% (16/17) | 100% | 50% | 50% (9/18) |
+| eng_05 | 57% (13/23) | 87% (20/23) | 100% | 74% | 74% (14/19) |
+| jap_01 | 67% (6/9) | 56% (5/9) | 100% | 54% | 77% (10/13) |
+| jap_02 | 74% (17/23) | 87% (20/23) | 95% | 63% | 88% (14/16) |
+| jap_03 | 79% (27/34) | 74% (25/34) | 100% | 40% | 55% (11/20) |
+| **Average** | **67%** | **77%** | **96%** | **63%** | **71%** |
+
+| KPI | Target | Before | Now | |
+|---|---|---|---|---|
+| A3 Steps found | 80% | 67% | **77%** | 3 points short |
+| A4 Step order | 90% | 97% | 96% | met |
+| A5 Tools and safety | 70% | 63% | **71%** | met |
+| A15 要確認 marks | 70% | 55% | **89%** (16/18) | met |
+
+**How to read these numbers**
+- English averages 80%, Japanese 72%.
+- jap_01 and jap_03 went down although no Japanese prompt changed. The "before" files were made on the old laptop. The
+  same model and seed give slightly different text on this one. With the old laptop's files plus change 7, A3 would be
+  79%, but 77% is what the code produces here.
+- The new Japanese step lists carry fewer mistakes, so the A15 total fell from 22 to 18. The new steps were judged a
+  little more strictly than the first time (駐車スケース now counts as a mistake), so 64% and 89% are not an exact
+  comparison. 25 of 66 steps are marked, and 11 marks point at no mistake.
+- The changes were chosen on these same eight videos, so a new video can score lower. Only changes 6 and 7 were also
+  tried on another video (jap_04), without a score.
+- One safety problem is left: jap_03 says チルトレバーで下ろします right after the rule never to use the tilt lever. Both
+  recognisers hear it that way and the caption says リフトレバー. The step is marked 要確認, and a reviewer must fix it.
+- Ollama updated itself from 0.40.25 to 0.40.26 on 27 December, before all the fixed-settings runs.
