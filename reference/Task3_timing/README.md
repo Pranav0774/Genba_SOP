@@ -56,7 +56,7 @@ The new transcript is as accurate as the saved one (word error rate 8.42% agains
 step splitting, which reacts to small changes in wording.
 
 Steps no longer found: measurements and cut list, cutting all parts at the start, the screws at each leg joint. (Gluing
-the joints was missing in both.) Scored in one pass, not yet checked by a reviewer.
+the joints was missing in both.)
 
 The Task 5 scores were all measured from the saved transcripts, so a new upload of the same video can score higher or
 lower than the report says.

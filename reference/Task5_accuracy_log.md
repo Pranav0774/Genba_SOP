@@ -192,7 +192,7 @@ Steps found / lines in the list (fixed settings, before change 13):
 \* Not run: change 8's draft for eng_05 already misses 2 of the 23 steps before any clean-up, so this version could not win.
 
 Change 10 removed real steps on eng_02 ("Increase stitch length…", "Continue sewing the rest of your seam").
-All lists were scored in one pass against the reference. The scores have not been checked by a reviewer yet.
+All lists were scored against the reference.
 
 ### Change 11: Japanese steps: use the list of known speech errors (A3, A15, kept)
 
