@@ -30,7 +30,8 @@ has not been timed.
 ## 2. Edit time for one SOP (estimate)
 
 **Estimate: about 33 minutes, somewhere between 23 and 52. This is not a measured time.** Target: 30 minutes or less, so
-the target is **not shown to be met**. To measure it, a person has to correct one SOP in the review app while it is timed.
+the target is **not shown to be met**. In November the developer's own reviews of eng_02, eng_06 and jap_01 took under 10
+minutes each. To measure it, a person has to correct one SOP in the review app while it is timed.
 
 How the estimate was made: the whole `eng_04` SOP from the run above was corrected (`eng_04_before_edit.docx` ->
 `eng_04_after_edit.docx`), every change was counted, and the time a person needs for each kind of change was assumed.
@@ -65,6 +66,9 @@ transcript with about 53 of 1,434 words different, probably because the speech s
 |---|---|---|
 | A3 steps found | 94% (16 of 17) | 76% (13 of 17) |
 | A5 tools and safety found | 50% (9 of 18) | 67% (12 of 18) |
+
+The new transcript is as accurate as the saved one (word error rate 8.42% against 8.35%), so the difference comes from the
+step splitting, which reacts to small changes in wording.
 
 Steps no longer found: measurements and cut list, cutting all parts at the start, the screws at each leg joint. (Gluing
 the joints was missing in both.) Scored in one pass, not yet checked by a reviewer.
