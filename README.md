@@ -56,7 +56,7 @@ venv\Scripts\python.exe -m streamlit run app.py
 ```
 
 1. **Process** – pick a video (or add one in the sidebar) and run the stages. A 95-second Japanese clip takes about 4 minutes on a laptop CPU with a 4 GB GPU; a full 8-minute video takes much longer, mostly in transcription and step splitting.
-2. **Steps** – correct the wording and times, untick steps to leave out, add rows, mark steps 要確認.
+2. **Steps** – correct the wording and times, untick steps to leave out, add rows (they are placed by their start time), mark steps 要確認.
 3. **Tools & safety** – one item per line. Points marked `（要確認）` need checking.
 4. **Photos** – each step starts with the frame the pipeline picked; move it with the time box or ±1 s, or choose "No photo".
 5. **Translate** – translates the reviewed text into the other language. Every translation is shown for correction. Extend `reference/glossary.txt` when a term comes out wrong.
@@ -117,4 +117,4 @@ ollama_models/, hf_cache/, venv/, tools/ffmpeg/   local models and tools (gitign
 
 ## PoC targets (from the spec)
 
-English WER ≤12%, Japanese CER ≤15%, ≥80% of true steps found, ≥80% correct photo selection, ≤30 min human edit time (≥70% time saved vs. manual), ≤2% hallucinated content, generation time ≤30 min (Colab) / ≤60 min (laptop CPU). Edit time and step-recall have not been measured yet.
+English WER ≤12%, Japanese CER ≤15%, ≥80% of true steps found, ≥80% correct photo selection, ≤30 min human edit time (≥70% time saved vs. manual), ≤2% hallucinated content, generation time ≤30 min (Colab) / ≤60 min (laptop CPU). Measured so far: a 9.9-minute English video took 21 min 45 s on a laptop CPU; edit time is only an estimate (about 33 minutes). See [`reference/Task3_timing/README.md`](reference/Task3_timing/README.md) and, for the steps found, [`reference/Task5_accuracy_log.md`](reference/Task5_accuracy_log.md).

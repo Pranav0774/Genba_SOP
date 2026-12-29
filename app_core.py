@@ -216,6 +216,17 @@ def step_at(steps, t):
     return max(earlier, key=lambda s: s["ts"]) if earlier else None
 
 
+def in_time_order(steps):
+    """Steps sorted by start time, so a step the reviewer adds (always the last row of the table) goes
+    where it belongs. Steps with the same time keep their order; a step with no time stays after the
+    step above it."""
+    keyed, last = [], 0.0
+    for step in steps:
+        last = step["ts"] if step.get("ts") is not None else last
+        keyed.append((last, step))
+    return [step for _, step in sorted(keyed, key=lambda pair: pair[0])]
+
+
 _captures = {}
 _capture_lock = threading.Lock()
 

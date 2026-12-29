@@ -185,6 +185,7 @@ with tab_process:
 with tab_steps:
     st.subheader("Review the steps")
     st.caption("Edit the wording, fix the times, untick Keep to leave a step out, or add a row. "
+               "Steps are put in order of their start time, so give a new row a time. "
                "'Details' appear as bullets under the step - separate several with ' || '.")
     left, right, _ = st.columns([1, 1, 3])
     if left.button("Reload unmerged steps"):
@@ -207,7 +208,7 @@ with tab_steps:
         },
     )
     steps = rows_from_df(edited)
-    kept = [s for s in steps if s["keep"]]
+    kept = core.in_time_order([s for s in steps if s["keep"]])
     st.write(f"{len(kept)} steps will appear in the document ({len(steps) - len(kept)} left out).")
     show_reversed(core.reversed_meaning(video, [s["text"] for s in kept]))
 
