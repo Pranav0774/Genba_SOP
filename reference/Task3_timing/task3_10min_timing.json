@@ -1,0 +1,46 @@
+{
+ "language": "English",
+ "source": "D:/genba-sop/videos/english/eng_04.mp4",
+ "started": "2026-12-29 17:00:56",
+ "charger_at_start": true,
+ "stages": [
+  {
+   "stage": "Upload (save the file)",
+   "seconds": 1.3,
+   "charger": true
+  },
+  {
+   "stage": "Speech to text",
+   "seconds": 167.0,
+   "charger": true
+  },
+  {
+   "stage": "Split into steps",
+   "seconds": 947.8,
+   "charger": true
+  },
+  {
+   "stage": "Tools and safety",
+   "seconds": 100.0,
+   "charger": true
+  },
+  {
+   "stage": "Pick photos",
+   "seconds": 70.8,
+   "charger": true
+  },
+  {
+   "stage": "Build the Word file",
+   "seconds": 6.7,
+   "charger": true
+  }
+ ],
+ "total_seconds": 1304.6,
+ "video": "eng_task3_10min",
+ "video_minutes": 9.94,
+ "word_file": "E:\\genba-sop-test\\reference\\English\\SOPs\\eng_task3_10min_SOP_reviewed.docx",
+ "steps": 40,
+ "tools": 22,
+ "safety": 0,
+ "finished": "17:22:40"
+}
