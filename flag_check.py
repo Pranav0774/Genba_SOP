@@ -1,28 +1,3 @@
-"""Task 4b / KPI A15: are the 要確認 marks useful?
-
-The spec's method: count the real mistakes that fall inside a 要確認 mark (target 70% or more).
-
-A step starts marked 要確認 in the review app for one of two reasons:
-  - the step-splitting model wrote [UNCLEAR] on it (step_split.py), or
-  - the second speech recogniser (ReazonSpeech) disagrees with large-v3 on speech the step owns (asr_compare.py).
-This script measures those marks against the correct transcript (Ground_Truth), in two ways.
-
-1. Transcript mistakes (automatic). The machine transcript is aligned with the correct transcript, character by
-   character, and each run of differences is one mistake. A mistake is inside a mark when the step that owns its
-   time is marked. This counts every recognition error, including ones that never reach the document and
-   spelling-only ones (ツメ / 爪).
-
-2. Document mistakes (checked by hand). Every step in the document was compared with the correct transcript and
-   its real mistakes (wrong words that change or lose the meaning) were written in
-   reference/Japanese/Results/step_mistake_labels.json. A shortened or reworded step is not a mistake.
-
-The correct transcripts still carry reviewer notes. They are removed with the rules recorded in
-Results/ground_truth_removed_notes.txt, and the ground truth is still provisional until a Japanese reviewer checks it.
-
-Usage: python flag_check.py              (jap_01, jap_02 and jap_03)
-       python flag_check.py --worksheet  (also writes the per-step worksheet used for the hand check)
-Writes reference/Japanese/Results/flag_check.txt (and flag_check_worksheet.txt).
-"""
 import json
 import os
 import re
@@ -40,19 +15,14 @@ VIDEOS = ["jap_01", "jap_02", "jap_03"]
 JA = config.reference_path("Japanese")
 RESULTS = os.path.join(JA, "Results")
 LABELS_PATH = os.path.join(RESULTS, "step_mistake_labels.json")
-GAP = 1           # differences separated by this many matching characters or fewer are one mistake
+GAP = 1
 TARGET = 0.70
 
-# Reviewer-note rules, from Results/ground_truth_removed_notes.txt
 NOTE_MARKERS = ["続く", "提供文", "正確な", "言い回し", "実演", "画面字幕", "採用", "確認呼称", "語尾", "助詞", "回数",
                 "候補", "順番", "認識結果", "実際の発話", "復元", "補完", "前置き", "要確認", "不明"]
-# The rules above leave some notes in. These extra words also appear only in notes, never in the speech, and are
-# used here so a leftover note is not counted as a recognition mistake.
 EXTRA_NOTE_MARKERS = ["未確定", "画面", "有無", "発話", "についての説明", "可能性", "旨", "語句", "揺れがある",
                       "置き換え", "移動を含む"]
-# Lines where the correct transcript says the speech itself is not known. Machine text there cannot be judged.
 UNKNOWN_SPEECH = ["未確定", "復元できて"]
-# Spelling-only differences that are not mistakes: kanji numbers / digits, and unit words.
 SAME_SPELLING = [("パーセント", "%"), ("センチメートル", "cm"), ("センチ", "cm")] + \
                 [(k, str(i)) for i, k in enumerate("一二三四五六七八九", 1)] + [("十", "10")]
 GT_LINE = re.compile(r"^\[(\d{1,2}):(\d{2})(?:\s*[–\-~]\s*\d{1,2}:\d{2})?\]\s*(.*)$")
@@ -60,7 +30,6 @@ SEGMENT_LINE = re.compile(r"^\[(\d+(?:\.\d+)?)s\s*->\s*(\d+(?:\.\d+)?)s\]\s*(.*)
 
 
 def norm(text):
-    """normalize() from the CER check, plus the spelling-only differences above."""
     text = normalize(text)
     for a, b in SAME_SPELLING:
         text = text.replace(normalize(a), b)
@@ -68,15 +37,11 @@ def norm(text):
 
 
 def _pick_alternative(token, machine):
-    """'A／B' in the correct transcript: the reviewer was unsure. Keep the one the machine wrote, else A."""
     options = [o.rstrip("。").removesuffix("等") for o in token.split("／")]
     return next((o for o in options if o and norm(o) in machine), options[0])
 
 
 def read_ground_truth(video, strict=True, machine=""):
-    """[(time in seconds, spoken text)] with reviewer notes removed, the number of notes removed, and the
-    [(start, end)] spans where the correct transcript says the speech is not known.
-    strict=False uses only the recorded rules (to check they still give the recorded counts)."""
     markers = NOTE_MARKERS + (EXTRA_NOTE_MARKERS if strict else [])
     raw_lines = []
     path = os.path.join(JA, "Ground_Truth", f"{video}_ground_truth.txt")
@@ -90,14 +55,14 @@ def read_ground_truth(video, strict=True, machine=""):
     for i, (t, text) in enumerate(raw_lines):
         if any(word in text for word in UNKNOWN_SPEECH):
             unknown.append((t - 5, raw_lines[i + 1][0] if i + 1 < len(raw_lines) else t + 30))
-        for note in re.findall(r"\[[^\]]*\]", text):            # bracketed notes go whole
+        for note in re.findall(r"\[[^\]]*\]", text):
             if "要確認" in note or "終了部分" in note:
                 text = text.replace(note, "")
                 removed += 1
         if strict:
             text = re.sub(r"\S*／\S*", lambda m: _pick_alternative(m.group(0), machine), text)
         kept = []
-        for sentence in re.findall(r"[^。]+。?", text):         # other notes: a sentence with a marker word
+        for sentence in re.findall(r"[^。]+。?", text):
             if any(marker in sentence for marker in markers):
                 removed += 1
             else:
@@ -119,7 +84,6 @@ def read_segments(video):
 
 
 def flagged_steps(video):
-    """The steps as the review app first shows them, with the reason each one is marked."""
     steps = core.parse_steps_file(core.paths(video)["steps"], "Japanese")
     for step in steps:
         step["reasons"] = ["model [UNCLEAR]"] if step["unclear"] else []
@@ -133,7 +97,6 @@ def flagged_steps(video):
 
 
 def transcript_mistakes(gt_lines, segments):
-    """Runs of differences between the correct and the machine transcript, each with the machine-side time."""
     ref, ref_time = "", []
     for t, text in gt_lines:
         n = norm(text)
@@ -152,7 +115,7 @@ def transcript_mistakes(gt_lines, segments):
             if current and op.src_end - op.src_start > GAP:
                 mistakes.append(current)
                 current = None
-            elif current:                                         # short match inside a mistake: absorb it
+            elif current:
                 current["ref_end"], current["hyp_end"] = op.src_end, op.dest_end
             continue
         if current is None:
@@ -171,7 +134,6 @@ def transcript_mistakes(gt_lines, segments):
 
 
 def worksheet(video, steps, gt_lines, segments):
-    """Each step next to the correct transcript and the machine transcript around its time, for the hand check."""
     out = [f"===== {video} ====="]
     for i, step in enumerate(steps):
         nxt = steps[i + 1]["ts"] if i + 1 < len(steps) else step["ts"] + 30
@@ -212,7 +174,6 @@ def main():
         if write_sheet:
             sheet += worksheet(video, steps, gt_lines, segments)
 
-        # 1. transcript mistakes (left out: where the correct transcript says the speech is not known)
         found, ref_len = transcript_mistakes(gt_lines, segments)
         for m in found:
             m["unknown"] = any(a <= m["time"] < b for a, b in unknown)
@@ -228,7 +189,6 @@ def main():
         totals["t_all"] += len(mistakes)
         totals["t_in"] += inside
 
-        # 2. document mistakes (hand labels); steps whose speech is not known are left out
         video_labels = labels.get(video, {})
         unjudged = labels.get("_unknown", {}).get(video, {})
         d_all = d_in = d_model = 0
@@ -268,7 +228,7 @@ def main():
         "KPI A15 — are the 要確認 marks useful?  (target: 70% or more of real mistakes inside a mark)",
         "Correct transcripts are PROVISIONAL: not yet checked by a Japanese reviewer.",
         "",
-        "1. Mistakes in the DOCUMENT's steps (checked by hand against the correct transcript)",
+        "1. Mistakes in the DOCUMENT's steps (checked against the correct transcript)",
         "   'inside a mark' = the marks the review app shows (model [UNCLEAR] + recognisers disagree).",
         "   'model mark only' = the model's [UNCLEAR] marks alone (all a Word file from generate_sop_docx.py showed before Task 5).",
         f"{'video':8} {'mistakes':>9} {'inside a mark':>13} {'share':>6} {'inside model mark':>20} {'share':>6}",

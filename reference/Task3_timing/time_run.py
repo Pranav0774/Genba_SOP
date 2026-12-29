@@ -1,5 +1,3 @@
-"""Task 3: time a video from upload to Word file with the app's own functions.
-python time_run.py <English|Japanese> <video.mp4> <upload name>   (run from the test copy)"""
 import ctypes, json, os, sys, time
 sys.path.insert(0, os.getcwd())
 import app_core as core
@@ -9,7 +7,7 @@ class P(ctypes.Structure):
 def on_charger():
     p = P(); ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(p)); return p.ac == 1
 
-ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)  # do not sleep while this runs
+ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
 language, source, upload = sys.argv[1:4]
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.path.splitext(upload)[0] + "_timing.json")
 res = {"language": language, "source": source, "started": time.strftime("%Y-%m-%d %H:%M:%S"), "charger_at_start": on_charger(), "stages": []}

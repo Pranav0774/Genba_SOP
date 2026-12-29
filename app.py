@@ -21,10 +21,9 @@ PIPELINE_STAGES = {
 }
 
 
-# ---------------------------------------------------------------- helpers
 def row_id(rec):
     rid = rec.get("id")
-    if rid is None or pd.isna(rid):  # a row the reviewer added: a stable id made from its content
+    if rid is None or pd.isna(rid):
         key = f"{rec.get('ts')}|{rec.get('text')}"
         return -(int(hashlib.md5(key.encode("utf-8")).hexdigest()[:6], 16) + 1)
     return int(rid)
@@ -67,7 +66,6 @@ def duration_of(video_path):
 
 
 def show_reversed(found):
-    """Warn about lines that say the opposite of the video (English, polarity_check.py)."""
     for item, sentence in found:
         st.error(f"**This line may say the opposite of the video:** {item}  \n"
                  f"The video says: *{sentence}*  \nFix the line; this warning disappears when it matches.")
@@ -81,7 +79,7 @@ def load_video_state(video, use_saved=True):
     st.session_state.translation_failed = []
     st.session_state.translation_version = st.session_state.get("translation_version", 0) + 1
     st.session_state.version = st.session_state.get("version", 0) + 1
-    st.session_state.built = []  # download buttons belong to the video they were built for
+    st.session_state.built = []
     st.session_state.loaded_video = video
 
 
@@ -92,9 +90,8 @@ def reset_from_pipeline(video, full_steps=False):
     st.session_state.version += 1
 
 
-# ---------------------------------------------------------------- sidebar
 videos = core.list_videos()
-if "pending_video" in st.session_state:  # set by the upload button, before the selector is drawn
+if "pending_video" in st.session_state:
     st.session_state.video = st.session_state.pop("pending_video")
 if "video" not in st.session_state and videos:
     previous = core.last_video()
@@ -134,7 +131,6 @@ tab_process, tab_steps, tab_tools, tab_photos, tab_translate, tab_build = st.tab
     ["1 · Process", "2 · Steps", "3 · Tools & safety", "4 · Photos", f"5 · Translate to {target_language}", "6 · Build"]
 )
 
-# ---------------------------------------------------------------- 1 process
 with tab_process:
     st.subheader("Run the pipeline")
     if core.ollama_running():
@@ -181,7 +177,6 @@ with tab_process:
         reset_from_pipeline(video)
         st.rerun()
 
-# ---------------------------------------------------------------- 2 steps
 with tab_steps:
     st.subheader("Review the steps")
     st.caption("Edit the wording, fix the times, untick Keep to leave a step out, or add a row. "
@@ -224,7 +219,6 @@ with tab_steps:
                 st.markdown(f"**{seg['start']:.1f} s** · {where}  \n"
                             f"transcript: {seg['whisper']}  \nReazonSpeech: {seg['reazonspeech']}")
 
-# ---------------------------------------------------------------- 3 tools and safety
 with tab_tools:
     st.subheader("Tools and materials")
     tools_text = st.text_area("One item per line", "\n".join(review["tools"]), height=200,
@@ -236,7 +230,6 @@ with tab_tools:
     tools, safety = lines_of(tools_text), lines_of(safety_text)
     show_reversed(core.reversed_meaning(video, safety))
 
-# ---------------------------------------------------------------- 4 photos
 with tab_photos:
     st.subheader("Choose a photo for each step")
     if not os.path.exists(paths["video"]):
@@ -255,7 +248,7 @@ with tab_photos:
                 times = core.auto_pick_frames(video, kept)
             for step, t in zip(kept, times):
                 if st.session_state.get(none_key_of(step["id"])):
-                    continue  # the reviewer chose "No photo" for this step: leave it
+                    continue
                 photo_times[step["id"]] = t
                 st.session_state[key_of(step["id"])] = float(t) if t is not None else 0.0
                 st.session_state[none_key_of(step["id"])] = t is None
@@ -299,7 +292,6 @@ with tab_photos:
                     st.write("(no photo)")
             st.divider()
 
-# ---------------------------------------------------------------- 5 translate
 with tab_translate:
     st.subheader(f"Translate into {target_language}")
     st.caption("Do this after the steps, tools, safety points and photos are reviewed, so the translation is made "
@@ -309,7 +301,6 @@ with tab_translate:
     missing = [item for item in items if item[0] not in translations]
     st.write(f"{len(items)} lines to translate · {len(items) - len(missing)} already translated")
 
-    # empty lines, and saved translations that fail the current checks (English left in, spaced-out characters)
     empty = [text for text, kind in items if text in translations
              and not translate_text.is_acceptable(translations[text], text, target_language, kind)]
     redo_left, redo_right, _ = st.columns([1, 1, 2])
@@ -360,7 +351,6 @@ with tab_translate:
     else:
         final_translations = dict(translations)
 
-# ---------------------------------------------------------------- 6 build
 with tab_build:
     st.subheader("Build the document")
     photo_times = st.session_state.photo_times
@@ -392,8 +382,6 @@ with tab_build:
                    "Building will translate them first (a few seconds per line). "
                    "Check the result on the Translate tab afterwards.")
 
-    # Autosave: the first payload after loading is the baseline; any later change is written straight away,
-    # so nothing is lost if the browser tab is closed. Opening a video without editing writes nothing.
     snapshot = json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str)
     base_key = f"autosave_base_{video}_{st.session_state.version}"
     if base_key not in st.session_state:

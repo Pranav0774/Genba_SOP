@@ -1,23 +1,3 @@
-"""Japanese speech-recognition accuracy on Google FLEURS (ja_jp test split), with its supplied transcripts.
-
-This is a separate check from the Genba videos: FLEURS is read Wikipedia sentences recorded fairly cleanly, so
-it measures the recogniser itself on general Japanese, not factory audio or Genba vocabulary. It gives a CER
-that does not depend on our own ground-truth files.
-
-Engines:
-  whisper       faster-whisper large-v3 with the pipeline's settings, without the Genba vocabulary hint
-  whisper-hint  the same with the Genba hint (shows whether the hint hurts ordinary speech)
-  reazonspeech  ReazonSpeech k2-v2, the second recogniser used by asr_compare.py
-
-Usage:
-  python fleurs_check.py                      # 200 sentences, whisper + reazonspeech
-  python fleurs_check.py --limit 0            # the whole test split
-  python fleurs_check.py --engines whisper,whisper-hint,reazonspeech
-
-The first run downloads the ja_jp test audio (about 450 MB) into hf_cache and unpacks the chosen files into
-fleurs\\ja_jp\\. Results are cached per engine, so an interrupted run continues where it stopped.
-Writes reference/Japanese/FLEURS/ (per-sentence CSV) and reference/Japanese/Results/fleurs_ja_res.txt.
-"""
 import argparse
 import csv
 import json
@@ -28,7 +8,7 @@ import sys
 import tarfile
 import time
 
-import config  # sets the speech-model folder (HF_HOME) before huggingface_hub is imported
+import config
 sys.stdout.reconfigure(encoding="utf-8")
 
 from huggingface_hub import hf_hub_download
@@ -40,7 +20,7 @@ AUDIO_DIR = os.path.join(ROOT, "fleurs", "ja_jp", "test")
 OUT_DIR = os.path.join(ROOT, "reference", "Japanese", "FLEURS")
 SUMMARY_PATH = os.path.join(ROOT, "reference", "Japanese", "Results", "fleurs_ja_res.txt")
 VOCAB_PATH = os.path.join(ROOT, "reference", "Japanese", "genba_vocabulary.txt")
-JAPANESE_PROMPT_PREFIX = "建設・工場の安全教育ビデオ。用語: "   # same as transcribe_video.py
+JAPANESE_PROMPT_PREFIX = "建設・工場の安全教育ビデオ。用語: "
 SEED = 0
 ENGINES = ("whisper", "whisper-hint", "reazonspeech")
 
@@ -55,7 +35,6 @@ for e in engines:
 
 
 def load_test_set(limit):
-    """One recording per FLEURS sentence, a fixed random sample of `limit` of them."""
     tsv = hf_hub_download("google/fleurs", "data/ja_jp/test.tsv", repo_type="dataset")
     by_sentence = {}
     with open(tsv, encoding="utf-8") as f:

@@ -139,8 +139,6 @@ def to_english(step_text, score_cache):
 
 
 def score_step(step_text, candidates, descriptions, score_cache):
-    # The text model runs at temperature 0 with a fixed seed, so a (step, photo description) pair
-    # always scores the same. Caching them lets a run that crashed resume where it stopped.
     step_en = to_english(step_text, score_cache)
     scores = {}
     for k, (path, _) in enumerate(candidates, 1):

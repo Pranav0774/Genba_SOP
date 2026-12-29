@@ -34,6 +34,8 @@ venv\Scripts\python.exe -m pip install -r requirements.txt
 This takes a few minutes. To activate the environment in PowerShell, use `venv\Scripts\Activate.ps1`
 (not `activate.bat`).
 
+Keep `av` at 18.1.1. Version 19 does not work with this faster-whisper version.
+
 ## 4. ffmpeg
 
 Download a Windows build of ffmpeg (for example the "essentials" build from https://www.gyan.dev/ffmpeg/builds/),

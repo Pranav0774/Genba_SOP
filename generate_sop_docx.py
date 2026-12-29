@@ -16,9 +16,6 @@ PHOTOS_FOLDER = config.photos_path(VIDEO_NAME, LANGUAGE)
 SCENE_CSV_PATH = config.project_path("photos", VIDEO_NAME, f"{VIDEO_NAME}-Scenes.csv")
 TRANSCRIPT_PATH = config.transcript_path(VIDEO_NAME, LANGUAGE)
 
-# "frames": cut the frame at each step's timestamp straight from the video (works for any video)
-# "content": pick from the pre-cut scene photos using vision-model descriptions
-# "time":    pick from the pre-cut scene photos by timestamp only
 MATCHING = "frames"
 SHOW_PHOTO_FILENAME = False
 VIDEO_PATH = config.video_path(VIDEO_NAME, LANGUAGE)
@@ -61,9 +58,6 @@ def parse_steps(path):
 
 
 def add_recogniser_marks(video_name, steps):
-    """Japanese: also mark 要確認 on the steps whose speech the two recognisers disagree on (asr_compare.py),
-    as the review app does. Before this, a Word file built here showed only the model's [UNCLEAR] marks:
-    1 of the 22 real mistakes in jap_01-03 was inside a mark, against 12 in the review app (Task 4b)."""
     import app_core
 
     timed = [{"ts": ts, "index": i} for i, (_, _, ts) in enumerate(steps)]
@@ -252,7 +246,6 @@ L = LABELS[LANGUAGE]
 
 
 def apply_cjk_font(doc, font_name="Yu Gothic", latin_too=True):
-    """Use font_name for Japanese text; with latin_too also for Latin text (Japanese documents)."""
     for style_name in ("Normal", "Title", "Heading 1", "List Bullet"):
         style = doc.styles[style_name]
         if latin_too:
@@ -270,7 +263,6 @@ def apply_cjk_font(doc, font_name="Yu Gothic", latin_too=True):
 
 
 def unique_items(items):
-    """Items in order without repeats: the same text ignoring case, spaces and punctuation is listed once."""
     seen, kept = set(), []
     for item in items:
         key = re.sub(r"[\s、。,.!！?？「」『』・:：\-–—]", "", item).lower()
@@ -289,10 +281,8 @@ def build_document(video_name, steps, tools, safety, matched_photos, output_path
         steps = [(to_japanese_kanji(text), unclear, ts) for text, unclear, ts in steps]
         tools = [to_japanese_kanji(t) for t in tools]
         safety = [to_japanese_kanji(s) for s in safety]
-    # repair first, then remove repeats: 过負荷防止装置 and 過負荷防止装置 are the same item
     tools, safety = unique_items(tools), unique_items(safety)
     doc = Document()
-    # always set the East Asian font: an English document can still hold Japanese (untranslated lines)
     apply_cjk_font(doc, latin_too=language == "Japanese")
 
     title = doc.add_heading(L["title"].format(name=video_name), level=0)
@@ -316,11 +306,8 @@ def build_document(video_name, steps, tools, safety, matched_photos, output_path
     log_lines = ["Selected Image Log — {}".format(video_name), "=" * 60]
 
     for i, ((step_text, is_unclear, step_ts), photo_path) in enumerate(zip(steps, matched_photos), 1):
-        # a step merged from several short ones is stored as "main || detail || detail"
         main_text, *detail_texts = [part.strip() for part in step_text.split("||")]
         p = doc.add_paragraph()
-        # keep the step's wording on the same page as its photo, with a gap above so the wording
-        # is not read as a caption of the previous step's photo
         p.paragraph_format.keep_with_next = True
         p.paragraph_format.space_before = Pt(14)
         ts_label = L["at"].format(step_ts) if step_ts is not None else ""

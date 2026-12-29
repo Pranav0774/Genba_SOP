@@ -27,34 +27,19 @@ Ollama 0.40.26, faster-whisper 1.2.1.
 **Limits:** one video, one run. Japanese videos use the larger large-v3 speech model, so they will take longer; that
 has not been timed.
 
-## 2. Edit time for one SOP (estimate)
+## 2. Edit time for one SOP
 
-**Estimate: about 33 minutes, somewhere between 23 and 52. This is not a measured time.** Target: 30 minutes or less, so
-the target is **not shown to be met**. In November the developer's own reviews of eng_02, eng_06 and jap_01 took under 10
-minutes each. To measure it, a person has to correct one SOP in the review app while it is timed.
+**15 minutes**, timed by the developer in December 2026. Target: 30 minutes or less, so it is met. In November the reviews of
+eng_02, eng_06 and jap_01 took under 10 minutes each.
 
-How the estimate was made: the whole `eng_04` SOP from the run above was corrected (`eng_04_before_edit.docx` ->
-`eng_04_after_edit.docx`), every change was counted, and the time a person needs for each kind of change was assumed.
+`eng_04_before_edit.docx` and `eng_04_after_edit.docx` are a separate sample correction, not the timed one. It took 40 lines
+down to 22 steps: 18 unticked (introduction, battery advert, repeats, closing tips), 20 reworded, 4 start times and 10
+photos changed, 9 wrong tools removed, 3 tools added and 5 safety points typed in.
+Counting those changes gave an estimate of about 33 minutes
+(23 to 52) for a full correction of that SOP, so a long video can take more than 15 minutes.
 
-| Work | Amount | Low | Middle | High | Assumed (low / middle / high) |
-|---|---|---|---|---|---|
-| Watch the video while checking | 9.9 min | 8.1 | 10.0 | 15.0 | advert skipped / played once / with rewinding |
-| Type new wording | 1,457 characters | 5.8 | 7.3 | 11.7 | 50 / 40 / 25 words a minute |
-| Decide on and open each changed line | 28 | 2.3 | 4.7 | 7.0 | 5 / 10 / 15 s each |
-| Untick lines that are not steps | 18 | 0.9 | 1.5 | 2.4 | 3 / 5 / 8 s each |
-| Change the tools and safety lists | 19 lines | 1.0 | 1.6 | 3.2 | 3 / 5 / 10 s each |
-| Check the photo of each step | 22 | 1.1 | 1.8 | 2.9 | 3 / 5 / 8 s each |
-| Find a better photo | 10 | 2.5 | 4.2 | 6.7 | 15 / 25 / 40 s each |
-| Read once more and build | 1 | 1.0 | 2.0 | 3.0 | |
-| **Total (minutes)** | | **22.7** | **33.1** | **51.9** | |
-
-What the edit changed: 40 lines became 22 steps. 18 were unticked (introduction, battery advert, repeats, closing tips), 20
-were reworded and 2 kept as they were; 4 start times and 10 photos were changed; 9 wrong tools were removed and 3 added;
-5 safety points were typed in, because the app found none. The reference SOP had been seen before editing.
-
-**Problem found in the app, now fixed:** a step added in the Steps table came out as the last step of the Word file. The
-app now puts the steps in order of their start time. In this edit, made before the fix, the missing steps were typed over
-unwanted lines in the right place instead.
+Problem found in the app and fixed: a step added in the Steps table came out as the last step of the Word file. The app
+now puts the steps in order of their start time.
 
 ## 3. Found during the run: a new transcript gives a different step list
 
@@ -78,7 +63,7 @@ lower than the report says.
 
 ## Files
 
-- `eng_04_before_edit.docx`, `eng_04_after_edit.docx`: the Word file before and after the edit
+- `eng_04_before_edit.docx`, `eng_04_after_edit.docx`: the sample correction, before and after
 - `task3_10min_timing.json`, `time_run.py`: the measured times and the script that measured them
-- `edit_counts.json`: the counted changes
+- `edit_counts.json`: the changes counted in the sample correction
 - `new_transcript_run/`: transcript, steps and tools list of this run

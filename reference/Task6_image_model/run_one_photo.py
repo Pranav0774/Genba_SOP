@@ -1,4 +1,3 @@
-# usage: run.py <caption|tools> <width> <out.json> <image>...: one answer per photo, saved after each one, resumes
 import base64, io, json, os, sys, time, requests
 from PIL import Image
 P={"caption":"Read the on-screen text in this video frame. Copy the caption or title exactly as written, in its original language. Ignore logos and signs on vehicles or buildings. If there is no caption, answer NONE. Output only the text.",

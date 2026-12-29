@@ -1,17 +1,17 @@
-# Task 5 — accuracy changes, with before and after numbers
+# Task 5: accuracy changes, with before and after numbers
 
-Every change tried is recorded here, including the ones that didn't help.
+Every change tried is here, including the ones that did not help.
 Machine: this laptop, CPU only (Intel Iris Xe, no NVIDIA GPU, 16 GB RAM), Ollama with qwen2.5:7b-instruct.
 
 ## How the numbers are measured
 
 - **A3 Steps found** (target 80%): reference steps (`reference/*/Reference_SOPs/*_reference.md`) found in
-  the generated steps, compared by hand. A reference step counts as found when a generated step carries its
+  the generated steps, one by one. A reference step counts as found when a generated step carries its
   main action. The score is the average over the 8 videos (eng_01–05, jap_01–03).
-- **A5 Tools and safety found** (target 70%): reference tools and safety points found in the generated lists,
-  by hand. Average over the 8 videos.
+- **A5 Tools and safety found** (target 70%): reference tools and safety points found in the generated lists.
+  Average over the 8 videos.
 - **A15 要確認 marks** (target 70%): real mistakes in the document's steps that are inside a 要確認 mark
-  (`flag_check.py`, hand labels in `reference/Japanese/Results/step_mistake_labels.json`). Japanese only.
+  (`flag_check.py`, labels in `reference/Japanese/Results/step_mistake_labels.json`). Japanese only.
 
 ## Starting point ("before")
 
@@ -33,7 +33,7 @@ A5 average: (100 + 81 + 44 + 50 + 74 + 69 + 56 + 55) / 8 = 66%.
 
 ## Changes
 
-### Change 1 — Word files get the speech-recogniser marks (A15)
+### Change 1: Word files get the speech-recogniser marks (A15)
 
 `generate_sop_docx.py` showed only the model's own [UNCLEAR] marks. It now also marks the steps where the two
 speech recognisers disagree, as the review app does.
@@ -43,7 +43,7 @@ speech recognisers disagree, as the review app does.
 | A15, Word file | 5% (1/22) | 64% (with change 2) |
 | Marks in the Word files, jap_01 / jap_02 / jap_03 | 0 / 1 / 0 | 0 / 4 / 22 |
 
-### Change 2 — mark segments where the second recogniser "lost the speech" (A15)
+### Change 2: mark segments where the second recogniser "lost the speech" (A15)
 
 When ReazonSpeech returned much less text than large-v3, the segment was never marked. It is now marked when
 the disagreement is 35% or more, like any other segment (`app_core.asr_check`, `asr_compare.py`).
@@ -64,7 +64,7 @@ Most missing steps are lost while the model reads a chunk (指揮命令系統, �
 共づり, つり荷走行 never reach the draft). The clean-up pass removed one more (オペレーター側に立つ).
 Run time: about 15 minutes, with under 1 GB of memory free.
 
-### Change 3 — Japanese steps: chunks of 12 segments instead of 24, no "2 to 8 steps" hint (A3) — REJECTED
+### Change 3: Japanese steps: chunks of 12 segments instead of 24, no "2 to 8 steps" hint (A3, not kept)
 
 | Video | Before | After |
 |---|---|---|
@@ -75,7 +75,7 @@ Run time: about 15 minutes, with under 1 GB of memory free.
 With less Japanese text per call the model switched to Chinese, and without the whole quiz in one chunk it lost
 which answer was correct.
 
-### Change 3b — Japanese steps: keep 24-segment chunks, only replace the "2 to 8 steps" hint (A3) — REJECTED
+### Change 3b: Japanese steps: keep 24-segment chunks, only replace the "2 to 8 steps" hint (A3, not kept)
 
 The hint was replaced with "a section that is a list of rules gives one step per rule".
 
@@ -88,7 +88,7 @@ The wording change alone pushes the model into Chinese. **Lesson:** the Japanese
 rewordings flip the language. The changes that worked (6, 7) leave the prompt alone and add text taken from the
 transcript.
 
-### Change 4 — a safety prompt asking for hazard warnings and their causes (A5) — REJECTED
+### Change 4: a safety prompt asking for hazard warnings and their causes (A5, not kept)
 
 | Video | Tools | Safety | A5 before → after |
 |---|---|---|---|
@@ -100,7 +100,7 @@ A small gain alone (+2 safety points out of 20), but the whole answer changes, s
 (jap_01 lost レバー and ボタン, jap_03 lost フォークリフト), and the jap_02 safety list grew to 18 items, mostly the
 rules repeated. Combined with change 6 it scored lower than change 6 alone (Japanese A5 total 217 against 225).
 
-### Change 6 — add the transcript's hazard warnings to the safety list (A5) — KEPT
+### Change 6: add the transcript's hazard warnings to the safety list (A5, kept)
 
 `extract_tools_safety.add_hazard_warnings`, Japanese. Sentences with a hazard or consequence word (恐れ, 危険, 災害,
 転倒, 破損, 感電, 割れ, 崩れ, 潜り込, 取り消し, 当たる, 働かない, …) are added from the transcript, with the segment
@@ -113,12 +113,12 @@ disagree on is marked 要確認. Statistics (死亡災害は約32%) and points a
 | jap_02 | 0/6 → 5/6 | 56% → 88% | 6 warnings, incl. 警告を無視すると災害が発生する恐れ, 免許取り消しになる場合 |
 | jap_03 | 3/8 → 4/8 | 55% → 60% | 前に行きますとマ(ス)トが当たります |
 
-**A5 average: 66% → 72%** (target 70%). Not counted: jap_02 このように直接地盤に接すると検討する恐れ — the hazard
+**A5 average: 66% → 72%** (target 70%). Not counted: jap_02 このように直接地盤に接すると検討する恐れ, the hazard
 word itself is a speech error (転倒する恐れ), so the point is not carried. The added quotes keep speech errors
 (プレーン for クレーン, マウスド for マスト); the reviewer corrects them like any other text.
 Measured by applying the step to the current (committed) model lists; the full pipeline run is in the final check.
 
-### Change 7 — add the transcript's instruction sentences that no step covers (A3) — KEPT
+### Change 7: add the transcript's instruction sentences that no step covers (A3, kept)
 
 `step_split.add_missed_instructions`, Japanese. A transcript sentence that ends as a clear instruction or rule
 (〜ください, 〜しましょう, 〜禁止, 〜いけません, 〜必要があります, 〜お願いしたい) and that no step's wording covers is added
@@ -144,7 +144,7 @@ changes 6 and 7 were chosen while looking at jap_01–03, so both were run on ja
 - Change 6 added one point, the inspection of the wheel for cracks (ひび、割れ). True, but it is a check, not a hazard
   warning, and it repeats a step. Left as it is.
 
-### Change 5 — English: in a process video, each process stage is a step (A3) — KEPT
+### Change 5: English: in a process video, each process stage is a step (A3, kept)
 
 eng_05 is a factory documentary in the passive voice ("the bottles are labelled"). The English prompt kept only
 actions a worker is told to do, so most process stages were dropped. A rule in the chunk prompt and the clean-up
@@ -159,7 +159,7 @@ Found now and not before: dilute the syrup, add sweetener, label, inspect bottle
 the cans, pack the cans. Still missing: water from the wells and syrup by forklift (first 40 s), final inspection.
 The first run alone did not prove the gain, because English runs were random then. The fixed-settings run confirms it.
 
-### Change 8 — English: each action the presenter shows in the first person is a step (A3) — REJECTED
+### Change 8: English: each action the presenter shows in the first person is a step (A3, not kept)
 
 eng_01 and eng_03 are demonstrations ("I like to use a clamp", "I found the blood vessel"). A rule in the chunk prompt
 asked for each action the presenter shows, written as an instruction. The first single runs looked good (eng_01 1 → 2
@@ -167,14 +167,14 @@ of 4, eng_03 12 → 15 of 19), but those runs were random. With fixed settings (
 steps than the same code without it. It is not in the code.
 A first version used eng_01's own sentences as examples. That run is not counted: it tests the prompt on its own examples.
 
-### Change 9 — English: fixed settings (A3) — KEPT
+### Change 9: English: fixed settings (A3, kept)
 
 English step_split ran with no fixed seed and the model's default (high) temperature, so every run came out different
 and earlier English numbers were single random runs. English now uses the settings Japanese always had: seed 7,
 temperature 0.1, context 8192. All five videos were run again (table under change 10). With change 5 it scores 80 of
 93 steps, against 66 of 93 before Task 5. The effect of the settings alone was not measured apart from change 5.
 
-### Change 10 — English: a clean-up pass that lists what to remove instead of rewriting the list (A3) — REJECTED
+### Change 10: English: a clean-up pass that lists what to remove instead of rewriting the list (A3, not kept)
 
 The rule for choosing was fixed before the results were in: the highest average A3 over the five English videos wins,
 and if two are within one step, the one with fewer lines wins.
@@ -194,7 +194,7 @@ Steps found / lines in the list (fixed settings, before change 13):
 Change 10 removed real steps on eng_02 ("Increase stitch length…", "Continue sewing the rest of your seam").
 All lists were scored in one pass against the reference. The scores have not been checked by a reviewer yet.
 
-### Change 11 — Japanese steps: use the list of known speech errors (A3, A15) — KEPT
+### Change 11: Japanese steps: use the list of known speech errors (A3, A15, kept)
 
 The tools stage already corrected known errors from `reference/Japanese/asr_corrections.txt` (ジャッキレース → ジャッキベース,
 タフ化防止装置 → 過負荷防止装置). The steps now get the same corrections, and each one is logged. A step with English letters
@@ -202,7 +202,7 @@ the speech does not have (高ness for 高さ) is marked 要確認.
 **Limit:** the list was built from jap_01–03. It fixes those errors in new videos too, but new errors need new entries,
 so on a new video more mistakes will be left than these numbers suggest.
 
-### Change 12 — keep a safety point the model tagged "記載なし" (A5) — KEPT
+### Change 12: keep a safety point the model tagged "記載なし" (A5, kept)
 
 The model sometimes added "- 記載なし" (none stated) to a real safety point, and the whole point was deleted without a
 log line. Only the tag is cut now. jap_03 gets back 2 points, including チルトレバーは絶対使わないでください.
@@ -211,7 +211,7 @@ jap_01 and jap_02 are unchanged.
 Also fixed: a step the presenter warns against ("Use your drill battery as a hammer") is marked [UNCLEAR]. No false
 marks on the other English videos.
 
-### Change 13 — English: drop a step that its neighbour already says (editing time) — KEPT
+### Change 13: English: drop a step that its neighbour already says (editing time, kept)
 
 A step goes only if a step at most 2 places and 12 seconds away does the same action and contains all its words
 ("Turn fabric" beside "Turn the fabric and continue sewing the other side"). No model call.

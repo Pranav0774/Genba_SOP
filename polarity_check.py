@@ -1,27 +1,13 @@
-"""Catch safety points and steps that say the opposite of the transcript (English).
-
-The model sometimes flips an instruction: the speech says "be sure to attend training" and the list says
-"Do not attend training". For each item, the transcript sentence with the most words in common is found;
-the item is flagged when one says "do not" and the other clearly says "do" ("be sure to", "always",
-"make sure"...), or the item gives a positive instruction where the sentence forbids it.
-
-It only flags; it never changes an item. Sentences without a clear instruction ("there is a risk of...")
-are never used as evidence, so a paraphrase of a warning is not flagged.
-"""
 import re
 
 NEGATIVE = re.compile(r"\b(do not|don't|dont|never|must not|mustn't|should not|shouldn't|cannot|can't|"
                       r"may not|avoid|prohibited|forbidden|not allowed|no one)\b", re.IGNORECASE)
 POSITIVE = re.compile(r"\b(be sure to|make sure|ensure|always|must|need to|have to|remember to|"
                       r"please|let's|be certain)\b", re.IGNORECASE)
-# A sentence only counts as forbidding something when it is an instruction: "Do not ..." at the start of a
-# clause, or "must not", "never", "prohibited"... Conversational "if you can't see", "I don't have" is not.
 PROHIBITION = re.compile(r"(?:^|[.,;:!?]\s*|\b(?:please|and|so|but|then|also)\s+)(?:do not|don't|dont)\b|"
                          r"\b(?:never|must not|mustn't|should not|shouldn't|prohibited|forbidden|not allowed)\b|"
-                         # "I really don't advise using your drill battery as a hammer"
                          r"\bI\s+(?:\w+\s+)?(?:do not|don't|dont|would not|wouldn't)\s+(?:\w+\s+)?(?:advise|recommend|suggest)\b",
                          re.IGNORECASE)
-# Plain commands ("Use push rods when ...") also count as "do this": a sentence starting with one of these verbs.
 COMMAND_VERBS = set("""use wear keep check turn cut carry perform inspect stop remove pull push select work release
 replace unplug plug attend hold put lift lower raise place fasten tighten secure clean confirm make set install
 attach connect disconnect switch press move store follow observe read wait stand sit look watch mark measure
@@ -49,7 +35,6 @@ def _content_words(text):
 
 
 def transcript_sentences(raw_transcript):
-    """Sentences of a '[s -> e] text' transcript; speech recognition splits sentences across segments."""
     text = re.sub(r"\[\d+(?:\.\d+)?s\s*->\s*\d+(?:\.\d+)?s\]", " ", raw_transcript)
     text = re.sub(r"\s+", " ", text)
     return [s.strip() for s in re.split(r"(?<=[.?!])\s+", text) if s.strip()]
@@ -67,7 +52,6 @@ def best_sentence(item, sentences):
 
 
 def conflict(item, sentences):
-    """The transcript sentence an item contradicts, or None."""
     sentence, _ = best_sentence(item, sentences)
     if sentence is None:
         return None
@@ -83,7 +67,6 @@ def conflict(item, sentences):
 
 
 def conflicts(items, raw_transcript):
-    """[(item, contradicted sentence)] for every flagged item."""
     sentences = transcript_sentences(raw_transcript)
     found = []
     for item in items:

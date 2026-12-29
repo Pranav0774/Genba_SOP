@@ -1,12 +1,6 @@
-"""ReazonSpeech (k2 transducer, ONNX) as a second, independent Japanese speech recogniser.
-
-It is a different model family from Whisper and was trained on Japanese TV audio, so where it disagrees with
-large-v3 the audio is worth listening to. Runs on the CPU through sherpa-onnx. The model (about 160 MB,
-int8, Apache-2.0) is downloaded once into the project HF cache.
-"""
 import os
 
-import config  # noqa: F401  (sets the speech-model folder, HF_HOME, before huggingface_hub is imported)
+import config
 
 import numpy as np
 from huggingface_hub import hf_hub_download
@@ -19,8 +13,8 @@ FILES = {
     "tokens": "tokens.txt",
 }
 SAMPLE_RATE = 16000
-PAD_SECONDS = 0.5      # silence added at both ends; the model tends to drop a final word without it
-MAX_SECONDS = 25.0     # longer audio is cut at a quiet point, the model works best on short utterances
+PAD_SECONDS = 0.5
+MAX_SECONDS = 25.0
 MIN_CUT_SECONDS = 15.0
 
 
@@ -33,7 +27,6 @@ def load(num_threads=4):
 
 
 def _chunks(samples):
-    """Cut long audio at the quietest 0.2 s frame between 15 and 25 s from the start of each chunk."""
     max_len, min_len, frame = int(MAX_SECONDS * SAMPLE_RATE), int(MIN_CUT_SECONDS * SAMPLE_RATE), SAMPLE_RATE // 5
     start = 0
     while len(samples) - start > max_len:
@@ -46,7 +39,6 @@ def _chunks(samples):
 
 
 def transcribe(recognizer, samples):
-    """Text for a mono float32 16 kHz signal."""
     samples = np.asarray(samples, dtype=np.float32)
     pad = np.zeros(int(PAD_SECONDS * SAMPLE_RATE), dtype=np.float32)
     texts = []

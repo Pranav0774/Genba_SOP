@@ -1,6 +1,3 @@
-"""Logic behind the Streamlit app (app.py): finding videos, reading and saving the editable SOP data,
-cutting frames, running the pipeline scripts and building the Word document. Nothing here imports
-Streamlit, so it can be tested on its own."""
 import json
 import os
 import re
@@ -86,7 +83,6 @@ def _fix_text(text, language):
 
 
 def parse_steps_file(path, language):
-    """Steps as editable rows. A merged step is stored as 'main || detail || detail'."""
     rows = []
     if not os.path.exists(path):
         return rows
@@ -112,15 +108,12 @@ def parse_tools_file(path, language):
     safety_match = re.search(r"SAFETY POINTS\s*(.*)", content, re.DOTALL)
     def clean(m):
         lines = [_fix_text(l.strip().lstrip("-").strip(), language) for l in (m.group(1).split("\n") if m else [])]
-        # "none mentioned" is the model's way of saying the list is empty, not an item
         return [l for l in lines if l and not any(marker in l for marker in NONE_MARKERS)]
 
     return clean(tools_match), clean(safety_match)
 
 
 def pipeline_frame_times(video, step_count):
-    """The frame times the pipeline chose for each step, read from its match report. Empty if the
-    report is missing or was made for a different number of steps."""
     report = os.path.join(os.path.dirname(paths(video)["steps"]), f"{video}_photo_match_report.txt")
     if not os.path.exists(report):
         return []
@@ -142,7 +135,6 @@ def load_review(video):
 
 
 def save_review(video, data):
-    """Write through a temporary file so an interrupted save never leaves a half-written review."""
     path = paths(video)["review"]
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
@@ -169,17 +161,14 @@ def remember_video(video):
 
 
 def initial_review(video, use_full_steps=False):
-    """Editable data for a video from the pipeline's output files (nothing from an earlier review)."""
     p = paths(video)
     steps_path = p["steps_full"] if use_full_steps and os.path.exists(p["steps_full"]) else p["steps"]
     steps = parse_steps_file(steps_path, p["language"])
     tools, safety = parse_tools_file(p["tools"], p["language"])
-    # start from the frames the pipeline picked; fall back to two seconds after the step starts
     picked = [] if use_full_steps else pipeline_frame_times(video, len(steps))
     for i, step in enumerate(steps):
         step["id"] = i
         step["photo"] = picked[i] if picked and picked[i] is not None else round(step["ts"] + 2.0, 2)
-    # steps where the second recogniser disagrees start marked 要確認 (asr_compare.py output, Japanese only)
     for segment in asr_check(video):
         owner = step_at(steps, segment["start"])
         if owner is not None:
@@ -188,9 +177,6 @@ def initial_review(video, use_full_steps=False):
 
 
 def asr_check(video):
-    """Segments where large-v3 and ReazonSpeech disagree (asr_compare.py output), or [] if it has not been run.
-    Segments where ReazonSpeech returned much less text count too: they hid real errors (後ろシリアル for
-    荷の水平) and marking them added no false alarms on jap_01-03 (Task 5, flag_check.py)."""
     path = os.path.join(ROOT, "reference", "Japanese", "ASR_compare", f"{video}_asr_compare.json")
     if language_of(video) != "Japanese" or not os.path.exists(path):
         return []
@@ -200,8 +186,6 @@ def asr_check(video):
 
 
 def reversed_meaning(video, items):
-    """English only: [(item, transcript sentence)] for items that say the opposite of the speech
-    (polarity_check.py). Works on the current, edited text, so it clears once the item is fixed."""
     p = paths(video)
     if p["language"] != "English" or not os.path.exists(p["transcript"]):
         return []
@@ -211,15 +195,11 @@ def reversed_meaning(video, items):
 
 
 def step_at(steps, t):
-    """The step whose speech covers time t: the last step starting at or before it (steps in any order)."""
     earlier = [s for s in steps if s.get("ts") is not None and s["ts"] <= t + 0.5]
     return max(earlier, key=lambda s: s["ts"]) if earlier else None
 
 
 def in_time_order(steps):
-    """Steps sorted by start time, so a step the reviewer adds (always the last row of the table) goes
-    where it belongs. Steps with the same time keep their order; a step with no time stays after the
-    step above it."""
     keyed, last = [], 0.0
     for step in steps:
         last = step["ts"] if step.get("ts") is not None else last
@@ -232,7 +212,6 @@ _capture_lock = threading.Lock()
 
 
 def read_frame(video_path, t):
-    """The video frame at time t (BGR), or None."""
     with _capture_lock:
         cap = _captures.get(video_path)
         if cap is None:
@@ -251,7 +230,6 @@ def video_duration(video_path):
 
 
 def auto_pick_frames(video, steps):
-    """Run the pipeline's frame picker on the current steps; returns one time (or None) per step."""
     from frame_matching import extract_step_frames
     from generate_sop_docx import load_segment_ends
 
@@ -276,8 +254,6 @@ def split_details(details):
 
 
 def collect_translation_items(steps, tools, safety):
-    """Every line that needs translating, as (text, kind): step wording and details are sentences, tool
-    names are terms."""
     items = []
     for step in steps:
         items.append((step["text"], "sentence"))
@@ -288,8 +264,6 @@ def collect_translation_items(steps, tools, safety):
 
 
 def translated_copy(steps, tools, safety, translations, target):
-    """The steps, tools and safety points with their wording replaced by the translations. A line with
-    no translation keeps its original wording and is marked for checking, so nothing is left blank."""
     from translate_text import VERIFY_MARK_EN, VERIFY_MARK_JA
 
     mark = VERIFY_MARK_JA if target == "Japanese" else VERIFY_MARK_EN
@@ -309,10 +283,7 @@ def translated_copy(steps, tools, safety, translations, target):
 
 
 def build_sop(video, steps, tools, safety, language=None, output=None, title=None):
-    """Write the Word document from the reviewed data. steps: dicts with text, details, unclear, ts,
-    photo (video time in seconds, or None for no photo). language and output default to the video's
-    own language and the usual reviewed-document path. Returns the path written."""
-    import numpy as np  # noqa: F401  (cv2 needs it)
+    import numpy as np
     from generate_sop_docx import build_document
 
     p = paths(video)
@@ -334,13 +305,12 @@ def build_sop(video, steps, tools, safety, language=None, output=None, title=Non
     try:
         build_document(title or video, tuples, tools, safety, photo_paths, output, p["log"], language)
     except PermissionError:
-        output = output.replace(".docx", f"_{time.strftime('%H%M%S')}.docx")  # the first file is open in Word
+        output = output.replace(".docx", f"_{time.strftime('%H%M%S')}.docx")
         build_document(title or video, tuples, tools, safety, photo_paths, output, p["log"], language)
     return output
 
 
 def save_upload(language, filename, data):
-    """Save an uploaded video under a name the pipeline recognises (jap_... or eng_...)."""
     stem = re.sub(r"[^a-z0-9]+", "_", os.path.splitext(filename)[0].lower()).strip("_") or "video"
     name = PREFIXES[language] + stem
     folder = os.path.join(ROOT, "videos", LANGUAGE_FOLDERS[language])
@@ -355,12 +325,11 @@ def save_upload(language, filename, data):
 
 
 def run_stage(script, video, args=()):
-    """Run one pipeline script for a video, yielding its output lines, then the exit code (an int)."""
     env = dict(os.environ)
     env["HF_HOME"] = config.HF_HOME
     env["PYTHONIOENCODING"] = "utf-8"
     process = subprocess.Popen(
-        [sys.executable, "-u", script, video, *args], cwd=ROOT,  # -u: show the script's output as it runs
+        [sys.executable, "-u", script, video, *args], cwd=ROOT,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         text=True, encoding="utf-8", errors="replace", env=env,
     )

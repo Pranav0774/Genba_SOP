@@ -1,8 +1,3 @@
-"""Translate reviewed SOP text between Japanese and English with the local Ollama model.
-
-Machine translation from a 7B model is a draft: the app shows every translation for a reviewer to
-correct before the second document is built. Checks here only reject output that is plainly wrong
-(wrong script, Chinese characters, English words inside Japanese)."""
 import os
 import re
 import time
@@ -43,7 +38,6 @@ Apply glue to each joint -> 各接合部に接着剤を塗る
 """,
 }
 
-# added to the prompt when an earlier answer was rejected (the model slips into Chinese or mixes scripts)
 RETRY_NOTES = {
     "English": "IMPORTANT: answer in English letters only. No Chinese, no Japanese characters.\n",
     "Japanese": "IMPORTANT: answer in Japanese only (kana and kanji used in Japan). No English words, no Chinese characters.\n",
@@ -60,7 +54,6 @@ _glossary = None
 
 
 def glossary():
-    """[(Japanese, English)] from reference/glossary.txt."""
     global _glossary
     if _glossary is None:
         _glossary = []
@@ -75,13 +68,12 @@ def glossary():
 
 
 def glossary_hints(text, source):
-    """The glossary pairs whose source-language term appears in the text, as prompt lines."""
     found = []
     for ja, en in glossary():
         term, other = (ja, en) if source == "Japanese" else (en, ja)
         if source == "Japanese":
             hit = term in text
-        else:  # whole English words only, so "jack" does not match "Jackery"
+        else:
             hit = re.search(r"\b" + re.escape(term) + r"s?\b", text, re.IGNORECASE) is not None
         if hit:
             found.append(f"- {term} = {other}")
@@ -100,16 +92,15 @@ def _valid(translation, target, kind, source_text=""):
     if non_japanese_characters(translation):
         return False
     if _LOWERCASE_LATIN.search(_DIMENSIONS.sub("", translation)):
-        return False  # English words left inside the Japanese
+        return False
     if any(word not in source_text for word in _UPPERCASE_WORD.findall(translation)):
-        return False  # "PEOPLE 方向に..." - a capitalised English word the source does not contain
+        return False
     if len(_SPACED_CJK.findall(translation)) >= 2:
-        return False  # "方 向 に 插 電 源" - characters spaced out one by one, a broken answer
+        return False
     return kind == "term" or bool(_KANA.search(translation))
 
 
 def is_acceptable(translation, source_text, target, kind="sentence"):
-    """Whether a saved translation would pass today's checks (the review mark is ignored)."""
     plain = (translation or "").replace(VERIFY_MARK_JA, "").replace(VERIFY_MARK_EN, "").strip()
     source = source_text.replace(VERIFY_MARK_JA, "").replace("要確認", "").strip()
     return _valid(plain, target, kind, source)
@@ -136,8 +127,6 @@ def _ask(prompt, seed):
 
 
 def translate_line(text, source, target, kind="sentence"):
-    """Returns (translation, ok). ok is False when no acceptable translation came back; the
-    translation is then empty and a reviewer should supply one. A 要確認 mark is carried over."""
     verify = "要確認" in text
     plain = text.replace(VERIFY_MARK_JA, "").replace("要確認", "").strip()
     if not plain:
@@ -159,8 +148,6 @@ def translate_line(text, source, target, kind="sentence"):
 
 
 def translate_many(items, source, target, cache, progress=None):
-    """items: [(text, kind)]. Each distinct text is translated once. cache maps text -> translation and
-    is updated, so edited or already-translated lines are not translated again. Returns the failed texts."""
     failed = []
     todo = [(t, k) for t, k in dict.fromkeys(items) if t and t not in cache]
     for i, (text, kind) in enumerate(todo, 1):

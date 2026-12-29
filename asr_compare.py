@@ -1,17 +1,3 @@
-"""Second-opinion check of a Japanese video transcript.
-
-Every segment of the pipeline transcript (large-v3, Transcript_vocab_v3) is transcribed again with ReazonSpeech,
-an independent Japanese model. Segments where the two disagree, and segments behind steps marked [UNCLEAR],
-are listed with the SOP step they feed, so a reviewer knows what to listen to.
-
-A disagreement is not proof of an error: the two models often write the same word differently (爪 / ツメ), and
-both can be wrong in the same way. Treat the list as "listen to this", and the CER figures as provisional
-until a spoken-only ground truth is available.
-
-Usage: python asr_compare.py jap_02
-Writes reference/Japanese/ASR_compare/<video>_asr_compare.txt and .json, and the ReazonSpeech transcript to
-reference/Japanese/Transcript_reazonspeech/<video>.txt (same format as the other transcripts).
-"""
 import json
 import os
 import re
@@ -21,16 +7,16 @@ import time
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-import config  # sets the speech-model folder (HF_HOME) before the models are imported
+import config
 import reazonspeech_asr
 from asr_metrics import char_errors, clean_file_text, disagreement, normalize
 from video_config import video_and_language
 
 FFMPEG = config.FFMPEG
 JA = config.reference_path("Japanese")
-DISAGREEMENT_FLAG = 0.35     # segments at or above this are listed for checking
-DROPPED_RATIO = 0.5          # ReazonSpeech output shorter than this share of large-v3's = it lost the speech
-SEGMENT_MARGIN = 0.3         # seconds of audio added before and after each segment
+DISAGREEMENT_FLAG = 0.35
+DROPPED_RATIO = 0.5
+SEGMENT_MARGIN = 0.3
 
 VIDEO_NAME, LANGUAGE = video_and_language(None)
 if VIDEO_NAME is None or LANGUAGE != "Japanese":
@@ -70,7 +56,6 @@ def read_steps(path):
 
 
 def step_for(segment, steps):
-    """The SOP step this segment's speech belongs to: the last step starting at or before it."""
     owner = None
     for step in steps:
         if step["ts"] <= segment["start"] + 0.5:
@@ -106,9 +91,6 @@ for n, seg in enumerate(segments, 1):
     owner = step_for(seg, steps)
     seg["step"] = owner["number"] if owner else None
     seg["step_unclear"] = bool(owner and owner["unclear"])
-    # ReazonSpeech often returns only "はい" for short or quiet segments. That can be the second tool missing
-    # the speech, but such segments also hid real errors (後ろシリアル for 荷の水平), so they flag a step too;
-    # second_dropped is kept so the report can say why.
     seg["second_dropped"] = len(normalize(seg["reazonspeech"])) < DROPPED_RATIO * len(normalize(seg["whisper"]))
     seg["flagged"] = seg["disagreement"] >= DISAGREEMENT_FLAG or seg["step_unclear"]
     print(f"[{n}/{len(segments)}] {seg['start']:.1f}s  {seg['disagreement']:.0%}  {seg['reazonspeech']}")

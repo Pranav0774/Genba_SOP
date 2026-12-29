@@ -1,17 +1,5 @@
-"""The local text model sometimes slips Simplified Chinese characters into Japanese text, such as
-运 for 運 in 运転資格証 or 强风 for 強風. Characters that are not Japanese kanji are replaced with the
-Japanese form, and any that cannot be replaced can be detected.
-
-Two steps, in order:
-1. A fixed table of pairs. It also covers simplified forms that happen to exist in Japanese character
-   sets (无 for 無), which the encoding test in step 2 cannot catch.
-2. OpenCC (Apache-2.0) for any other character that Japanese text encoding cannot hold: Simplified
-   -> Traditional -> Japanese (shinjitai). Only those characters are converted, one at a time, so
-   correct Japanese text is never changed.
-"""
 import re
 
-# each pair is "simplified" then "Japanese form"
 _PAIRS = (
     "运運 证証 转転 车車 动動 认認 确確 检検 设設 复復 开開 关関 钢鋼 铁鉄 电電 线線 须須 应応 对対 "
     "时時 间間 过過 进進 发発 问問 题題 个個 业業 场場 构構 护護 误誤 备備 记記 员員 师師 质質 实実 "
@@ -35,7 +23,6 @@ def _not_in_japanese_encoding(ch):
 
 
 def _opencc_converters():
-    """(s2t, t2jp) converters, or None when OpenCC is not installed."""
     global _opencc
     if _opencc is None:
         try:
@@ -55,7 +42,6 @@ def _convert_character(ch):
         return ch
     s2t, t2jp = converters
     converted = t2jp.convert(s2t.convert(ch))
-    # keep the result only if it is a single character that Japanese text can hold
     return converted if len(converted) == 1 and not _not_in_japanese_encoding(converted) else ch
 
 
@@ -70,6 +56,4 @@ def to_japanese_kanji(text):
 
 
 def non_japanese_characters(text):
-    """Kanji in the text that Japanese does not use (Simplified Chinese forms): characters that Windows
-    Japanese text encoding (code page 932) cannot hold, plus the simplified forms in the table above."""
     return [ch for ch in _IDEOGRAPH.findall(text) if _not_in_japanese_encoding(ch) or ch in _SIMPLIFIED]

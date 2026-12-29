@@ -1,4 +1,3 @@
-# usage: grid.py <caption|tools> <out.json> <image>...: four photos per call in a 2x2 grid, saved after each call, resumes
 import base64, io, json, os, re, sys, time, requests
 from PIL import Image
 P={"caption":"This image shows {n} separate video frames in a grid. Number them left to right, top to bottom: {pos}. For each frame, copy its on-screen caption or title exactly as written, in its original language. Ignore logos and signs on vehicles or buildings. If a frame has no caption, write NONE. Answer with exactly {n} lines in the form\n1: text",

@@ -57,8 +57,8 @@ The setup does not need `qwen2.5vl:7b` (6 GB).
 
 ## Files
 
-- `caption_truth.json`, `tools_truth.json`: the right answers, written from the photos before the model ran.
-  Nobody else has checked them. The ladder in eng_03 was missed there and was not counted as wrong.
+- `caption_truth.json`, `tools_truth.json`: the right answers, written from the photos before the model ran,
+  not yet checked by a reviewer. The ladder in eng_03 was missed there and was not counted as wrong.
 - `captions_one_photo.json`, `captions_four_photos.txt`, `captions_four_photos_numbered.txt`, `tools_eng_03.json`,
   `tools_eng_04.json`: the model's answers.
 - `run_one_photo.py`, `run_four_photos.py`: the test scripts.

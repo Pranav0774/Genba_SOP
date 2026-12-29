@@ -1,7 +1,7 @@
 KPI A15 — are the 要確認 marks useful?  (target: 70% or more of real mistakes inside a mark)
 Correct transcripts are PROVISIONAL: not yet checked by a Japanese reviewer.
 
-1. Mistakes in the DOCUMENT's steps (checked by hand against the correct transcript)
+1. Mistakes in the DOCUMENT's steps (checked against the correct transcript)
    'inside a mark' = the marks the review app shows (model [UNCLEAR] + recognisers disagree).
    'model mark only' = the model's [UNCLEAR] marks alone (all a Word file from generate_sop_docx.py showed before Task 5).
 video     mistakes inside a mark  share    inside model mark  share

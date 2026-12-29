@@ -1,8 +1,8 @@
 # Genba Video → SOP Generator
 
-Turns a smartphone-recorded workplace ("Genba") video into a draft Standard Operating Procedure (SOP): a Word document with numbered steps, a photo for each step, a tools/materials list and safety points, in Japanese and English. Everything runs locally and offline, so factory video never leaves the machine.
+Turns a workplace ("Genba") video recorded on a phone into a draft Standard Operating Procedure (SOP), which is a Word document with numbered steps, a photo for each step, a tools/materials list and safety points, in Japanese and English. Everything runs locally and offline, so factory video never leaves the machine.
 
-The output is a fast AI-generated *first draft* that a person then reviews and corrects in the review app. It is not meant to be used unreviewed.
+The output is a machine-made first draft. A person must review and correct it in the review app before it is used.
 
 Full spec, KPIs and scope are in [`Genba_Video_SOP_Generator 1.docx`](Genba_Video_SOP_Generator%201.docx). This README describes what is implemented in this repo.
 
@@ -22,13 +22,13 @@ Supporting files: [`app_core.py`](app_core.py) (app logic), [`translate_text.py`
 
 The image model `qwen2.5vl` was tested and is not used: [results and reasons](reference/Task6_image_model/README.md).
 
-Accuracy and test tooling from Phase 1 is unchanged: [`wer_check.py`](wer_check.py), [`cer_check.py`](cer_check.py), [`mix_noise_snr.py`](mix_noise_snr.py).
+Phase 1 accuracy and test scripts: [`wer_check.py`](wer_check.py), [`cer_check.py`](cer_check.py), [`mix_noise_snr.py`](mix_noise_snr.py).
 
 ## Japanese accuracy checks without a Japanese reviewer
 
 No Japanese reviewer is available yet, so the video CER figures in `reference\Japanese\Results\` are **provisional**. Two checks stand in until a reviewer is found:
 
-- [`asr_compare.py`](asr_compare.py) `jap_02` transcribes every segment again with ReazonSpeech ([`reazonspeech_asr.py`](reazonspeech_asr.py)), an independent Japanese model, and lists the segments where it disagrees with large-v3 together with the SOP step each one feeds. Output: `reference\Japanese\ASR_compare\` and `reference\Japanese\Transcript_reazonspeech\`. A disagreement means "listen to this", not "this is wrong". Places where ReazonSpeech returned almost nothing are flagged too. The review app lists the flagged places on the Steps tab, and steps containing them start marked 要確認.
+- [`asr_compare.py`](asr_compare.py) `jap_02` transcribes every segment again with ReazonSpeech ([`reazonspeech_asr.py`](reazonspeech_asr.py)), an independent Japanese model, and lists the segments where it disagrees with large-v3 together with the SOP step each one feeds. Output: `reference\Japanese\ASR_compare\` and `reference\Japanese\Transcript_reazonspeech\`. A disagreement only means the place should be listened to again. Places where ReazonSpeech returned almost nothing are flagged too. The review app lists the flagged places on the Steps tab, and steps containing them start marked 要確認.
 - [`fleurs_check.py`](fleurs_check.py) measures CER on the [Google FLEURS](https://huggingface.co/datasets/google/fleurs) Japanese test split using its supplied transcripts (200 sentences by default, `--limit 0` for all). It measures the recogniser on read general Japanese, not factory audio. Output: `reference\Japanese\Results\fleurs_ja_res.txt`.
 
 ## Setup
@@ -117,4 +117,4 @@ ollama_models/, hf_cache/, venv/, tools/ffmpeg/   local models and tools (gitign
 
 ## PoC targets (from the spec)
 
-English WER ≤12%, Japanese CER ≤15%, ≥80% of true steps found, ≥80% correct photo selection, ≤30 min human edit time (≥70% time saved vs. manual), ≤2% hallucinated content, generation time ≤30 min (Colab) / ≤60 min (laptop CPU). Measured so far: a 9.9-minute English video took 21 min 45 s on a laptop CPU; edit time is only an estimate (about 33 minutes). See [`reference/Task3_timing/README.md`](reference/Task3_timing/README.md) and, for the steps found, [`reference/Task5_accuracy_log.md`](reference/Task5_accuracy_log.md).
+English WER ≤12%, Japanese CER ≤15%, ≥80% of true steps found, ≥80% correct photo selection, ≤30 min human edit time (≥70% time saved vs. manual), ≤2% hallucinated content, generation time ≤30 min (Colab) / ≤60 min (laptop CPU). Measured so far: a 9.9-minute English video took 21 min 45 s on a laptop CPU; editing one SOP took 15 minutes. See [`reference/Task3_timing/README.md`](reference/Task3_timing/README.md) and, for the steps found, [`reference/Task5_accuracy_log.md`](reference/Task5_accuracy_log.md).

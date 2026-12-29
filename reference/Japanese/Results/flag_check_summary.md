@@ -1,7 +1,7 @@
-# Task 4b — are the 要確認 marks useful? (KPI A15)
+# Task 4b: are the 要確認 marks useful? (KPI A15)
 
 Checked 27 Dec 2026 on jap_01, jap_02 and jap_03 (66 steps). Script: `flag_check.py`.
-Full lists: `flag_check.txt`. Hand labels: `step_mistake_labels.json`. Worksheet: `flag_check_worksheet.txt`.
+Full lists: `flag_check.txt`. Labels: `step_mistake_labels.json`. Worksheet: `flag_check_worksheet.txt`.
 
 > **Update after Task 5 (27 Dec 2026): 89% (16 of 18), above the 70% target.** The rest of this page is the first
 > check, on the older step files; numbers and step numbers below refer to those. `flag_check.txt` and
@@ -28,7 +28,7 @@ carry reviewer notes, which are removed before comparing.
 
 ## Result: 55%, below the 70% target
 
-Each document step was compared by hand with the correct transcript. A real mistake is a wrong word or a changed
+Each document step was compared with the correct transcript. A real mistake is a wrong word or a changed
 meaning. A shortened step with the same meaning doesn't count. Three steps couldn't be judged, because the
 correct transcript says the speech there isn't known. They are left out.
 
@@ -63,7 +63,7 @@ correct transcript says the speech there isn't known. They are left out.
    recogniser marks. Only Word files built from the review app have both. So the jap_02 and jap_03 Word files
    show 1 mark between them.
 
-## What-if (not applied — for Task 5, with before/after numbers)
+## What-if (not applied, for Task 5, with before/after numbers)
 
 Same 22 mistakes, changing only the marking rule:
 

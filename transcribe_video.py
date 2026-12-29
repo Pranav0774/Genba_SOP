@@ -2,7 +2,7 @@ import os
 import subprocess
 import sys
 
-import config  # sets the speech-model folder (HF_HOME) before faster_whisper is imported
+import config
 from faster_whisper import WhisperModel
 
 from video_config import video_and_language

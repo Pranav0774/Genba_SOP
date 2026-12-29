@@ -26,8 +26,6 @@ LOG_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_merge_log.txt")
 MAX_GROUP_SIZE = 3
 SUB_STEP_SEPARATOR = " || "
 
-# Rule-based guard against merging different operations (Japanese only). The model sometimes ignores
-# the instruction not to, so a group that breaks these rules is split back into single steps.
 LIFT_WORDS = r"上げ|下げ|下ろ|降ろ|起こ"
 RAISE_WORDS = r"上げ"
 LOWER_WORDS = r"下げ|下ろ|降ろ"
@@ -87,8 +85,6 @@ def ask_model(prompt, seed):
 
 
 def parse_ranges(raw, n):
-    """Return the model's ranges as [(first, last)], or None if they are not valid: ascending, not
-    overlapping, two or three entries each, and within the list."""
     ranges = []
     for line in raw.splitlines():
         m = re.match(r"^(\d+)\s*[-–~〜]\s*(\d+)$", line.strip())
@@ -103,7 +99,6 @@ def parse_ranges(raw, n):
 
 
 def mixes_operations(members):
-    """True if the entries contain opposite actions, or both lifting/lowering and driving."""
     if LANGUAGE != "Japanese":
         return False
     texts = [text for _, text, _ in members]
@@ -131,7 +126,6 @@ if __name__ == "__main__":
     steps = parse_steps(FULL_STEPS_PATH)
     print(f"Read {len(steps)} steps from {FULL_STEPS_PATH}")
 
-    # for videos whose steps are independent rules, not parts of one operation (e.g. a safety-rules video)
     if "--no-merge" in sys.argv:
         shutil.copyfile(FULL_STEPS_PATH, STEPS_PATH)
         print(f"Merging is off: restored all {len(steps)} steps to {STEPS_PATH}")

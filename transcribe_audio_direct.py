@@ -1,6 +1,6 @@
 import os
 
-import config  # sets the speech-model folder (HF_HOME) before faster_whisper is imported
+import config
 from faster_whisper import WhisperModel
 
 VIDEOS = ["jap_01", "jap_02", "jap_03"]

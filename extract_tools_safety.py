@@ -21,7 +21,6 @@ SOURCE_DIR = "Transcript_vocab_v3" if LANGUAGE == "Japanese" else "Ground_Truth"
 SOURCE_SUFFIX = "" if LANGUAGE == "Japanese" else "_ground_truth"
 TRANSCRIPT_PATH = config.reference_path(LANGUAGE, SOURCE_DIR, f"{VIDEO_NAME}{SOURCE_SUFFIX}.txt")
 if not os.path.exists(TRANSCRIPT_PATH):
-    # a new video has no hand-written ground truth, so use its speech-recognition transcript
     TRANSCRIPT_PATH = config.reference_path(LANGUAGE, "Transcript", f"{VIDEO_NAME}.txt")
 OUTPUT_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_tools_safety.txt")
 
@@ -102,15 +101,11 @@ def _normalize(text):
 
 
 def split_segments(raw_transcript):
-    """The transcript's spoken segments, normalized for comparison."""
     parts = [_normalize(p) for p in re.split(_TIMESTAMP_MARKERS, raw_transcript)]
     return [p for p in parts if p]
 
 
 def tool_is_grounded(item, transcript_normalized):
-    """A tool or material must be named in the transcript (Japanese only). A short item must appear
-    exactly. A longer one may be spelled a little differently by the speech recognition, so any three
-    characters of it appearing is enough (for example フォークリフト when only リフトレバー is spoken)."""
     item = _normalize(item)
     if item in transcript_normalized:
         return True
@@ -118,9 +113,6 @@ def tool_is_grounded(item, transcript_normalized):
 
 
 def sentence_coverage(sentence, segments):
-    """How much of the sentence is wording found together in the transcript, in 0..1. Uses runs of
-    two or more characters, in a window of a few neighbouring segments, so a safety point that is a
-    paraphrase of the speech still scores high and an invented one does not."""
     target = _normalize(sentence)
     if not target:
         return 0.0
@@ -132,13 +124,9 @@ def sentence_coverage(sentence, segments):
     return best
 
 
-# A list item that is only a word for "none" is the model saying the list is empty, not an item. The
-# model sometimes writes 无 (Chinese for "none"), which becomes 無 after the kanji repair.
 NONE_ITEMS = {"none", "なし", "無し", "無", "无", "特になし", "該当なし"}
 
 
-# The model sometimes writes "none stated" after a real item ("チルトレバーを使用しないでください - 記載なし"). Such a line used
-# to be dropped as "nothing found", which lost the rule; now only the tag is cut off.
 NONE_TAG = re.compile(r"(?<=\S)\s*[-–—:：(（]+\s*(?:記載なし|None mentioned(?: in (?:the )?transcript)?)[)）.。]*\s*$")
 
 
@@ -154,10 +142,6 @@ def parse_sections(result):
 
 
 def ground_result(result, raw_transcript):
-    """Japanese only. Drop tools the transcript never names (the model invents some), and mark safety
-    points the transcript only weakly supports with 要確認 instead of deleting them: wrongly deleting
-    a real safety rule is worse than asking a reviewer to look at one. Returns the cleaned text in
-    the usual format and a log of what was changed."""
     tools, safety = parse_sections(result)
     segments = split_segments(raw_transcript)
     transcript_normalized = "".join(segments)
@@ -197,7 +181,6 @@ def _data_lines(path):
 
 
 def apply_asr_corrections(text, path=JA_ASR_CORRECTIONS_PATH):
-    """Fix known speech-recognition errors (Japanese) before extraction. Returns text and a log."""
     log = []
     for line in _data_lines(path):
         wrong, _, right = line.partition("->")
@@ -210,7 +193,6 @@ def apply_asr_corrections(text, path=JA_ASR_CORRECTIONS_PATH):
 
 
 def load_tool_vocabulary(path=JA_TOOL_VOCAB_PATH):
-    """[(name, [variants])] from 'Name' or 'Name: variant, variant' lines."""
     entries = []
     for line in _data_lines(path):
         name, sep, variants = line.partition(":")
@@ -220,8 +202,6 @@ def load_tool_vocabulary(path=JA_TOOL_VOCAB_PATH):
 
 
 def vocabulary_tools(transcript, entries):
-    """Equipment names that are actually spoken. Longer names are matched first and taken out of the
-    text, so ジャッキ inside ジャッキベース, or 鉄板 inside 敷鉄板, is not counted again."""
     text = _normalize(transcript)
     found = []
     variants = sorted(((v, name) for name, vs in entries for v in vs), key=lambda x: -len(x[0]))
@@ -234,14 +214,10 @@ def vocabulary_tools(transcript, entries):
 
 
 def add_vocabulary_tools(result, transcript):
-    """Japanese: add equipment from the vocabulary list that is spoken but missing from the model's
-    tools list. Every added item is in the transcript, so none is invented."""
     tools, safety = parse_sections(result)
     have = [_normalize(t) for t in tools]
     added = []
     def same_item(k, h):
-        # one name inside the other counts only for names of two or more characters: a stray one-character
-        # item such as 無 must not hide 無線
         return k == h or (min(len(k), len(h)) >= 2 and (k in h or h in k))
 
     for name, variant in vocabulary_tools(transcript, load_tool_vocabulary()):
@@ -257,7 +233,6 @@ def add_vocabulary_tools(result, transcript):
 
 
 def _vocabulary_keys(entries):
-    """Every vocabulary name and variant, normalized, mapped to its name."""
     keys = {}
     for name, variants in entries:
         for v in [name, re.sub(r"（.*?）", "", name)] + variants:
@@ -270,10 +245,6 @@ _KANA_NOISE = re.compile(r"^[ぁ-んァ-ンー]{1,2}$")
 
 
 def canonical_tool_names(tools, entries):
-    """Japanese: a tool that is a known equipment name with one or two extra kana stuck to it is the
-    known name misheard by the speech recognition (スキ鉄板 for 敷き鉄板). Such an item is replaced
-    with the vocabulary name, so it is not listed a second time under its right name. Longer additions
-    (クレーンのフック, 厚い鉄板) are left as they are: they name something more specific."""
     keys = _vocabulary_keys(entries)
     variants = sorted(keys, key=len, reverse=True)
     result, log = [], []
@@ -288,7 +259,7 @@ def canonical_tool_names(tools, entries):
                 rest = key.replace(v, "", 1)
                 if _KANA_NOISE.match(rest) and (key.startswith(rest) or key.endswith(rest)):
                     name = keys[v]
-                break  # only the longest known name inside the item is considered
+                break
         if name:
             result.append(name)
             log.append(f"TOOL renamed, misheard spelling of a known name: {item} -> {name}")
@@ -299,9 +270,6 @@ def canonical_tool_names(tools, entries):
 
 JA_NOT_TOOL_WORDS_PATH = config.reference_path("Japanese", "not_tool_words.txt")
 
-# Asked in Japanese, one item at a time, as a choice of category: on 24 labelled items from jap_01-03 this
-# was right on every item outside the vocabulary list. A YES/NO question in English was right on 18 of 24,
-# and asking about all items in one call gave answers that changed with the other items in the list.
 OBJECT_CHECK_PROMPT = """建設・工場の安全教育ビデオから作ったSOPの「使用工具・材料」リストを確認しています。リストは音声認識の文字起こしから作られたので、聞き間違いの言葉や、物ではない言葉が入っていることがあります。
 
 次の語を、下のどれか一つに分類してください。
@@ -322,7 +290,6 @@ OBJECT_CATEGORIES = {"B": "a place or the ground", "C": "a state", "D": "an acti
 
 
 def _context_line(item, raw_transcript):
-    """The first transcript line that contains the item (or its first three characters)."""
     key = _normalize(item)
     for line in raw_transcript.split("\n"):
         text = re.sub(_TIMESTAMP_MARKERS, "", line).strip()
@@ -333,7 +300,6 @@ def _context_line(item, raw_transcript):
 
 
 def not_tool_word(item, words):
-    """The listed word the item is or ends with (地盤, 木の水平 -> 水平), or None."""
     key = _normalize(item)
     for word in sorted(words, key=len, reverse=True):
         w = _normalize(word)
@@ -343,7 +309,6 @@ def not_tool_word(item, words):
 
 
 def _object_category(item, context):
-    """The model's category letter (A-F) for one item, or None when the call fails or the answer is unclear."""
     payload = {
         "model": MODEL,
         "prompt": OBJECT_CHECK_PROMPT.format(item=item, context=context),
@@ -360,11 +325,6 @@ def _object_category(item, context):
 
 
 def check_tools_are_objects(tools, raw_transcript, entries):
-    """Japanese: drop items that are not physical objects (地盤, 木の水平, misheard words like シリアル).
-    Items from the equipment vocabulary are trusted and never removed. The rest are removed when they
-    end with a word from not_tool_words.txt, or when the model puts them in a category other than
-    'object'. An item the model gives no clear answer for is kept: a reviewer can delete a wrong tool,
-    but cannot see one that was removed. Every removal is logged. Returns the kept tools and a log."""
     keys = _vocabulary_keys(entries)
     words = _data_lines(JA_NOT_TOOL_WORDS_PATH)
     kept, log = [], []
@@ -391,8 +351,6 @@ def _list_key(item):
 
 
 def remove_duplicates(items):
-    """Items in order, without repeats (same text ignoring spaces, punctuation and a reading in
-    brackets). Returns the list and the repeats that were removed."""
     kept, seen, removed = [], set(), []
     for item in items:
         key = _list_key(item)
@@ -405,8 +363,6 @@ def remove_duplicates(items):
 
 
 def finish_japanese_lists(result, raw_transcript, entries):
-    """Japanese, last step: rename misheard equipment names, drop items that are not objects, remove
-    repeats, and mark any item that still has a Chinese character with 要確認. Returns text and a log."""
     from japanese_text import non_japanese_characters, to_japanese_kanji
 
     tools, safety = parse_sections(result)
@@ -436,16 +392,11 @@ def finish_japanese_lists(result, raw_transcript, entries):
     return "\n".join(lines), log
 
 
-# Task 5, change 6. The model lists the rules as safety points (they are already the steps) and leaves out the
-# warnings about what can go wrong, which are most of the reference safety points. These words mark a hazard or
-# a consequence in Japanese safety speech. Sentences that contain one are added from the transcript itself, so
-# nothing is invented: on jap_01-03 this raised the safety points found from 6 to 13 of 20.
 HAZARD_WORDS = re.compile(r"恐れ|危険|事故|災害|転倒|破損|感電|墜落|落下|挟まれ|巻き込|怪我|けが|崩れ|割れ|潜り込|"
                           r"取り消し|当たり|当たる|働きません|働かない")
-HAZARD_SHORT = 15            # a hit shorter than this is a fragment: the segment before it is added for context
-# the segment before a hit is also added when it runs on into the hit (ends in a joining form: 〜と, 〜ば, 〜て, 〜り)
+HAZARD_SHORT = 15
 RUNS_ON = re.compile(r"(と|ば|て|で|り|が|ので|から|、)$")
-HAZARD_SAME_AS = 0.7         # an existing safety point this alike already covers the warning
+HAZARD_SAME_AS = 0.7
 
 
 def transcript_segments(raw_transcript):
@@ -454,8 +405,6 @@ def transcript_segments(raw_transcript):
 
 
 def add_hazard_warnings(result, raw_transcript, video=None):
-    """Japanese: add the transcript's hazard warnings (HAZARD_WORDS) that the safety list does not already
-    cover. A warning whose speech the two recognisers disagree on is marked 要確認. Returns text and a log."""
     tools, safety = parse_sections(result)
     safety = [s for s in safety if not any(m in s for m in NONE_MARKERS)]
     disputed = set()
@@ -465,7 +414,7 @@ def add_hazard_warnings(result, raw_transcript, video=None):
     segments = transcript_segments(raw_transcript)
     log = []
     for i, (start, text) in enumerate(segments):
-        if not HAZARD_WORDS.search(text) or "%" in text:      # a statistic (死亡災害は約32%) is not a warning
+        if not HAZARD_WORDS.search(text) or "%" in text:
             continue
         used = [(start, text)]
         previous = segments[i - 1] if i else None
@@ -489,7 +438,6 @@ PART_CHARS = 2500
 
 
 def split_into_parts(text, size=PART_CHARS):
-    """Split at sentence ends into parts of about `size` characters."""
     sentences = re.split(r"(?<=[.!?])\s+", text)
     parts, current = [], ""
     for sentence in sentences:
@@ -510,7 +458,6 @@ def _item_key(item):
 
 
 def merge_results(results):
-    """Join the lists from several parts, dropping repeats (same name ignoring case, spaces and a plural s)."""
     tools, safety, seen_tools, seen_safety = [], [], set(), set()
     for result in results:
         part_tools, part_safety = parse_sections(result)
@@ -533,8 +480,6 @@ def extract_tools_safety(transcript_text: str) -> str:
         "model": MODEL,
         "prompt": prompt,
         "stream": False,
-        # num_ctx: Ollama's default context is too small for a 10-minute English transcript,
-        # so the start of the transcript was cut off before the model saw it.
         "options": {
             "num_predict": 1000,
             "num_ctx": 8192,
@@ -570,8 +515,6 @@ if __name__ == "__main__":
     transcript = clean_text(raw_transcript)
 
     if LANGUAGE == "English":
-        # The model misses items in a long transcript (glue said once in a 10-minute video), so English
-        # is read in parts of about 2500 characters and the lists are merged.
         parts = split_into_parts(transcript)
         print(f"Sending transcript ({len(transcript)} characters) to {MODEL} in {len(parts)} part(s)...")
         results = []
@@ -587,9 +530,6 @@ if __name__ == "__main__":
         raw_path = OUTPUT_PATH.replace("_tools_safety.txt", "_tools_safety_raw.txt")
         with open(raw_path, "w", encoding="utf-8") as f:
             f.write(result)
-        # The model sometimes writes Simplified Chinese characters (过負荷, 无線, 强风). Repair them first, so
-        # the checks below compare Japanese with Japanese: before this, 无線 failed the transcript check
-        # and 过負荷防止装置 was not seen as the same item as 過負荷防止装置 and was listed twice.
         from japanese_text import to_japanese_kanji
 
         repaired = to_japanese_kanji(result)
@@ -608,8 +548,6 @@ if __name__ == "__main__":
             print(f"  {change}")
         print(f"Unfiltered model output: {raw_path}\nChange log: {log_path}")
     else:
-        # English: flag safety points that say the opposite of the speech ("Do not attend training" when the
-        # video says "be sure to attend training"). Flagged, never deleted.
         from polarity_check import conflicts
         tools, safety = parse_sections(result)
         flagged = dict(conflicts(safety, raw_transcript))

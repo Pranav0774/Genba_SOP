@@ -3,8 +3,6 @@ import os
 import cv2
 import numpy as np
 
-# The narration usually names an action a moment before the video shows it, so look a little
-# after the step's start time rather than at it.
 OFFSET_MIN = 1.0
 OFFSET_MAX = 3.0
 CANDIDATE_STEP = 0.5
@@ -31,10 +29,6 @@ def _small_gray(frame):
 
 
 def measure_frame(cap, t):
-    """Return (brightness, motion, sharpness) for the frame at time t, or None if unreadable.
-    Motion is how much the picture changes within a fraction of a second either side - a quick cut
-    scores high, a steady shot scores low. A slow dissolve changes little, but it is blurred, so
-    it shows up as low sharpness."""
     frame = _read_frame(cap, t)
     if frame is None:
         return None
@@ -50,8 +44,6 @@ def measure_frame(cap, t):
 
 
 def _step_windows(steps, segment_ends, exclude_before):
-    """Time window (lo, hi) in the video in which to look for each step's frame. Steps that share a
-    timestamp split one window between them so they do not get the same frame."""
     timestamps = [ts for _, _, ts in steps]
     windows = [None] * len(steps)
     i = 0
@@ -102,9 +94,6 @@ def _next_timestamp(steps, index):
 
 def extract_step_frames(video_path, steps, segment_ends, out_dir, name_prefix, report_path, exclude_before=0.0,
                         return_times=False):
-    """For each step, cut the steadiest, sharpest frame from just after the step's timestamp straight
-    out of the video. Returns one path per step (None where the step has no timestamp), and with
-    return_times=True also the video time each frame was taken at."""
     os.makedirs(out_dir, exist_ok=True)
     for old in os.listdir(out_dir):
         if old.startswith(f"{name_prefix}-step-") and old.endswith(".jpg"):
@@ -115,7 +104,6 @@ def extract_step_frames(video_path, steps, segment_ends, out_dir, name_prefix, r
 
     windows = _step_windows(steps, segment_ends, exclude_before)
 
-    # pass 1: measure every candidate frame, so "blurred" can be judged against the whole video
     candidates = []
     for window in windows:
         measured = []
@@ -146,7 +134,6 @@ def extract_step_frames(video_path, steps, segment_ends, out_dir, name_prefix, r
         flags = []
         usable = [m for m in measured if is_good(m)]
         if not usable:
-            # every frame in the window is a dark or blurred dissolve: look a little later
             next_ts = _next_timestamp(steps, i - 1)
             limit = window[1] + EXTEND_SECONDS
             if next_ts is not None:

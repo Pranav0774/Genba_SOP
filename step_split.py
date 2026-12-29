@@ -23,7 +23,6 @@ OUTPUT_PATH = config.sops_path(LANGUAGE, f"{VIDEO_NAME}_steps.txt")
 SEGMENTS_PER_CHUNK = 24 if LANGUAGE == "Japanese" else 8
 SNAP_MIN_COVERAGE = 0.5
 NUM_PREDICT_CHUNK =800 if LANGUAGE == "Japanese" else 400
-# fixed settings, so the same video gives the same steps again on the same machine (English too since task 5, change 9)
 EXTRA_OPTIONS = {"num_ctx": 8192, "temperature": 0.1, "seed": 7}
 
 PROMPT_TEMPLATE = """You are converting part of a spoken workplace training transcript into a clean Standard Operating Procedure (SOP).
@@ -115,9 +114,6 @@ def parse_segments(raw_text):
 
 
 def chunk_segments(segments, chunk_size, stride=None):
-    """Windows of chunk_size segments. With a stride smaller than chunk_size the windows overlap, so an
-    instruction at the edge of a window that is mostly talk (for example right after a sponsor read)
-    is also seen in a window that is mostly instructions."""
     stride = stride or chunk_size
     for i in range(0, len(segments), stride):
         yield segments[i:i + chunk_size]
@@ -126,8 +122,6 @@ def chunk_segments(segments, chunk_size, stride=None):
 
 
 def drop_overlap_duplicates(steps, max_gap=3.0, min_ratio=0.6):
-    """Overlapping windows return the same step twice. Keep the first of two steps that are close in
-    time and worded alike."""
     kept = []
     for ts, text in sorted(steps, key=lambda x: x[0]):
         words = text.lower()
@@ -138,8 +132,6 @@ def drop_overlap_duplicates(steps, max_gap=3.0, min_ratio=0.6):
     return kept
 
 
-# English repeats (task 5, change 13): "Turn the machine on" twice, or "Turn fabric" beside "Turn the fabric and
-# continue sewing the other side". The shorter one goes, only if a neighbour does the same action and says all of it.
 FILLER_WORDS = set("a an the of to in on at your you it its and or with for up down as is this that these those little bit".split())
 REPEAT_MAX_SECONDS = 12.0
 REPEAT_NEIGHBOURS = 2
@@ -156,7 +148,6 @@ def _step_words(text):
 
 
 def _same_action(text, other):
-    """The verb that opens text also opens other, or other does it too ("Reach back and press the lever")."""
     first = re.search(r"[a-z']+", text.lower())
     if not first:
         return False
@@ -166,7 +157,6 @@ def _same_action(text, other):
 
 
 def drop_repeated_steps(steps):
-    """English: (steps, dropped) without the steps that a neighbouring step already says in full."""
     dropped = {}
     for i, (ts, text) in enumerate(steps):
         words = _step_words(text)
@@ -254,7 +244,6 @@ if LANGUAGE == "Japanese":
 
 
 def mark_reversed_steps(steps, raw_transcript):
-    """English: a step the speech warns against ("I don't advise ...") is marked [UNCLEAR] for the reviewer."""
     from polarity_check import conflicts
     reversed_texts = {item for item, _ in conflicts([t.replace("[UNCLEAR]", "").strip() for _, t in steps], raw_transcript)}
     marked = []
@@ -293,8 +282,6 @@ def _normalize_for_match(text):
 
 
 def snap_steps_to_segments(steps, segments):
-    """The model often stamps a step with a segment's end time, or a neighbouring segment.
-    Move each step to the start of the transcript segment its wording was taken from."""
     normalized = [(s, e, _normalize_for_match(t)) for s, e, t in segments]
     snapped = []
     for ts, text in steps:
@@ -315,18 +302,13 @@ def snap_steps_to_segments(steps, segments):
     return sorted(snapped, key=lambda x: x[0])
 
 
-# Task 5, change 7. The model drops some rules while it reads a chunk (jap_02: 共吊りは禁止, 斜め吊り・横引きは禁止).
-# A transcript sentence that ends as a clear instruction or rule and that no step covers is added as a step, word
-# for word, so nothing is invented. Japanese only.
 INSTRUCTION_END = re.compile(r"(ください|しましょう|禁止|いけません|必要があります|お願いしたい|しないこと|すること)[。！!]?$")
-INSTRUCTION_COVERED = 0.6     # a step whose wording is this much inside the sentence already covers it
-INSTRUCTION_INSIDE = 0.9      # or the sentence is, in one piece, this much inside a longer step
-# "follow the points shown / the following": it points at other sentences and says nothing by itself
+INSTRUCTION_COVERED = 0.6
+INSTRUCTION_INSIDE = 0.9
 POINTER_ONLY = re.compile(r"(ご覧の|次の|以下の|その|この|これらの)(点|こと|事項)[をに]")
 
 
 def add_missed_instructions(steps, segments):
-    """Japanese: (steps, log) with every uncovered instruction sentence of the transcript added as a step."""
     added = []
     for start, _end, text in segments:
         text = text.strip()
@@ -351,7 +333,6 @@ def add_missed_instructions(steps, segments):
 
 
 def correct_misheard_names(steps):
-    """Japanese: (steps, log) with the known speech errors of asr_corrections.txt fixed, as the tools stage does."""
     from extract_tools_safety import apply_asr_corrections
     fixed, log = [], []
     for ts, text in steps:
@@ -362,7 +343,6 @@ def correct_misheard_names(steps):
 
 
 def mark_leaked_english(steps, raw_transcript):
-    """Japanese: mark a step [UNCLEAR] when it has English letters the speech does not have (高ness for 高さ)."""
     marked = []
     for ts, text in steps:
         words = re.findall(r"[A-Za-z]{2,}", text.replace("[UNCLEAR]", ""))
@@ -397,7 +377,6 @@ if __name__ == "__main__":
     print(f"Parsed {len(segments)} transcript segments")
 
     all_steps = []
-    # English: windows overlap by half (stride 4 of 8). Japanese keeps its large non-overlapping chunks.
     stride = SEGMENTS_PER_CHUNK // 2 if LANGUAGE == "English" else SEGMENTS_PER_CHUNK
     chunks = list(chunk_segments(segments, SEGMENTS_PER_CHUNK, stride))
     print(f"Processing in {len(chunks)} chunk(s) of up to {SEGMENTS_PER_CHUNK} segments each...")
@@ -437,7 +416,6 @@ if __name__ == "__main__":
     if LANGUAGE == "Japanese":
         all_steps = snap_steps_to_segments(all_steps, segments)
         print("Snapped step timestamps to the start of their source transcript segments.")
-        # the model sometimes writes Simplified Chinese characters; save the steps in Japanese kanji
         from japanese_text import to_japanese_kanji
 
         all_steps = [(ts, to_japanese_kanji(text)) for ts, text in all_steps]
@@ -447,7 +425,6 @@ if __name__ == "__main__":
         for line in added + corrected:
             print(line)
     else:
-        # the model sometimes writes a line that is only "[UNCLEAR]"
         all_steps = [(ts, text) for ts, text in all_steps if re.search(r"\w", text.replace("[UNCLEAR]", ""))]
         all_steps, repeats = drop_repeated_steps(all_steps)
         for (ts, text), (_, same) in repeats:
@@ -471,7 +448,6 @@ if __name__ == "__main__":
 
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(final_output)
-    # merge_steps.py always works from this unmerged copy, so merging is repeatable
     with open(OUTPUT_PATH.replace("_steps.txt", "_steps_full.txt"), "w", encoding="utf-8") as f:
         f.write(final_output)
 
